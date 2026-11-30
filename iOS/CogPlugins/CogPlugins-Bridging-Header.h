@@ -85,3 +85,5 @@ static const int WavPackModeFloat = MODE_FLOAT;
 
 #import <Syntrax_c/jxs.h>
 #import <Syntrax_c/jaytrax.h>
+
+#import "../../Utils/CogURLNormalization.h"

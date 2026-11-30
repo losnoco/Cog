@@ -9,8 +9,8 @@
 /* Begin PBXBuildFile section */
 		834D18F92D7F945D00F13B89 /* CogAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 834D18F82D7F945D00F13B89 /* CogAudio.framework */; };
 		8359009417FEF5A60060F3ED /* File_Extractor.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8359FF7017FEF3A00060F3ED /* File_Extractor.framework */; };
-		8359009917FEF6490060F3ED /* ArchiveSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 8359009817FEF6490060F3ED /* ArchiveSource.m */; };
-		8359009C17FEFDA80060F3ED /* ArchiveContainer.m in Sources */ = {isa = PBXBuildFile; fileRef = 8359009B17FEFDA80060F3ED /* ArchiveContainer.m */; };
+		8359009917FEF6490060F3ED /* ArchiveSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8359009817FEF6490060F3ED /* ArchiveSource.swift */; };
+		8359009C17FEFDA80060F3ED /* ArchiveContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8359009B17FEFDA80060F3ED /* ArchiveContainer.swift */; };
 		8359FF1B17FEF35C0060F3ED /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8359FF1A17FEF35C0060F3ED /* Cocoa.framework */; };
 		8359FF2517FEF35C0060F3ED /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 8359FF2317FEF35C0060F3ED /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
@@ -36,10 +36,9 @@
 		8307D31A286070EA000FF8EB /* SandboxBroker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SandboxBroker.h; path = ../../../Utils/SandboxBroker.h; sourceTree = "<group>"; };
 		834A42B0287AF4BF00EB9D9B /* AudioChunk.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AudioChunk.h; path = ../../../Audio/Shared/AudioChunk.h; sourceTree = "<group>"; };
 		834D18F82D7F945D00F13B89 /* CogAudio.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = CogAudio.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		8359009717FEF6490060F3ED /* ArchiveSource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ArchiveSource.h; sourceTree = "<group>"; };
-		8359009817FEF6490060F3ED /* ArchiveSource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ArchiveSource.m; sourceTree = "<group>"; };
-		8359009A17FEFDA80060F3ED /* ArchiveContainer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ArchiveContainer.h; sourceTree = "<group>"; };
-		8359009B17FEFDA80060F3ED /* ArchiveContainer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ArchiveContainer.m; sourceTree = "<group>"; };
+		8359009817FEF6490060F3ED /* ArchiveSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveSource.swift; sourceTree = "<group>"; };
+		835F00D90000000000000001 /* ArchiveSource-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ArchiveSource-Bridging-Header.h"; sourceTree = "<group>"; };
+		8359009B17FEFDA80060F3ED /* ArchiveContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveContainer.swift; sourceTree = "<group>"; };
 		835900A017FF079C0060F3ED /* Plugin.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Plugin.h; path = ../../../Audio/Plugin.h; sourceTree = "<group>"; };
 		8359FF1717FEF35C0060F3ED /* ArchiveSource.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ArchiveSource.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		8359FF1A17FEF35C0060F3ED /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
@@ -122,10 +121,9 @@
 				8307D31A286070EA000FF8EB /* SandboxBroker.h */,
 				8384913518081BA000E7332D /* Logging.h */,
 				835900A017FF079C0060F3ED /* Plugin.h */,
-				8359009A17FEFDA80060F3ED /* ArchiveContainer.h */,
-				8359009B17FEFDA80060F3ED /* ArchiveContainer.m */,
-				8359009717FEF6490060F3ED /* ArchiveSource.h */,
-				8359009817FEF6490060F3ED /* ArchiveSource.m */,
+				8359009B17FEFDA80060F3ED /* ArchiveContainer.swift */,
+				835F00D90000000000000001 /* ArchiveSource-Bridging-Header.h */,
+				8359009817FEF6490060F3ED /* ArchiveSource.swift */,
 				8359FF1917FEF35C0060F3ED /* Frameworks */,
 				8359FF2117FEF35C0060F3ED /* Supporting Files */,
 			);
@@ -243,8 +241,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8359009C17FEFDA80060F3ED /* ArchiveContainer.m in Sources */,
-				8359009917FEF6490060F3ED /* ArchiveSource.m in Sources */,
+				8359009C17FEFDA80060F3ED /* ArchiveContainer.swift in Sources */,
+				8359009917FEF6490060F3ED /* ArchiveSource.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -392,6 +390,8 @@
 				DEAD_CODE_STRIPPING = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "ArchiveSource/ArchiveSource-Prefix.pch";
+				SWIFT_OBJC_BRIDGING_HEADER = "ArchiveSource/ArchiveSource-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 				INFOPLIST_FILE = "ArchiveSource/ArchiveSource-Info.plist";
 				PRODUCT_BUNDLE_IDENTIFIER = net.kode54.archivesource;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -408,6 +408,8 @@
 				DEAD_CODE_STRIPPING = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "ArchiveSource/ArchiveSource-Prefix.pch";
+				SWIFT_OBJC_BRIDGING_HEADER = "ArchiveSource/ArchiveSource-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 				INFOPLIST_FILE = "ArchiveSource/ArchiveSource-Info.plist";
 				PRODUCT_BUNDLE_IDENTIFIER = net.kode54.archivesource;
 				PRODUCT_NAME = "$(TARGET_NAME)";
