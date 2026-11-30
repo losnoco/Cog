@@ -7,14 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		8340888E1F6F604C00DCD404 /* VGMMetadataReader.m in Sources */ = {isa = PBXBuildFile; fileRef = 8340888B1F6F604A00DCD404 /* VGMMetadataReader.m */; };
+		8340888E1F6F604C00DCD404 /* VGMMetadataReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8340888B1F6F604A00DCD404 /* VGMMetadataReader.swift */; };
 		834D19152D7F959600F13B89 /* CogAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 834D19142D7F959600F13B89 /* CogAudio.framework */; };
-		835D2420235AB319009A1251 /* VGMPropertiesReader.m in Sources */ = {isa = PBXBuildFile; fileRef = 835D241E235AB318009A1251 /* VGMPropertiesReader.m */; };
+		835D2420235AB319009A1251 /* VGMPropertiesReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835D241E235AB318009A1251 /* VGMPropertiesReader.swift */; };
 		836F6B1418BDB80D0095E648 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 836F6B1318BDB80D0095E648 /* Cocoa.framework */; };
 		836F6B1E18BDB80D0095E648 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 836F6B1C18BDB80D0095E648 /* InfoPlist.strings */; };
-		836F705C18BDC40E0095E648 /* VGMDecoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 836F705B18BDC40E0095E648 /* VGMDecoder.m */; };
-		83AA5D2D1F6E30080020821C /* VGMInterface.m in Sources */ = {isa = PBXBuildFile; fileRef = 83AA5D281F6E30080020821C /* VGMInterface.m */; };
-		83AA5D2E1F6E30080020821C /* VGMContainer.m in Sources */ = {isa = PBXBuildFile; fileRef = 83AA5D2A1F6E30080020821C /* VGMContainer.m */; };
+		836F705C18BDC40E0095E648 /* VGMDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 836F705B18BDC40E0095E648 /* VGMDecoder.swift */; };
+		83AA5D2D1F6E30080020821C /* VGMInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83AA5D281F6E30080020821C /* VGMInterface.swift */; };
+		83AA5D2E1F6E30080020821C /* VGMContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83AA5D2A1F6E30080020821C /* VGMContainer.swift */; };
 		83C2806720E4ED3500823BF9 /* libvgmstream.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8394628720E4EC8300B45CEA /* libvgmstream.framework */; };
 		83C2806820E4ED3D00823BF9 /* libvgmstream.framework in CopyFiles */ = {isa = PBXBuildFile; fileRef = 8394628720E4EC8300B45CEA /* libvgmstream.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
@@ -51,12 +51,10 @@
 
 /* Begin PBXFileReference section */
 		833F68491CDBCAC000AFB9F0 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		8340888B1F6F604A00DCD404 /* VGMMetadataReader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VGMMetadataReader.m; sourceTree = "<group>"; };
-		8340888D1F6F604B00DCD404 /* VGMMetadataReader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VGMMetadataReader.h; sourceTree = "<group>"; };
+		8340888B1F6F604A00DCD404 /* VGMMetadataReader.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VGMMetadataReader.swift; sourceTree = "<group>"; };
 		834A42A8287AEDFB00EB9D9B /* AudioChunk.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AudioChunk.h; path = ../../../Audio/Shared/AudioChunk.h; sourceTree = "<group>"; };
 		834D19142D7F959600F13B89 /* CogAudio.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = CogAudio.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		835D241E235AB318009A1251 /* VGMPropertiesReader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VGMPropertiesReader.m; sourceTree = "<group>"; };
-		835D241F235AB319009A1251 /* VGMPropertiesReader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VGMPropertiesReader.h; sourceTree = "<group>"; };
+		835D241E235AB318009A1251 /* VGMPropertiesReader.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VGMPropertiesReader.swift; sourceTree = "<group>"; };
 		836F6B1018BDB80D0095E648 /* vgmstream.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = vgmstream.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		836F6B1318BDB80D0095E648 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
 		836F6B1618BDB80D0095E648 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -66,15 +64,13 @@
 		836F6B1D18BDB80D0095E648 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		836F6B1F18BDB80D0095E648 /* vgmstream-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "vgmstream-Prefix.pch"; sourceTree = "<group>"; };
 		836F6B6718BDB8880095E648 /* libvgmstream.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = libvgmstream.xcodeproj; path = ../../Frameworks/vgmstream/libvgmstream.xcodeproj; sourceTree = "<group>"; };
-		836F705A18BDC40E0095E648 /* VGMDecoder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VGMDecoder.h; sourceTree = "<group>"; };
-		836F705B18BDC40E0095E648 /* VGMDecoder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VGMDecoder.m; sourceTree = "<group>"; };
+		836F705B18BDC40E0095E648 /* VGMDecoder.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VGMDecoder.swift; sourceTree = "<group>"; };
 		836F706018BDC84D0095E648 /* Plugin.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Plugin.h; path = ../../../Audio/Plugin.h; sourceTree = "<group>"; };
+		AA5700010000000000000001 /* vgmstream-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "vgmstream-Bridging-Header.h"; sourceTree = "<group>"; };
 		836F706118BDC8650095E648 /* PlaylistControllerEnums.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PlaylistControllerEnums.h; path = ../../../Playlist/PlaylistControllerEnums.h; sourceTree = "<group>"; };
 		83747BF02862D9260021245F /* Shared.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
-		83AA5D281F6E30080020821C /* VGMInterface.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VGMInterface.m; sourceTree = "<group>"; };
-		83AA5D2A1F6E30080020821C /* VGMContainer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VGMContainer.m; sourceTree = "<group>"; };
-		83AA5D2B1F6E30080020821C /* VGMInterface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VGMInterface.h; sourceTree = "<group>"; };
-		83AA5D2C1F6E30080020821C /* VGMContainer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VGMContainer.h; sourceTree = "<group>"; };
+		83AA5D281F6E30080020821C /* VGMInterface.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VGMInterface.swift; sourceTree = "<group>"; };
+		83AA5D2A1F6E30080020821C /* VGMContainer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VGMContainer.swift; sourceTree = "<group>"; };
 		83AA5D2F1F6E301B0020821C /* Logging.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Logging.h; path = ../../../Utils/Logging.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -134,20 +130,16 @@
 		836F6B1918BDB80D0095E648 /* vgmstream */ = {
 			isa = PBXGroup;
 			children = (
-				835D241F235AB319009A1251 /* VGMPropertiesReader.h */,
-				835D241E235AB318009A1251 /* VGMPropertiesReader.m */,
-				8340888D1F6F604B00DCD404 /* VGMMetadataReader.h */,
-				8340888B1F6F604A00DCD404 /* VGMMetadataReader.m */,
-				83AA5D2C1F6E30080020821C /* VGMContainer.h */,
-				83AA5D2A1F6E30080020821C /* VGMContainer.m */,
-				83AA5D2B1F6E30080020821C /* VGMInterface.h */,
-				83AA5D281F6E30080020821C /* VGMInterface.m */,
+				835D241E235AB318009A1251 /* VGMPropertiesReader.swift */,
+				8340888B1F6F604A00DCD404 /* VGMMetadataReader.swift */,
+				83AA5D2A1F6E30080020821C /* VGMContainer.swift */,
+				83AA5D281F6E30080020821C /* VGMInterface.swift */,
 				836F706118BDC8650095E648 /* PlaylistControllerEnums.h */,
-				836F705A18BDC40E0095E648 /* VGMDecoder.h */,
-				836F705B18BDC40E0095E648 /* VGMDecoder.m */,
+				836F705B18BDC40E0095E648 /* VGMDecoder.swift */,
 				83AA5D2F1F6E301B0020821C /* Logging.h */,
 				834A42A8287AEDFB00EB9D9B /* AudioChunk.h */,
 				836F706018BDC84D0095E648 /* Plugin.h */,
+				AA5700010000000000000001 /* vgmstream-Bridging-Header.h */,
 				836F6B1A18BDB80D0095E648 /* Supporting Files */,
 			);
 			path = vgmstream;
@@ -265,11 +257,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8340888E1F6F604C00DCD404 /* VGMMetadataReader.m in Sources */,
-				83AA5D2D1F6E30080020821C /* VGMInterface.m in Sources */,
-				83AA5D2E1F6E30080020821C /* VGMContainer.m in Sources */,
-				835D2420235AB319009A1251 /* VGMPropertiesReader.m in Sources */,
-				836F705C18BDC40E0095E648 /* VGMDecoder.m in Sources */,
+				8340888E1F6F604C00DCD404 /* VGMMetadataReader.swift in Sources */,
+				83AA5D2D1F6E30080020821C /* VGMInterface.swift in Sources */,
+				83AA5D2E1F6E30080020821C /* VGMContainer.swift in Sources */,
+				835D2420235AB319009A1251 /* VGMPropertiesReader.swift in Sources */,
+				836F705C18BDC40E0095E648 /* VGMDecoder.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -458,6 +450,8 @@
 				INFOPLIST_FILE = "vgmstream/vgmstream-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = org.cogx.vgmstream;
+				SWIFT_OBJC_BRIDGING_HEADER = "vgmstream/vgmstream-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -482,6 +476,8 @@
 				INFOPLIST_FILE = "vgmstream/vgmstream-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = org.cogx.vgmstream;
+				SWIFT_OBJC_BRIDGING_HEADER = "vgmstream/vgmstream-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;

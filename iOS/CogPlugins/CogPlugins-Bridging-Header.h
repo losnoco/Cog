@@ -86,4 +86,7 @@ static const int WavPackModeFloat = MODE_FLOAT;
 #import <Syntrax_c/jxs.h>
 #import <Syntrax_c/jaytrax.h>
 
+#import <libvgmstream/libvgmstream.h>
+#import <libvgmstream/libvgmstream_streamfile.h>
+
 #import "../../Utils/CogURLNormalization.h"
