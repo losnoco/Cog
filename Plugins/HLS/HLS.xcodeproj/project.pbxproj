@@ -10,13 +10,13 @@
 		8C625E311C9642B546047925 /* CogAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7D7B0A0F6B6C8E3780052B13 /* CogAudio.framework */; };
 		8D5B49B0048680CD000E48DA /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C167DFE841241C02AAC07 /* InfoPlist.strings */; };
 		8D5B49B4048680CD000E48DA /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1058C7ADFEA557BF11CA2CBB /* Cocoa.framework */; };
-		HLS10001 /* HLSDecoder.m in Sources */ = {isa = PBXBuildFile; fileRef = HLS10000 /* HLSDecoder.m */; };
-		HLS10003 /* HLSPlaylistParser.m in Sources */ = {isa = PBXBuildFile; fileRef = HLS10002 /* HLSPlaylistParser.m */; };
-		HLS10005 /* HLSSegmentManager.m in Sources */ = {isa = PBXBuildFile; fileRef = HLS10004 /* HLSSegmentManager.m */; };
-		HLS10007 /* HLSMemorySource.m in Sources */ = {isa = PBXBuildFile; fileRef = HLS10006 /* HLSMemorySource.m */; };
-		HLS10009 /* HLSPlaylist.m in Sources */ = {isa = PBXBuildFile; fileRef = HLS10008 /* HLSPlaylist.m */; };
-		HLS10011 /* HLSSegment.m in Sources */ = {isa = PBXBuildFile; fileRef = HLS10010 /* HLSSegment.m */; };
-		HLS10013 /* HLSVariant.m in Sources */ = {isa = PBXBuildFile; fileRef = HLS10012 /* HLSVariant.m */; };
+		HLS10001 /* HLSDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = HLS10000 /* HLSDecoder.swift */; };
+		HLS10003 /* HLSPlaylistParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = HLS10002 /* HLSPlaylistParser.swift */; };
+		HLS10005 /* HLSSegmentManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = HLS10004 /* HLSSegmentManager.swift */; };
+		HLS10007 /* HLSMemorySource.swift in Sources */ = {isa = PBXBuildFile; fileRef = HLS10006 /* HLSMemorySource.swift */; };
+		HLS10009 /* HLSPlaylist.swift in Sources */ = {isa = PBXBuildFile; fileRef = HLS10008 /* HLSPlaylist.swift */; };
+		HLS10011 /* HLSSegment.swift in Sources */ = {isa = PBXBuildFile; fileRef = HLS10010 /* HLSSegment.swift */; };
+		HLS10013 /* HLSVariant.swift in Sources */ = {isa = PBXBuildFile; fileRef = HLS10012 /* HLSVariant.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -33,20 +33,13 @@
 		8D5B49B7048680CD000E48DA /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8E8D401B0CBAFEF200135C1B /* Plugin.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = Plugin.h; path = ../../Audio/Plugin.h; sourceTree = SOURCE_ROOT; };
 		D2F7E65807B2D6F200F64583 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = /System/Library/Frameworks/CoreData.framework; sourceTree = "<absolute>"; };
-		HLS10000 /* HLSDecoder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLSDecoder.m; sourceTree = "<group>"; };
-		HLS10002 /* HLSPlaylistParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLSPlaylistParser.m; sourceTree = "<group>"; };
-		HLS10004 /* HLSSegmentManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLSSegmentManager.m; sourceTree = "<group>"; };
-		HLS10006 /* HLSMemorySource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLSMemorySource.m; sourceTree = "<group>"; };
-		HLS10008 /* HLSPlaylist.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLSPlaylist.m; sourceTree = "<group>"; };
-		HLS10010 /* HLSSegment.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLSSegment.m; sourceTree = "<group>"; };
-		HLS10012 /* HLSVariant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HLSVariant.m; sourceTree = "<group>"; };
-		HLS10014 /* HLSDecoder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLSDecoder.h; sourceTree = "<group>"; };
-		HLS10015 /* HLSPlaylistParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLSPlaylistParser.h; sourceTree = "<group>"; };
-		HLS10016 /* HLSSegmentManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLSSegmentManager.h; sourceTree = "<group>"; };
-		HLS10017 /* HLSMemorySource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLSMemorySource.h; sourceTree = "<group>"; };
-		HLS10018 /* HLSPlaylist.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLSPlaylist.h; sourceTree = "<group>"; };
-		HLS10019 /* HLSSegment.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLSSegment.h; sourceTree = "<group>"; };
-		HLS10020 /* HLSVariant.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HLSVariant.h; sourceTree = "<group>"; };
+		HLS10000 /* HLSDecoder.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HLSDecoder.swift; sourceTree = "<group>"; };
+		HLS10002 /* HLSPlaylistParser.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HLSPlaylistParser.swift; sourceTree = "<group>"; };
+		HLS10004 /* HLSSegmentManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HLSSegmentManager.swift; sourceTree = "<group>"; };
+		HLS10006 /* HLSMemorySource.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HLSMemorySource.swift; sourceTree = "<group>"; };
+		HLS10008 /* HLSPlaylist.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HLSPlaylist.swift; sourceTree = "<group>"; };
+		HLS10010 /* HLSSegment.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HLSSegment.swift; sourceTree = "<group>"; };
+		HLS10012 /* HLSVariant.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HLSVariant.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,20 +92,13 @@
 				834A42BA287AFAEF00EB9D9B /* AudioChunk.h */,
 				83849130180818B100E7332D /* Logging.h */,
 				8E8D401B0CBAFEF200135C1B /* Plugin.h */,
-				HLS10014 /* HLSDecoder.h */,
-				HLS10000 /* HLSDecoder.m */,
-				HLS10015 /* HLSPlaylistParser.h */,
-				HLS10002 /* HLSPlaylistParser.m */,
-				HLS10016 /* HLSSegmentManager.h */,
-				HLS10004 /* HLSSegmentManager.m */,
-				HLS10017 /* HLSMemorySource.h */,
-				HLS10006 /* HLSMemorySource.m */,
-				HLS10018 /* HLSPlaylist.h */,
-				HLS10008 /* HLSPlaylist.m */,
-				HLS10019 /* HLSSegment.h */,
-				HLS10010 /* HLSSegment.m */,
-				HLS10020 /* HLSVariant.h */,
-				HLS10012 /* HLSVariant.m */,
+				HLS10000 /* HLSDecoder.swift */,
+				HLS10002 /* HLSPlaylistParser.swift */,
+				HLS10004 /* HLSSegmentManager.swift */,
+				HLS10006 /* HLSMemorySource.swift */,
+				HLS10008 /* HLSPlaylist.swift */,
+				HLS10010 /* HLSSegment.swift */,
+				HLS10012 /* HLSVariant.swift */,
 			);
 			name = Classes;
 			sourceTree = "<group>";
@@ -224,13 +210,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				HLS10001 /* HLSDecoder.m in Sources */,
-				HLS10003 /* HLSPlaylistParser.m in Sources */,
-				HLS10005 /* HLSSegmentManager.m in Sources */,
-				HLS10007 /* HLSMemorySource.m in Sources */,
-				HLS10009 /* HLSPlaylist.m in Sources */,
-				HLS10011 /* HLSSegment.m in Sources */,
-				HLS10013 /* HLSVariant.m in Sources */,
+				HLS10001 /* HLSDecoder.swift in Sources */,
+				HLS10003 /* HLSPlaylistParser.swift in Sources */,
+				HLS10005 /* HLSSegmentManager.swift in Sources */,
+				HLS10007 /* HLSMemorySource.swift in Sources */,
+				HLS10009 /* HLSPlaylist.swift in Sources */,
+				HLS10011 /* HLSSegment.swift in Sources */,
+				HLS10013 /* HLSVariant.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -262,6 +248,7 @@
 				INFOPLIST_FILE = Info.plist;
 				OBJROOT = ../../build;
 				PRODUCT_BUNDLE_IDENTIFIER = org.cogx.cog.hls;
+				SWIFT_VERSION = 5.0;
 				PRODUCT_NAME = HLS;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -282,6 +269,7 @@
 				INFOPLIST_FILE = Info.plist;
 				OBJROOT = ../../build;
 				PRODUCT_BUNDLE_IDENTIFIER = org.cogx.cog.hls;
+				SWIFT_VERSION = 5.0;
 				PRODUCT_NAME = HLS;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;

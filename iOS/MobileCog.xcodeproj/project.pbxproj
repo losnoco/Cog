@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		015FFDDEC0B1AA6F22CD8E97 /* VUMeterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41E6832858CBCBE4960E6F31 /* VUMeterView.swift */; };
+		03CC84D57E83196537378FEB /* HLSMemorySource.swift in Sources */ = {isa = PBXBuildFile; fileRef = B147145740EB3D0FE444983B /* HLSMemorySource.swift */; };
 		056433AE28170C5044BE271A /* Syntrax_c.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 13F1B0575A12665BAE01AAAC /* Syntrax_c.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		05A53122DB5C0CA77D597723 /* SilenceSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEC253AB57C4FFCE1A84711B /* SilenceSource.swift */; };
 		062940EF34A69E986610B412 /* HighlyQuixotic.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B6C40369FED30EEB66982F3D /* HighlyQuixotic.framework */; };
@@ -18,6 +19,7 @@
 		0D83B1F7DE6AAEDDC13A65BE /* fx97.pxt in Resources */ = {isa = PBXBuildFile; fileRef = 6F691F71FA4097449A3783A2 /* fx97.pxt */; };
 		0D9ADE3FD4314E919829FE54 /* AdPlugContainer.mm in Sources */ = {isa = PBXBuildFile; fileRef = C893221822045541049781D9 /* AdPlugContainer.mm */; };
 		0DD81BB52DC33636241059C6 /* HighlyExperimental.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4E3CBE07E9B01DF7251BDC5F /* HighlyExperimental.framework */; };
+		0E7D982F99430B39E994A94F /* HLSDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DFBE0388EA6E7BA7EBF591B /* HLSDecoder.swift */; };
 		0F2A692AD2381458CE47EDB9 /* CueSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F99E0DFC3CAB3A296DAF0DA /* CueSheet.swift */; };
 		10162115CB0A14B3BD6899C0 /* OMPTMetadataReader.mm in Sources */ = {isa = PBXBuildFile; fileRef = D2A2CF3BFFAB656CDF2CA4B8 /* OMPTMetadataReader.mm */; };
 		10B3FA2BA75A8BE3DA72E46C /* VGMDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EF355FC5F1AD30F93FD103C /* VGMDecoder.swift */; settings = {COMPILER_FLAGS = "-DVGM_USE_ATRAC9 -DVGM_USE_FFMPEG -DVGM_USE_G719 -DVGM_USE_G7221 -DVGM_USE_MPEG -DVGM_USE_VORBIS -D__MACOSX__"; }; };
@@ -40,7 +42,6 @@
 		27E6ABBA7EE4507B599809ED /* libavutil.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 667C24D5C3DDDF616A7BDD03 /* libavutil.xcframework */; };
 		29889B1C5E7C1E8FEDF6833F /* File_Extractor.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2F05F10D669068268BFDB49 /* File_Extractor.framework */; };
 		2A090A7FB29F457F50515C5A /* HivelyPlayer.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 532C99773A73F4B0A63DB0A3 /* HivelyPlayer.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		2CD6DD50F641FDF9EC8A37FC /* HLSMemorySource.m in Sources */ = {isa = PBXBuildFile; fileRef = BF27B2F8D72FC2A16E0EB2A8 /* HLSMemorySource.m */; };
 		2D30CF5D28C637DC10C7430D /* FileSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20FAC6FC49AE989179483286 /* FileSource.swift */; };
 		3068B3435515F79CF9B5C33D /* MIDIContainer.mm in Sources */ = {isa = PBXBuildFile; fileRef = B29F7CEB74A50703629F0CF4 /* MIDIContainer.mm */; };
 		31D0E047A6A92AFAB47913BA /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A296A233F25B5BC7CB708962 /* WaveformView.swift */; };
@@ -49,11 +50,11 @@
 		325350F8EF006BF49FF2AC8C /* CogAudio.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 843D758B5E3FD2015CBD376D /* CogAudio.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		32D62F8A98C7B66CCFBC87C1 /* CogPluginsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B349D4AFBFAFE796A30C3AD /* CogPluginsTests.swift */; };
 		34F319D44CA1E88ED2862524 /* MP3Fixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47F4C4EF508D4896E97517AA /* MP3Fixtures.swift */; };
+		351B4EB8FAE1440130FCA2D0 /* HLSPlaylistParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDD07AF3DD13AE57AD61FAB4 /* HLSPlaylistParser.swift */; };
 		37FE9F01A44C227FAE9B95A5 /* FFMPEGContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADB35BFD4CB2DBB380F313D2 /* FFMPEGContainer.swift */; };
 		38FAA431BA1DCFE55A07356C /* AdPlugDecoder.mm in Sources */ = {isa = PBXBuildFile; fileRef = 683CBD5DC3A478614F1881FE /* AdPlugDecoder.mm */; };
 		390160FF89C3F13D205848DB /* libogg.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = E78516014F8B59511921B7B1 /* libogg.xcframework */; };
 		3910DE47ADFF7FE0A1AA911C /* HivelyPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 532C99773A73F4B0A63DB0A3 /* HivelyPlayer.framework */; };
-		39B53CC60E41FFFA194A0A65 /* HLSVariant.m in Sources */ = {isa = PBXBuildFile; fileRef = 30CA821FB86049864458FA85 /* HLSVariant.m */; };
 		39CEE9B810B723B118BA8E55 /* TagLibMetadataReader.m in Sources */ = {isa = PBXBuildFile; fileRef = A7C9A4FFC588A2137FC04653 /* TagLibMetadataReader.m */; };
 		3A096AD9C67A7359B1A96103 /* mGBA.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 085FA552679C58FA488A1620 /* mGBA.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		3CC9FC16754D257C275A5AC3 /* libid3tag.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 019ADF4B49F7C630B2C00750 /* libid3tag.xcframework */; };
@@ -63,15 +64,14 @@
 		402C04ECAB265B8C9D828C8A /* sidplayfp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB821A988F522F49086C420E /* sidplayfp.framework */; };
 		41012110BA6ADD8E8343C855 /* M3uContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F55B5F22170A396E8658E4A /* M3uContainer.swift */; };
 		44F439990135AAE534EBCEC5 /* SpectrumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0370650B61067CFC89A424D /* SpectrumView.swift */; };
+		459C117B09201613C510CB5C /* HLSPlaylist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60263FF979333EBA24B60764 /* HLSPlaylist.swift */; };
 		45ACBDFCFD1DD1D26C13734B /* OpusDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 828CE2F7B941332C7B9AB3A6 /* OpusDecoder.swift */; };
 		4679C83C35D5CF82C7EBB503 /* SidMetadataReader.mm in Sources */ = {isa = PBXBuildFile; fileRef = CB96A5BAE8525021B1DEB4DD /* SidMetadataReader.mm */; };
 		473B65903619C7E9B4DF1E8C /* libopus.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9589F8429AC738EFB618FA3E /* libopus.xcframework */; };
 		47E2955EF3295967D700ED4B /* CueSheetContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD56ECF1DA7D656D62F8B7D9 /* CueSheetContainer.swift */; };
 		498FFF40FD1C9F55B46F2938 /* HVLMetadataReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7890EF0AD51B00EC7A9126 /* HVLMetadataReader.swift */; };
 		49F75DE7824677EAB795916E /* SidSongLengths.mm in Sources */ = {isa = PBXBuildFile; fileRef = A5FDBE67E662C7F503CFCE73 /* SidSongLengths.mm */; };
-		4A94C004EF2247E61DD62906 /* HLSSegmentManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 5FB1D83AA44D044896DAF7FF /* HLSSegmentManager.m */; };
 		4D564EF56BBC29798548AC15 /* nuked_sc55.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6CDAD83EBE73EAC5C970B33D /* nuked_sc55.framework */; };
-		4DA55AC3B6337B4751DC6D26 /* HLSDecoder.m in Sources */ = {isa = PBXBuildFile; fileRef = A8E46B0A6FBA07C23CEEB297 /* HLSDecoder.m */; };
 		4DE67D8FCD330EFA7EBA5AEB /* lazyusf2.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 6FD67553F81F4969C5738A0D /* lazyusf2.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		4E83CBB569FFEDC11F59389D /* resampler.c in Sources */ = {isa = PBXBuildFile; fileRef = B833D161B2B95DFA3FC8DBFD /* resampler.c */; };
 		50422BFAAA0E6F6A3162E91F /* CogPlugins.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 681B3E839D0E192A690222C4 /* CogPlugins.framework */; };
@@ -100,6 +100,7 @@
 		708FF8AA5805642458BC6318 /* libvorbisfile.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 484B12BD156A475E5A43AF8D /* libvorbisfile.xcframework */; };
 		70B81652DBEE4CD771ECDEC7 /* LastFMAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = D879007E42C4088AC20AC818 /* LastFMAPI.swift */; };
 		72575C9296F636802692F3E1 /* ArchiveContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9110B419C313A47DBD47090E /* ArchiveContainer.swift */; };
+		72C71F4C3C77EF6CA8BBCECF /* HLSVariant.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA8939AA5C458E2A27CAF734 /* HLSVariant.swift */; };
 		730A757E6B41EFC05D036AA0 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 70BA5804918B7E26B3153C57 /* Foundation.framework */; };
 		74CD013E1CB8352E46669BBB /* libAdPlug.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 1AC3E5E4E639E44129F4C524 /* libAdPlug.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		77765602EDDEBD8D7723A978 /* psflib.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = F30C12771D00C495945E383B /* psflib.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -147,18 +148,17 @@
 		AF3B5173B7E31EACF8039DD2 /* fileprovider.mm in Sources */ = {isa = PBXBuildFile; fileRef = D6308C6E5C5F4BA02A0C1866 /* fileprovider.mm */; };
 		AFAA97A7CD84215BC9275441 /* roms.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B666CD9F251D5201F3B8093E /* roms.cpp */; };
 		B044E9C6AB8119E755C46045 /* vio2sf.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 51C032A0F3E6E79A6FD61DFC /* vio2sf.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		B16366B4A107A1DDF5DCBD9D /* HLSPlaylist.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D891F4B85609F1E02A07D61 /* HLSPlaylist.m */; };
 		B1A97DA14FB2FABE35237189 /* GeneralUserGS-Drums.sf3 in Resources */ = {isa = PBXBuildFile; fileRef = 5C17991CE27509B9B5142ED0 /* GeneralUserGS-Drums.sf3 */; };
 		B5E7CD172C728F63F23D45E5 /* AudioScrobbler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944CD3EC27C2CEAECF2A77A5 /* AudioScrobbler.swift */; };
 		B69282C19DAF86DF2C96D4DC /* libvorbis.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 94773D810AFC2CF97E33C2A3 /* libvorbis.xcframework */; };
 		B74595DF082BC1778FCD08EA /* GeneralUserGS.sf3 in Resources */ = {isa = PBXBuildFile; fileRef = D1CE5BD588F43A7ECF044221 /* GeneralUserGS.sf3 */; };
 		B755C34E207534B200C0FED7 /* OutputMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFADF619D205FB77124E6CD4 /* OutputMeter.swift */; };
-		B77AC090D246735F6F40317B /* HLSSegment.m in Sources */ = {isa = PBXBuildFile; fileRef = 384C3ABA497C71CD980DDA19 /* HLSSegment.m */; };
 		BC81318A7CD897E52081C83E /* libvgm-player.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 473A22E40B152B3A740A8EB0 /* libvgm-player.xcframework */; };
 		BCACE68103D3B50E3383DADF /* jxsDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1DD65162EF189EE07640BDC /* jxsDecoder.swift */; };
 		BCEDC3D519FAE1F7864C087B /* libvgmPropertiesReader.mm in Sources */ = {isa = PBXBuildFile; fileRef = 95701CD1532DCD29093ED21B /* libvgmPropertiesReader.mm */; };
 		BD7B1F59CBEF6849D6CCD5B5 /* psflib.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F30C12771D00C495945E383B /* psflib.framework */; };
 		BD9552CAABBF11F19816CFAD /* MP3ChapterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 328529C08DC6D9D87626E6D8 /* MP3ChapterTests.swift */; };
+		BF780AF8139C4EB6A8DD28F7 /* HLSSegmentManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF2E21BA0E20D593F849B170 /* HLSSegmentManager.swift */; };
 		C18B39004565F5ACD88A8AFC /* GameMetadataReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F327DFB3B969FF05E2C55234 /* GameMetadataReader.swift */; };
 		C1D600A66C6D55C9BC838DC5 /* libtag.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6DC7906614491BDF2E01CF7 /* libtag.xcframework */; };
 		C20E776E733D0A549FB7984C /* ArchiveSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46AA39C7275966731719655C /* ArchiveSource.swift */; };
@@ -171,7 +171,6 @@
 		CB5E8E6F1C26CBA6CE94B750 /* libavcodec.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A0EF53735C6DF4F794E3E321 /* libavcodec.xcframework */; };
 		CB67BE88DC354F4638A092F7 /* libOpenMPT.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 70A08385D3EBB2682A30F39D /* libOpenMPT.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		D012D877F9AC4DDC7B8178F1 /* GameContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F63A028B41B9246F693CFF9 /* GameContainer.swift */; };
-		D020C7A21F483368666A4FEE /* HLSPlaylistParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 9343694E8B2857434E66809F /* HLSPlaylistParser.m */; };
 		D4955CE8F9E6E76A776EBD7F /* HighlyQuixotic.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B6C40369FED30EEB66982F3D /* HighlyQuixotic.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		D632E0EA9178D1424F2AF004 /* tg300b.sflist.json in Resources */ = {isa = PBXBuildFile; fileRef = E9261831209C36A4CB9BEA60 /* tg300b.sflist.json */; };
 		D673C7E8A201BB50C031AD78 /* opl3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9CF9C2F2B9DDA99D4C63675A /* opl3.cpp */; };
@@ -205,6 +204,7 @@
 		F405DEACA3C577FE4B487350 /* fx98.pxt in Resources */ = {isa = PBXBuildFile; fileRef = B40964ADDC2FF86BDB936267 /* fx98.pxt */; };
 		F485CF8CF4C41DE162C59504 /* CueSheetTrack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40A595F1762A1B3DB7A68655 /* CueSheetTrack.swift */; };
 		F61150A6AD40CD07316B17E3 /* HTTPSource.m in Sources */ = {isa = PBXBuildFile; fileRef = B48234EB136E9F658AB65827 /* HTTPSource.m */; };
+		F757AEB1823DA21D0FAA78CB /* HLSSegment.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C1922905D4CB7F4BDA1DA3 /* HLSSegment.swift */; };
 		F815EFED9F3EB48B9894412F /* PlaylistLoaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B49EB3B9474F202D166CC8D /* PlaylistLoaderTests.swift */; };
 		F85A78AF67240416AF39D328 /* picture.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B211DDD5245EC317DDD9DF8 /* picture.c */; };
 		FAFCBBD2FC2AA56CE1EB41CC /* libvgmContainer.mm in Sources */ = {isa = PBXBuildFile; fileRef = FC735CCDBE1804B0B6FCDEDE /* libvgmContainer.mm */; };
@@ -644,7 +644,6 @@
 		088B157AC72281CE887BDDB2 /* mGBA.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = mGBA.xcodeproj; path = ../Frameworks/mGBA/mGBA.xcodeproj; sourceTree = SOURCE_ROOT; };
 		08A15506AAB53F24B32C54A6 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Secrets.swift; path = ../Generated/Secrets.swift; sourceTree = SOURCE_ROOT; };
 		09C179CF3A07BE3E588BDBCF /* PlsContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = PlsContainer.swift; path = ../Plugins/Pls/PlsContainer.swift; sourceTree = SOURCE_ROOT; };
-		09FD061E41F1DE6461DC1C88 /* HLSMemorySource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = HLSMemorySource.h; path = ../Plugins/HLS/HLSMemorySource.h; sourceTree = SOURCE_ROOT; };
 		0D3D2BCFCFEB97ED1B75A623 /* adplug.db */ = {isa = PBXFileReference; lastKnownFileType = file; name = adplug.db; path = ../Frameworks/AdPlug/AdPlug/database/adplug.db; sourceTree = SOURCE_ROOT; };
 		0DB7E483BAAB2817377FA994 /* OMPTDecoder.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = OMPTDecoder.mm; path = ../Plugins/OpenMPT/OpenMPT/OMPTDecoder.mm; sourceTree = SOURCE_ROOT; };
 		10F0AB0D9FBB985464A3B2F8 /* GameDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = GameDecoder.swift; path = ../Plugins/GME/GameDecoder.swift; sourceTree = SOURCE_ROOT; };
@@ -655,7 +654,6 @@
 		177CD5FC75D1BFE8880613A3 /* CogPlugins-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = "4"; lastKnownFileType = sourcecode.c.h; path = "CogPlugins/CogPlugins-Bridging-Header.h"; sourceTree = "<group>"; };
 		17D6E4A7402DA5DE779545B4 /* FlacDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = FlacDecoder.swift; path = ../Plugins/Flac/FlacDecoder.swift; sourceTree = SOURCE_ROOT; };
 		1A90C8DB442E8F8748320BA0 /* MIDIDecoder.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = MIDIDecoder.mm; path = ../Plugins/MIDI/MIDI/MIDIDecoder.mm; sourceTree = SOURCE_ROOT; };
-		1D891F4B85609F1E02A07D61 /* HLSPlaylist.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; fileEncoding = "4"; name = HLSPlaylist.m; path = ../Plugins/HLS/HLSPlaylist.m; sourceTree = SOURCE_ROOT; };
 		1ECDE68D2C7E946E6B4E0261 /* AUPlayer.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = AUPlayer.mm; path = ../Plugins/MIDI/MIDI/AUPlayer.mm; sourceTree = SOURCE_ROOT; };
 		1F63A028B41B9246F693CFF9 /* GameContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = GameContainer.swift; path = ../Plugins/GME/GameContainer.swift; sourceTree = SOURCE_ROOT; };
 		20FAC6FC49AE989179483286 /* FileSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = FileSource.swift; path = ../Plugins/FileSource/FileSource.swift; sourceTree = SOURCE_ROOT; };
@@ -669,14 +667,12 @@
 		2CE8C238D93B840EC686714C /* FileSource-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = "FileSource-Bridging-Header.h"; path = "../Plugins/FileSource/FileSource-Bridging-Header.h"; sourceTree = SOURCE_ROOT; };
 		2E72132E352A1CBE81B810BA /* VGMContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = VGMContainer.swift; path = ../Plugins/vgmstream/vgmstream/VGMContainer.swift; sourceTree = SOURCE_ROOT; };
 		2E7CB09B62BFC39EA72D04EC /* APLFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = APLFile.swift; path = ../Plugins/APL/APLFile.swift; sourceTree = SOURCE_ROOT; };
-		30CA821FB86049864458FA85 /* HLSVariant.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; fileEncoding = "4"; name = HLSVariant.m; path = ../Plugins/HLS/HLSVariant.m; sourceTree = SOURCE_ROOT; };
 		312DCD14A343F771C341CE2E /* fileprovider.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = fileprovider.h; path = ../Plugins/AdPlug/AdPlug/fileprovider.h; sourceTree = SOURCE_ROOT; };
 		328529C08DC6D9D87626E6D8 /* MP3ChapterTests.swift */ = {isa = PBXFileReference; fileEncoding = "4"; lastKnownFileType = sourcecode.swift; path = CogPluginsTests/MP3ChapterTests.swift; sourceTree = "<group>"; };
 		342FF2164A46E59039C68200 /* Syntrax_c.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = Syntrax_c.xcodeproj; path = "../Frameworks/Syntrax-c/Syntrax_c.xcodeproj"; sourceTree = SOURCE_ROOT; };
 		346F13B3A733127947BDA2D3 /* vgmstream-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = "vgmstream-Bridging-Header.h"; path = "../Plugins/vgmstream/vgmstream/vgmstream-Bridging-Header.h"; sourceTree = SOURCE_ROOT; };
 		3550EC25063BC459CE3B0111 /* OMPTContainer.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = OMPTContainer.mm; path = ../Plugins/OpenMPT/OpenMPT/OMPTContainer.mm; sourceTree = SOURCE_ROOT; };
 		356E8BAD9C754F17169B3C9D /* CogPlaylist.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = CogPlaylist.xcodeproj; path = ../CogPlaylist/CogPlaylist.xcodeproj; sourceTree = SOURCE_ROOT; };
-		384C3ABA497C71CD980DDA19 /* HLSSegment.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; fileEncoding = "4"; name = HLSSegment.m; path = ../Plugins/HLS/HLSSegment.m; sourceTree = SOURCE_ROOT; };
 		3C639DD54DFB6C35DAED1BE5 /* CoreAudioDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = CoreAudioDecoder.swift; path = ../Plugins/CoreAudio/CoreAudioDecoder.swift; sourceTree = SOURCE_ROOT; };
 		3E614CEC2431896349FF20CD /* CogApp-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "CogApp-Info.plist"; sourceTree = "<group>"; };
 		3E752BEA4457DB2E2EE899D5 /* libOpenMPT.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = libOpenMPT.xcodeproj; path = ../Frameworks/OpenMPT/libOpenMPT.xcodeproj; sourceTree = SOURCE_ROOT; };
@@ -710,10 +706,9 @@
 		5F2967EF39D3B5BF923884AA /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = KeychainHelper.swift; path = ../Scrobbler/KeychainHelper.swift; sourceTree = SOURCE_ROOT; };
 		5F55B5F22170A396E8658E4A /* M3uContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = M3uContainer.swift; path = ../Plugins/M3u/M3uContainer.swift; sourceTree = SOURCE_ROOT; };
 		5F99E0DFC3CAB3A296DAF0DA /* CueSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = CueSheet.swift; path = ../Plugins/CueSheet/CueSheet.swift; sourceTree = SOURCE_ROOT; };
-		5FB1D83AA44D044896DAF7FF /* HLSSegmentManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; fileEncoding = "4"; name = HLSSegmentManager.m; path = ../Plugins/HLS/HLSSegmentManager.m; sourceTree = SOURCE_ROOT; };
 		5FC21F8478D9D2DE1142CB77 /* libswresample.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libswresample.xcframework; path = ../ThirdParty/ffmpeg/ios/libswresample.xcframework; sourceTree = SOURCE_ROOT; };
-		5FE55E37B6CC2F2A30FF50E1 /* HLSPlaylistParser.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = HLSPlaylistParser.h; path = ../Plugins/HLS/HLSPlaylistParser.h; sourceTree = SOURCE_ROOT; };
 		60156C1FBA80DDC0302EF210 /* yrw801.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = yrw801.h; path = ../Plugins/libvgmPlayer/yrw801.h; sourceTree = SOURCE_ROOT; };
+		60263FF979333EBA24B60764 /* HLSPlaylist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = HLSPlaylist.swift; path = ../Plugins/HLS/HLSPlaylist.swift; sourceTree = SOURCE_ROOT; };
 		644D14A6CEF05A0105659361 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		646099D3C9CB96D3B0FFD6B8 /* analyzer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = analyzer.c; path = ../Visualization/ThirdParty/deadbeef/analyzer.c; sourceTree = SOURCE_ROOT; };
 		64AAC71501F3E26D10305D52 /* File_Extractor.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = File_Extractor.xcodeproj; path = ../Frameworks/File_Extractor/File_Extractor.xcodeproj; sourceTree = SOURCE_ROOT; };
@@ -733,11 +728,11 @@
 		75A1B068B2B5BA2E5031E915 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
 		760AA75FD16080A8594895CD /* GME.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = GME.xcodeproj; path = ../Frameworks/GME/GME.xcodeproj; sourceTree = SOURCE_ROOT; };
 		773B19AABC4C60A7B58C1BFF /* CogPlugins.xcconfig */ = {isa = PBXFileReference; fileEncoding = "4"; lastKnownFileType = text.xcconfig; path = CogPlugins/CogPlugins.xcconfig; sourceTree = "<group>"; };
-		78E7ACF8EB9C59D642EF51C3 /* HLSSegment.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = HLSSegment.h; path = ../Plugins/HLS/HLSSegment.h; sourceTree = SOURCE_ROOT; };
 		79AD97CCD1F7C85A3636A357 /* ArchiveSource-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = "ArchiveSource-Bridging-Header.h"; path = "../Plugins/ArchiveSource/ArchiveSource/ArchiveSource-Bridging-Header.h"; sourceTree = SOURCE_ROOT; };
 		7B349D4AFBFAFE796A30C3AD /* CogPluginsTests.swift */ = {isa = PBXFileReference; fileEncoding = "4"; lastKnownFileType = sourcecode.swift; path = CogPluginsTests/CogPluginsTests.swift; sourceTree = "<group>"; };
 		7D454E45687C44F4B6C045E5 /* ShortenDecoder.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = ShortenDecoder.mm; path = ../Plugins/Shorten/ShortenDecoder.mm; sourceTree = SOURCE_ROOT; };
 		7DD2B6B17667D70AC17DE820 /* WavPack-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = "WavPack-Bridging-Header.h"; path = "../Plugins/WavPack/WavPack-Bridging-Header.h"; sourceTree = SOURCE_ROOT; };
+		7DFBE0388EA6E7BA7EBF591B /* HLSDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = HLSDecoder.swift; path = ../Plugins/HLS/HLSDecoder.swift; sourceTree = SOURCE_ROOT; };
 		8005DC2D80D1051BB71225F2 /* Opus-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = "Opus-Bridging-Header.h"; path = "../Plugins/Opus/Opus/Opus-Bridging-Header.h"; sourceTree = SOURCE_ROOT; };
 		806ABAE59D90B11957312B56 /* FFMPEG-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = "FFMPEG-Bridging-Header.h"; path = "../Plugins/FFMPEG/FFMPEG-Bridging-Header.h"; sourceTree = SOURCE_ROOT; };
 		828CE2F7B941332C7B9AB3A6 /* OpusDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = OpusDecoder.swift; path = ../Plugins/Opus/Opus/OpusDecoder.swift; sourceTree = SOURCE_ROOT; };
@@ -745,7 +740,6 @@
 		847547C7A234A361B4AC7642 /* Vorbis-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = "Vorbis-Bridging-Header.h"; path = "../Plugins/Vorbis/Vorbis-Bridging-Header.h"; sourceTree = SOURCE_ROOT; };
 		854F69ECFCF4596E5D564D73 /* VorbisDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = VorbisDecoder.swift; path = ../Plugins/Vorbis/VorbisDecoder.swift; sourceTree = SOURCE_ROOT; };
 		85FA7DFA2415E92EC34D71D4 /* HCDecoder.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = HCDecoder.mm; path = ../Plugins/HighlyComplete/HighlyComplete/HCDecoder.mm; sourceTree = SOURCE_ROOT; };
-		8632481B67A7D7C36D09F6E9 /* HLSDecoder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = HLSDecoder.h; path = ../Plugins/HLS/HLSDecoder.h; sourceTree = SOURCE_ROOT; };
 		869D93F89309673B0DBB2361 /* TagLibMetadataWriter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = TagLibMetadataWriter.h; path = ../Plugins/TagLib/TagLibMetadataWriter.h; sourceTree = SOURCE_ROOT; };
 		87601CF3C0471178CBA68F8F /* SidContainer.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = SidContainer.mm; path = ../Plugins/sidplay/SidContainer.mm; sourceTree = SOURCE_ROOT; };
 		89CA7DAB4E5E2BA565575C5D /* i_oplmusic.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; fileEncoding = "4"; name = i_oplmusic.cpp; path = ../Plugins/MIDI/MIDI/synthlib_doom/i_oplmusic.cpp; sourceTree = SOURCE_ROOT; };
@@ -757,7 +751,6 @@
 		9076F6C19007FC042C89AA9E /* jxsContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = jxsContainer.swift; path = ../Plugins/Syntrax/Syntrax/jxsContainer.swift; sourceTree = SOURCE_ROOT; };
 		9110B419C313A47DBD47090E /* ArchiveContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = ArchiveContainer.swift; path = ../Plugins/ArchiveSource/ArchiveSource/ArchiveContainer.swift; sourceTree = SOURCE_ROOT; };
 		92CE4384AB8EEB743CF83623 /* AdPlugMetadataReader.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = AdPlugMetadataReader.mm; path = ../Plugins/AdPlug/AdPlug/AdPlugMetadataReader.mm; sourceTree = SOURCE_ROOT; };
-		9343694E8B2857434E66809F /* HLSPlaylistParser.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; fileEncoding = "4"; name = HLSPlaylistParser.m; path = ../Plugins/HLS/HLSPlaylistParser.m; sourceTree = SOURCE_ROOT; };
 		93A3E14F83FC1E4439E5F2DE /* libvgmMetadataReader.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = libvgmMetadataReader.mm; path = ../Plugins/libvgmPlayer/libvgmMetadataReader.mm; sourceTree = SOURCE_ROOT; };
 		944CD3EC27C2CEAECF2A77A5 /* AudioScrobbler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AudioScrobbler.swift; path = ../Scrobbler/AudioScrobbler.swift; sourceTree = SOURCE_ROOT; };
 		94773D810AFC2CF97E33C2A3 /* libvorbis.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libvorbis.xcframework; path = ../ThirdParty/vorbis/ios/libvorbis.xcframework; sourceTree = SOURCE_ROOT; };
@@ -782,9 +775,7 @@
 		A5FDBE67E662C7F503CFCE73 /* SidSongLengths.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = SidSongLengths.mm; path = ../Plugins/sidplay/SidSongLengths.mm; sourceTree = SOURCE_ROOT; };
 		A6DC7906614491BDF2E01CF7 /* libtag.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libtag.xcframework; path = ../ThirdParty/taglib/ios/libtag.xcframework; sourceTree = SOURCE_ROOT; };
 		A7C9A4FFC588A2137FC04653 /* TagLibMetadataReader.m */ = {isa = PBXFileReference; explicitFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = TagLibMetadataReader.m; path = ../Plugins/TagLib/TagLibMetadataReader.m; sourceTree = SOURCE_ROOT; };
-		A7D3342E943AD2F82E286CAF /* HLSSegmentManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = HLSSegmentManager.h; path = ../Plugins/HLS/HLSSegmentManager.h; sourceTree = SOURCE_ROOT; };
 		A88FF21C170809EF7EE8762A /* SidSongLengths.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = SidSongLengths.h; path = ../Plugins/sidplay/SidSongLengths.h; sourceTree = SOURCE_ROOT; };
-		A8E46B0A6FBA07C23CEEB297 /* HLSDecoder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; fileEncoding = "4"; name = HLSDecoder.m; path = ../Plugins/HLS/HLSDecoder.m; sourceTree = SOURCE_ROOT; };
 		A9AC7DC0913152952B471D54 /* libvgmstream.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = libvgmstream.xcodeproj; path = ../Frameworks/vgmstream/libvgmstream.xcodeproj; sourceTree = SOURCE_ROOT; };
 		AAAA0C46EE047DA1701836EA /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		ABFA3E08F80F939F9ED4BE76 /* MSPlayer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; fileEncoding = "4"; name = MSPlayer.cpp; path = ../Plugins/MIDI/MIDI/MSPlayer.cpp; sourceTree = SOURCE_ROOT; };
@@ -794,19 +785,19 @@
 		ADF17C2AA4198DCA13D3F6DE /* circular_buffer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = circular_buffer.h; path = ../Plugins/HighlyComplete/HighlyComplete/circular_buffer.h; sourceTree = SOURCE_ROOT; };
 		AF3C48C11CAD822C6A81BFB5 /* OrganyaDecoder.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = OrganyaDecoder.mm; path = ../Plugins/Organya/OrganyaDecoder.mm; sourceTree = SOURCE_ROOT; };
 		AF9F8C39171D67D5228E0491 /* CueSheetDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = CueSheetDecoder.swift; path = ../Plugins/CueSheet/CueSheetDecoder.swift; sourceTree = SOURCE_ROOT; };
+		B147145740EB3D0FE444983B /* HLSMemorySource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = HLSMemorySource.swift; path = ../Plugins/HLS/HLSMemorySource.swift; sourceTree = SOURCE_ROOT; };
 		B29F7CEB74A50703629F0CF4 /* MIDIContainer.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = MIDIContainer.mm; path = ../Plugins/MIDI/MIDI/MIDIContainer.mm; sourceTree = SOURCE_ROOT; };
 		B2FCEBFA89FCEC692AA5E313 /* FFMPEGDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = FFMPEGDecoder.swift; path = ../Plugins/FFMPEG/FFMPEGDecoder.swift; sourceTree = SOURCE_ROOT; };
 		B40964ADDC2FF86BDB936267 /* fx98.pxt */ = {isa = PBXFileReference; lastKnownFileType = file; name = fx98.pxt; path = ../Plugins/Organya/fx98.pxt; sourceTree = SOURCE_ROOT; };
 		B48234EB136E9F658AB65827 /* HTTPSource.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; fileEncoding = "4"; name = HTTPSource.m; path = ../Plugins/HTTPSource/HTTPSource.m; sourceTree = SOURCE_ROOT; };
 		B666CD9F251D5201F3B8093E /* roms.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; fileEncoding = "4"; name = roms.cpp; path = ../Plugins/sidplay/roms.cpp; sourceTree = SOURCE_ROOT; };
-		B67645149197D2875803C728 /* HLSPlaylist.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = HLSPlaylist.h; path = ../Plugins/HLS/HLSPlaylist.h; sourceTree = SOURCE_ROOT; };
 		B833D161B2B95DFA3FC8DBFD /* resampler.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; fileEncoding = "4"; name = resampler.c; path = ../Plugins/MIDI/MIDI/resampler.c; sourceTree = SOURCE_ROOT; };
 		BA2BF1FDEF092A338DE5ECE7 /* CogPluginsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = "0"; path = CogPluginsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BA59E2A752A1601EDB9602EC /* cuesheet.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; fileEncoding = "4"; name = cuesheet.m; path = ../Plugins/Flac/cuesheet.m; sourceTree = SOURCE_ROOT; };
 		BAADE44FB06C94DBA8C19582 /* MIDIMetadataReader.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = MIDIMetadataReader.mm; path = ../Plugins/MIDI/MIDI/MIDIMetadataReader.mm; sourceTree = SOURCE_ROOT; };
 		BEC253AB57C4FFCE1A84711B /* SilenceSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = SilenceSource.swift; path = ../Plugins/SilenceDecoder/SilenceDecoder/SilenceSource.swift; sourceTree = SOURCE_ROOT; };
-		BF27B2F8D72FC2A16E0EB2A8 /* HLSMemorySource.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; fileEncoding = "4"; name = HLSMemorySource.m; path = ../Plugins/HLS/HLSMemorySource.m; sourceTree = SOURCE_ROOT; };
 		C265131ABD8965FF9D05909A /* OMPTDecoder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = OMPTDecoder.h; path = ../Plugins/OpenMPT/OpenMPT/OMPTDecoder.h; sourceTree = SOURCE_ROOT; };
+		C2C1922905D4CB7F4BDA1DA3 /* HLSSegment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = HLSSegment.swift; path = ../Plugins/HLS/HLSSegment.swift; sourceTree = SOURCE_ROOT; };
 		C384193C5CDC5C2FDD1F3251 /* SSEQPlayer.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = SSEQPlayer.xcodeproj; path = ../Frameworks/SSEQPlayer/SSEQPlayer.xcodeproj; sourceTree = SOURCE_ROOT; };
 		C57E459CBA8EB64564AEBAE3 /* TagLibMetadataReader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = TagLibMetadataReader.h; path = ../Plugins/TagLib/TagLibMetadataReader.h; sourceTree = SOURCE_ROOT; };
 		C893221822045541049781D9 /* AdPlugContainer.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = AdPlugContainer.mm; path = ../Plugins/AdPlug/AdPlug/AdPlugContainer.mm; sourceTree = SOURCE_ROOT; };
@@ -831,7 +822,9 @@
 		D6339B1641832F41DC277FDD /* picture.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = picture.h; path = "../Plugins/Vorbis/vorbis-tools/include/picture.h"; sourceTree = SOURCE_ROOT; };
 		D879007E42C4088AC20AC818 /* LastFMAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LastFMAPI.swift; path = ../Scrobbler/LastFMAPI.swift; sourceTree = SOURCE_ROOT; };
 		DCC8E68EA4EE2D5F6B25FB46 /* libvgmDecoder.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = libvgmDecoder.mm; path = ../Plugins/libvgmPlayer/libvgmDecoder.mm; sourceTree = SOURCE_ROOT; };
+		DDD07AF3DD13AE57AD61FAB4 /* HLSPlaylistParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = HLSPlaylistParser.swift; path = ../Plugins/HLS/HLSPlaylistParser.swift; sourceTree = SOURCE_ROOT; };
 		DF24E5311FB53DE4234C6C43 /* APLDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = APLDecoder.swift; path = ../Plugins/APL/APLDecoder.swift; sourceTree = SOURCE_ROOT; };
+		DF2E21BA0E20D593F849B170 /* HLSSegmentManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = HLSSegmentManager.swift; path = ../Plugins/HLS/HLSSegmentManager.swift; sourceTree = SOURCE_ROOT; };
 		DFADF619D205FB77124E6CD4 /* OutputMeter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OutputMeter.swift; path = ../SignalInspector/OutputMeter.swift; sourceTree = SOURCE_ROOT; };
 		DFFEA0FD74A3E8AE17852FE5 /* minimp3_ex.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = minimp3_ex.h; path = ../Plugins/minimp3/ThirdParty/minimp3_ex.h; sourceTree = SOURCE_ROOT; };
 		E0468E03B37135675DFB60E6 /* ListenBrainzScrobbler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ListenBrainzScrobbler.swift; path = ../Scrobbler/ListenBrainzScrobbler.swift; sourceTree = SOURCE_ROOT; };
@@ -849,10 +842,10 @@
 		E9261831209C36A4CB9BEA60 /* tg300b.sflist.json */ = {isa = PBXFileReference; lastKnownFileType = file; name = tg300b.sflist.json; path = ../tg300b.sflist.json; sourceTree = SOURCE_ROOT; };
 		E9D24E85F78B3B6AF8AC5000 /* TagWriterTests.swift */ = {isa = PBXFileReference; fileEncoding = "4"; lastKnownFileType = sourcecode.swift; path = CogPluginsTests/TagWriterTests.swift; sourceTree = "<group>"; };
 		E9DCAB0D9B45843111913A4D /* opl3class.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; fileEncoding = "4"; name = opl3class.cpp; path = ../Plugins/MIDI/MIDI/fmopl3lib/opl3class.cpp; sourceTree = SOURCE_ROOT; };
+		EA8939AA5C458E2A27CAF734 /* HLSVariant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; fileEncoding = "4"; name = HLSVariant.swift; path = ../Plugins/HLS/HLSVariant.swift; sourceTree = SOURCE_ROOT; };
 		EB555EB4EAC3737FD50CC73A /* LyricsText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LyricsText.swift; path = ../LyricsWindow/LyricsText.swift; sourceTree = SOURCE_ROOT; };
 		ECE3C4E2FC2391C4F0A0D622 /* roms.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; fileEncoding = "4"; name = roms.hpp; path = ../Plugins/sidplay/roms.hpp; sourceTree = SOURCE_ROOT; };
 		EE08B849427D06EAB8707702 /* fx9b.pxt */ = {isa = PBXFileReference; lastKnownFileType = file; name = fx9b.pxt; path = ../Plugins/Organya/fx9b.pxt; sourceTree = SOURCE_ROOT; };
-		EEB9430AEA07FBCBB185E859 /* HLSVariant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = HLSVariant.h; path = ../Plugins/HLS/HLSVariant.h; sourceTree = SOURCE_ROOT; };
 		EEDC2D61F5A29BE51A32CC06 /* fx9a.pxt */ = {isa = PBXFileReference; lastKnownFileType = file; name = fx9a.pxt; path = ../Plugins/Organya/fx9a.pxt; sourceTree = SOURCE_ROOT; };
 		EF38CB0FC6E3A45D667E247A /* SidMetadataReader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; fileEncoding = "4"; name = SidMetadataReader.h; path = ../Plugins/sidplay/SidMetadataReader.h; sourceTree = SOURCE_ROOT; };
 		EF72E5096C78E681B9AC9899 /* mpcdec.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = mpcdec.xcodeproj; path = ../Frameworks/MPCDec/MPCDec.xcodeproj; sourceTree = SOURCE_ROOT; };
@@ -1198,20 +1191,13 @@
 		65F89CE6C621CEA99F8F9252 /* HLS */ = {
 			isa = PBXGroup;
 			children = (
-				8632481B67A7D7C36D09F6E9 /* HLSDecoder.h */,
-				A8E46B0A6FBA07C23CEEB297 /* HLSDecoder.m */,
-				09FD061E41F1DE6461DC1C88 /* HLSMemorySource.h */,
-				BF27B2F8D72FC2A16E0EB2A8 /* HLSMemorySource.m */,
-				B67645149197D2875803C728 /* HLSPlaylist.h */,
-				1D891F4B85609F1E02A07D61 /* HLSPlaylist.m */,
-				5FE55E37B6CC2F2A30FF50E1 /* HLSPlaylistParser.h */,
-				9343694E8B2857434E66809F /* HLSPlaylistParser.m */,
-				78E7ACF8EB9C59D642EF51C3 /* HLSSegment.h */,
-				384C3ABA497C71CD980DDA19 /* HLSSegment.m */,
-				A7D3342E943AD2F82E286CAF /* HLSSegmentManager.h */,
-				5FB1D83AA44D044896DAF7FF /* HLSSegmentManager.m */,
-				EEB9430AEA07FBCBB185E859 /* HLSVariant.h */,
-				30CA821FB86049864458FA85 /* HLSVariant.m */,
+				7DFBE0388EA6E7BA7EBF591B /* HLSDecoder.swift */,
+				B147145740EB3D0FE444983B /* HLSMemorySource.swift */,
+				60263FF979333EBA24B60764 /* HLSPlaylist.swift */,
+				DDD07AF3DD13AE57AD61FAB4 /* HLSPlaylistParser.swift */,
+				C2C1922905D4CB7F4BDA1DA3 /* HLSSegment.swift */,
+				DF2E21BA0E20D593F849B170 /* HLSSegmentManager.swift */,
+				EA8939AA5C458E2A27CAF734 /* HLSVariant.swift */,
 			);
 			name = HLS;
 			sourceTree = "<group>";
@@ -2262,13 +2248,13 @@
 				68749B5AEC1AB4A5EBDB2547 /* VGMInterface.swift in Sources */,
 				F1AE5EA415E432D3615CAACB /* VGMMetadataReader.swift in Sources */,
 				A2D740E6DF46CE3405F9E798 /* VGMPropertiesReader.swift in Sources */,
-				4DA55AC3B6337B4751DC6D26 /* HLSDecoder.m in Sources */,
-				2CD6DD50F641FDF9EC8A37FC /* HLSMemorySource.m in Sources */,
-				B16366B4A107A1DDF5DCBD9D /* HLSPlaylist.m in Sources */,
-				D020C7A21F483368666A4FEE /* HLSPlaylistParser.m in Sources */,
-				B77AC090D246735F6F40317B /* HLSSegment.m in Sources */,
-				4A94C004EF2247E61DD62906 /* HLSSegmentManager.m in Sources */,
-				39B53CC60E41FFFA194A0A65 /* HLSVariant.m in Sources */,
+				0E7D982F99430B39E994A94F /* HLSDecoder.swift in Sources */,
+				03CC84D57E83196537378FEB /* HLSMemorySource.swift in Sources */,
+				459C117B09201613C510CB5C /* HLSPlaylist.swift in Sources */,
+				351B4EB8FAE1440130FCA2D0 /* HLSPlaylistParser.swift in Sources */,
+				F757AEB1823DA21D0FAA78CB /* HLSSegment.swift in Sources */,
+				BF780AF8139C4EB6A8DD28F7 /* HLSSegmentManager.swift in Sources */,
+				72C71F4C3C77EF6CA8BBCECF /* HLSVariant.swift in Sources */,
 				FAFCBBD2FC2AA56CE1EB41CC /* libvgmContainer.mm in Sources */,
 				8F1C7DEB462557FCFE124DAC /* libvgmDecoder.mm in Sources */,
 				237FAE851E9FE3A0F011163D /* libvgmMetadataReader.mm in Sources */,
