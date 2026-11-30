@@ -78,3 +78,5 @@ static const int WavPackOpenAltTypes = OPEN_ALT_TYPES;
 static const int WavPackOpenThreadsShift = OPEN_THREADS_SHFT;
 static const int WavPackModeLossless = MODE_LOSSLESS;
 static const int WavPackModeFloat = MODE_FLOAT;
+
+#import <GME/gme.h>
