@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1716093A0F627F02008FA424 /* HTTPSource.m in Sources */ = {isa = PBXBuildFile; fileRef = 171609390F627F02008FA424 /* HTTPSource.m */; };
+		1716093A0F627F02008FA424 /* HTTPSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 171609390F627F02008FA424 /* HTTPSource.swift */; };
 		833286352FA9D7F9009CC4CE /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 833286342FA9D7F9009CC4CE /* Foundation.framework */; };
 		834D19082D7F94EF00F13B89 /* CogAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 834D19072D7F94EF00F13B89 /* CogAudio.framework */; };
 		8D5B49B4048680CD000E48DA /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1058C7ADFEA557BF11CA2CBB /* Cocoa.framework */; };
@@ -29,8 +29,7 @@
 		089C1672FE841209C02AAC07 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = /System/Library/Frameworks/Foundation.framework; sourceTree = "<absolute>"; };
 		089C167FFE841241C02AAC07 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = /System/Library/Frameworks/AppKit.framework; sourceTree = "<absolute>"; };
 		1058C7ADFEA557BF11CA2CBB /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = /System/Library/Frameworks/Cocoa.framework; sourceTree = "<absolute>"; };
-		171609390F627F02008FA424 /* HTTPSource.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HTTPSource.m; sourceTree = "<group>"; };
-		17ADB60C0B97A74800257CA2 /* HTTPSource.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = HTTPSource.h; sourceTree = "<group>"; };
+		171609390F627F02008FA424 /* HTTPSource.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HTTPSource.swift; sourceTree = "<group>"; };
 		17ADB6340B97A8B400257CA2 /* Plugin.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = Plugin.h; path = ../../Audio/Plugin.h; sourceTree = SOURCE_ROOT; };
 		32DBCF630370AF2F00C91783 /* HTTPSource_Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HTTPSource_Prefix.pch; sourceTree = "<group>"; };
 		833286342FA9D7F9009CC4CE /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -97,8 +96,7 @@
 				834A42B9287AFAB500EB9D9B /* AudioChunk.h */,
 				8384912F1808180000E7332D /* Logging.h */,
 				17ADB6340B97A8B400257CA2 /* Plugin.h */,
-				17ADB60C0B97A74800257CA2 /* HTTPSource.h */,
-				171609390F627F02008FA424 /* HTTPSource.m */,
+				171609390F627F02008FA424 /* HTTPSource.swift */,
 			);
 			name = Classes;
 			sourceTree = "<group>";
@@ -219,7 +217,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1716093A0F627F02008FA424 /* HTTPSource.m in Sources */,
+				1716093A0F627F02008FA424 /* HTTPSource.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -241,6 +239,7 @@
 				GCC_PREFIX_HEADER = HTTPSource_Prefix.pch;
 				INFOPLIST_FILE = Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = org.cogx.httpsource;
+				SWIFT_VERSION = 5.0;
 				PRODUCT_NAME = HTTPSource;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -261,6 +260,7 @@
 				GCC_PREFIX_HEADER = HTTPSource_Prefix.pch;
 				INFOPLIST_FILE = Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = org.cogx.httpsource;
+				SWIFT_VERSION = 5.0;
 				PRODUCT_NAME = HTTPSource;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
