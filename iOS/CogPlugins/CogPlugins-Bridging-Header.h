@@ -80,3 +80,8 @@ static const int WavPackModeLossless = MODE_LOSSLESS;
 static const int WavPackModeFloat = MODE_FLOAT;
 
 #import <GME/gme.h>
+
+#import <HivelyPlayer/hvl_replay.h>
+
+#import <Syntrax_c/jxs.h>
+#import <Syntrax_c/jaytrax.h>

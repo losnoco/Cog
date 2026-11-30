@@ -10,9 +10,9 @@
 		8333B6751DCC49FF004C140D /* Syntrax_c.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 83EEAB171C96537A002761C5 /* Syntrax_c.framework */; };
 		8389FCC62E76DBB8004FAB82 /* CogAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8389FCC52E76DBB8004FAB82 /* CogAudio.framework */; };
 		83C4C0712E797B8D00CEFAF8 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 83C4C0702E797B8D00CEFAF8 /* Cocoa.framework */; };
-		83EEAB0F1C965324002761C5 /* jxsDecoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 83EEAB0E1C965324002761C5 /* jxsDecoder.m */; };
-		83EEAB1E1C965835002761C5 /* jxsContainer.m in Sources */ = {isa = PBXBuildFile; fileRef = 83EEAB1D1C965835002761C5 /* jxsContainer.m */; };
-		83EEAB211C965A4F002761C5 /* jxsMetadataReader.m in Sources */ = {isa = PBXBuildFile; fileRef = 83EEAB201C965A4F002761C5 /* jxsMetadataReader.m */; };
+		83EEAB0F1C965324002761C5 /* jxsDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83EEAB0E1C965324002761C5 /* jxsDecoder.swift */; };
+		83EEAB1E1C965835002761C5 /* jxsContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83EEAB1D1C965835002761C5 /* jxsContainer.swift */; };
+		83EEAB211C965A4F002761C5 /* jxsMetadataReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83EEAB201C965A4F002761C5 /* jxsMetadataReader.swift */; };
 		83EEAB231C965C32002761C5 /* Syntrax_c.framework in CopyFiles */ = {isa = PBXBuildFile; fileRef = 83EEAB171C96537A002761C5 /* Syntrax_c.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -52,15 +52,13 @@
 		83747BFF2862DA420021245F /* Shared.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
 		8389FCC52E76DBB8004FAB82 /* CogAudio.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = CogAudio.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		83C4C0702E797B8D00CEFAF8 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
-		83EEAB0D1C965324002761C5 /* jxsDecoder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = jxsDecoder.h; sourceTree = "<group>"; };
-		83EEAB0E1C965324002761C5 /* jxsDecoder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = jxsDecoder.m; sourceTree = "<group>"; };
+		83EEAB0E1C965324002761C5 /* jxsDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = jxsDecoder.swift; sourceTree = "<group>"; };
+		835F00D80000000000000001 /* Syntrax-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Syntrax-Bridging-Header.h"; sourceTree = "<group>"; };
 		83EEAB121C965379002761C5 /* Syntrax_c.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = Syntrax_c.xcodeproj; path = "../../Frameworks/Syntrax-c/Syntrax_c.xcodeproj"; sourceTree = "<group>"; };
 		83EEAB1A1C9653AA002761C5 /* Plugin.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Plugin.h; path = ../../../Audio/Plugin.h; sourceTree = "<group>"; };
 		83EEAB1B1C9653C3002761C5 /* PlaylistControllerEnums.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PlaylistControllerEnums.h; path = ../../../Playlist/PlaylistControllerEnums.h; sourceTree = "<group>"; };
-		83EEAB1C1C965835002761C5 /* jxsContainer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = jxsContainer.h; sourceTree = "<group>"; };
-		83EEAB1D1C965835002761C5 /* jxsContainer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = jxsContainer.m; sourceTree = "<group>"; };
-		83EEAB1F1C965A4F002761C5 /* jxsMetadataReader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = jxsMetadataReader.h; sourceTree = "<group>"; };
-		83EEAB201C965A4F002761C5 /* jxsMetadataReader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = jxsMetadataReader.m; sourceTree = "<group>"; };
+		83EEAB1D1C965835002761C5 /* jxsContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = jxsContainer.swift; sourceTree = "<group>"; };
+		83EEAB201C965A4F002761C5 /* jxsMetadataReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = jxsMetadataReader.swift; sourceTree = "<group>"; };
 		83EEAB271C965D2E002761C5 /* Logging.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Logging.h; path = ../../../Utils/Logging.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -102,12 +100,10 @@
 				83EEAB271C965D2E002761C5 /* Logging.h */,
 				83EEAB1B1C9653C3002761C5 /* PlaylistControllerEnums.h */,
 				83EEAB1A1C9653AA002761C5 /* Plugin.h */,
-				83EEAB1C1C965835002761C5 /* jxsContainer.h */,
-				83EEAB1D1C965835002761C5 /* jxsContainer.m */,
-				83EEAB0D1C965324002761C5 /* jxsDecoder.h */,
-				83EEAB0E1C965324002761C5 /* jxsDecoder.m */,
-				83EEAB1F1C965A4F002761C5 /* jxsMetadataReader.h */,
-				83EEAB201C965A4F002761C5 /* jxsMetadataReader.m */,
+				83EEAB1D1C965835002761C5 /* jxsContainer.swift */,
+				835F00D80000000000000001 /* Syntrax-Bridging-Header.h */,
+				83EEAB0E1C965324002761C5 /* jxsDecoder.swift */,
+				83EEAB201C965A4F002761C5 /* jxsMetadataReader.swift */,
 				832FF2FB1C96508E0076D662 /* Info.plist */,
 			);
 			path = Syntrax;
@@ -226,9 +222,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				83EEAB0F1C965324002761C5 /* jxsDecoder.m in Sources */,
-				83EEAB211C965A4F002761C5 /* jxsMetadataReader.m in Sources */,
-				83EEAB1E1C965835002761C5 /* jxsContainer.m in Sources */,
+				83EEAB0F1C965324002761C5 /* jxsDecoder.swift in Sources */,
+				83EEAB211C965A4F002761C5 /* jxsMetadataReader.swift in Sources */,
+				83EEAB1E1C965835002761C5 /* jxsContainer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -360,6 +356,8 @@
 				INFOPLIST_FILE = Syntrax/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = org.cogx.Syntrax;
+				SWIFT_OBJC_BRIDGING_HEADER = "Syntrax/Syntrax-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				WRAPPER_EXTENSION = bundle;
@@ -374,6 +372,8 @@
 				INFOPLIST_FILE = Syntrax/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "@loader_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = org.cogx.Syntrax;
+				SWIFT_OBJC_BRIDGING_HEADER = "Syntrax/Syntrax-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				WRAPPER_EXTENSION = bundle;
