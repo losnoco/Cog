@@ -8,7 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		3C38DE0CDF4DD889FE57B6BC /* CogAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F9F38850636547A84703FF81 /* CogAudio.framework */; };
-		1745C4DA0B90C42500A6768C /* WavPackDecoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 1745C4D60B90C42500A6768C /* WavPackDecoder.m */; };
+		1745C4DA0B90C42500A6768C /* WavPackDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1745C4D60B90C42500A6768C /* WavPackDecoder.swift */; };
 		83E83F792D964AFE0054365C /* libwavpack.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 83E83F782D964AFE0054365C /* libwavpack.a */; };
 		8D5B49B4048680CD000E48DA /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1058C7ADFEA557BF11CA2CBB /* Cocoa.framework */; };
 /* End PBXBuildFile section */
@@ -30,8 +30,8 @@
 		089C1672FE841209C02AAC07 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = /System/Library/Frameworks/Foundation.framework; sourceTree = "<absolute>"; };
 		089C167FFE841241C02AAC07 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = /System/Library/Frameworks/AppKit.framework; sourceTree = "<absolute>"; };
 		1058C7ADFEA557BF11CA2CBB /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = /System/Library/Frameworks/Cocoa.framework; sourceTree = "<absolute>"; };
-		1745C4D50B90C42500A6768C /* WavPackDecoder.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = WavPackDecoder.h; sourceTree = "<group>"; };
-		1745C4D60B90C42500A6768C /* WavPackDecoder.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = WavPackDecoder.m; sourceTree = "<group>"; };
+		1745C4D50B90C42500A6768C /* WavPack-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "WavPack-Bridging-Header.h"; sourceTree = "<group>"; };
+		1745C4D60B90C42500A6768C /* WavPackDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WavPackDecoder.swift; sourceTree = "<group>"; };
 		177FCF940B90C9450011C3B5 /* Plugin.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = Plugin.h; path = ../../Audio/Plugin.h; sourceTree = SOURCE_ROOT; };
 		32DBCF630370AF2F00C91783 /* WavPack_Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WavPack_Prefix.pch; sourceTree = "<group>"; };
 		834A42AA287AEFC300EB9D9B /* AudioChunk.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AudioChunk.h; path = ../../Audio/Shared/AudioChunk.h; sourceTree = "<group>"; };
@@ -93,8 +93,8 @@
 				834A42AA287AEFC300EB9D9B /* AudioChunk.h */,
 				83849133180819EB00E7332D /* Logging.h */,
 				177FCF940B90C9450011C3B5 /* Plugin.h */,
-				1745C4D50B90C42500A6768C /* WavPackDecoder.h */,
-				1745C4D60B90C42500A6768C /* WavPackDecoder.m */,
+				1745C4D50B90C42500A6768C /* WavPack-Bridging-Header.h */,
+				1745C4D60B90C42500A6768C /* WavPackDecoder.swift */,
 			);
 			name = Classes;
 			sourceTree = "<group>";
@@ -207,7 +207,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1745C4DA0B90C42500A6768C /* WavPackDecoder.m in Sources */,
+				1745C4DA0B90C42500A6768C /* WavPackDecoder.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -232,6 +232,8 @@
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = WavPack_Prefix.pch;
+				SWIFT_OBJC_BRIDGING_HEADER = "WavPack-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 				HEADER_SEARCH_PATHS = ../../ThirdParty/WavPack/include;
 				INFOPLIST_FILE = Info.plist;
 				LIBRARY_SEARCH_PATHS = ../../ThirdParty/WavPack/lib;
@@ -259,6 +261,8 @@
 				GCC_MODEL_TUNING = G5;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = WavPack_Prefix.pch;
+				SWIFT_OBJC_BRIDGING_HEADER = "WavPack-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 				HEADER_SEARCH_PATHS = ../../ThirdParty/WavPack/include;
 				INFOPLIST_FILE = Info.plist;
 				LIBRARY_SEARCH_PATHS = ../../ThirdParty/WavPack/lib;

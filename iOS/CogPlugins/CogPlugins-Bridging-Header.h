@@ -63,3 +63,18 @@ static const int FFMPEGSeekSize = AVSEEK_SIZE;
 void grabbag__cuesheet_emit(NSString **out, const FLAC__StreamMetadata *cuesheet, const char *file_reference);
 
 static const size_t FlacBlockBufferSize = ((FLAC__MAX_BLOCK_SIZE + 512) * FLAC__MAX_CHANNELS * (FLAC__MAX_BITS_PER_SAMPLE / 8));
+
+#import <mpcdec/decoder.h>
+#import <mpcdec/internal.h>
+#import <mpcdec/mpcdec.h>
+
+#define ChunkHeader WavPackChunkHeader
+#import <wavpack.h>
+#import <sys/sysctl.h>
+
+static const int WavPackOpenStreaming = OPEN_STREAMING;
+static const int WavPackOpenDSDNative = OPEN_DSD_NATIVE;
+static const int WavPackOpenAltTypes = OPEN_ALT_TYPES;
+static const int WavPackOpenThreadsShift = OPEN_THREADS_SHFT;
+static const int WavPackModeLossless = MODE_LOSSLESS;
+static const int WavPackModeFloat = MODE_FLOAT;
