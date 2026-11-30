@@ -19,7 +19,18 @@ final class ContentTypes: NSObject {
 	@objc(typesForExtensions:)
 	static func types(forExtensions extensions: [String]) -> [UTType] {
 		var seen = Set<UTType>()
-		return extensions.flatMap { UTType.types(tag: $0, tagClass: .filenameExtension, conformingTo: nil) }
+		return extensions.flatMap { ext -> [UTType] in
+			// Both flavors of dynamic type for an extension nothing declares: the
+			// tag query answers with a type keyed to the extension alone, while a
+			// file with that extension gets a dynamic type of its own, and those
+			// two identifiers never conform to each other. The preferred type for
+			// the extension is the one files match, so take it along with the tags.
+			var found = UTType.types(tag: ext, tagClass: .filenameExtension, conformingTo: nil)
+			if let preferred = UTType(filenameExtension: ext) {
+				found.append(preferred)
+			}
+			return found
+		}
 			.filter { seen.insert($0).inserted }
 	}
 }
