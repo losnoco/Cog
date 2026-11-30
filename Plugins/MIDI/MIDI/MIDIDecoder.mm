@@ -198,7 +198,7 @@ static double subsong_end_seconds(const SS_MIDIFile *midi, size_t subsong) {
 	NSString *soundFontPath = @"";
 
 	if([[source url] isFileURL]) {
-		NSArray *extensions = @[@"sflist", @"sf2pack", @"sf2", @"sf3", @"json", @"dls", @"sflist", @"json"];
+		NSArray *extensions = @[@"sflist", @"sf2pack", @"sf2", @"sf3", @"sf4", @"json", @"dls", @"sflist", @"json"];
 		NSURL *fileUrl = [source url];
 		NSURL *soundFontUrl = fileUrl;
 		NSInteger extFound;
@@ -273,7 +273,7 @@ static double subsong_end_seconds(const SS_MIDIFile *midi, size_t subsong) {
 		dispatch_sync(dispatch_get_main_queue(), ^{
 			NSAlert *alert = [NSAlert new];
 			[alert setMessageText:[[NSBundle mainBundle] localizedStringForKey:@"BassNoticeTitle" value:@"MIDI Synthesizer Notice" table:nil]];
-			[alert setInformativeText:[[NSBundle mainBundle] localizedStringForKey:@"BassNoticeText" value:@"The BASSMIDI synthesizer has been replaced by SpessaSynth, an open-source SoundFont engine with support for SF2, SF3, and DLS banks. Your existing SoundFont selection has been preserved. If you experience any differences in MIDI playback, please report them via the GitHub issue tracker." table:nil]];
+			[alert setInformativeText:[[NSBundle mainBundle] localizedStringForKey:@"BassNoticeText" value:@"The BASSMIDI synthesizer has been replaced by SpessaSynth, an open-source SoundFont engine with support for SF2, SF3, SF4, and DLS banks. Your existing SoundFont selection has been preserved. If you experience any differences in MIDI playback, please report them via the GitHub issue tracker." table:nil]];
 
 			[alert beginSheetModalForWindow:[NSApp mainWindow] completionHandler:^(NSModalResponse returnCode) {
 			}];

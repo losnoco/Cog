@@ -928,13 +928,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The BASSMIDI synthesizer has been replaced by SpessaSynth, an open-source SoundFont engine with support for SF2, SF3, and DLS banks. Your existing SoundFont selection has been preserved. If you experience any differences in MIDI playback, please report them via the GitHub issue tracker."
+            "value" : "The BASSMIDI synthesizer has been replaced by SpessaSynth, an open-source SoundFont engine with support for SF2, SF3, SF4, and DLS banks. Your existing SoundFont selection has been preserved. If you experience any differences in MIDI playback, please report them via the GitHub issue tracker."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "El sintetizador BASSMIDI ha sido reemplazado por SpessaSynth, un motor SoundFont de código abierto compatible con bancos SF2, SF3 y DLS. Tu selección actual de SoundFont se ha mantenido. Si notas alguna diferencia en la reproducción MIDI, por favor infórmalo a través de GitHub."
+            "state" : "needs_review",
+            "value" : "El sintetizador BASSMIDI ha sido reemplazado por SpessaSynth, un motor SoundFont de código abierto compatible con bancos SF2, SF3, SF4 y DLS. Tu selección actual de SoundFont se ha mantenido. Si notas alguna diferencia en la reproducción MIDI, por favor infórmalo a través de GitHub."
           }
         }
       }
