@@ -264,7 +264,7 @@
 		8E75757109F31D5A0080F1EE /* DNDArrayController.m in Sources */ = {isa = PBXBuildFile; fileRef = 8E75752C09F31D5A0080F1EE /* DNDArrayController.m */; };
 		8E75757209F31D5A0080F1EE /* PlaylistController.m in Sources */ = {isa = PBXBuildFile; fileRef = 8E75752E09F31D5A0080F1EE /* PlaylistController.m */; };
 		835F00D10000000000000055 /* PlaylistEntry+AppKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835F00D10000000000000054 /* PlaylistEntry+AppKit.swift */; };
-		8E75757409F31D5A0080F1EE /* PlaylistView.m in Sources */ = {isa = PBXBuildFile; fileRef = 8E75753209F31D5A0080F1EE /* PlaylistView.m */; };
+		8E75757409F31D5A0080F1EE /* PlaylistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E75753209F31D5A0080F1EE /* PlaylistView.swift */; };
 		835F00D10000000000000022 /* Shuffle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835F00D10000000000000021 /* Shuffle.swift */; };
 		8E8D40880CBB038E00135C1B /* M3u.bundle in CopyFiles */ = {isa = PBXBuildFile; fileRef = 8E8D40870CBB036600135C1B /* M3u.bundle */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		8E8D41C80CBB0DA900135C1B /* Pls.bundle in CopyFiles */ = {isa = PBXBuildFile; fileRef = 8E8D41C70CBB0DA000135C1B /* Pls.bundle */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -1237,7 +1237,7 @@
 		8E75752F09F31D5A0080F1EE /* PlaylistEntry.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = PlaylistEntry.h; sourceTree = "<group>"; };
 		835F00D10000000000000054 /* PlaylistEntry+AppKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PlaylistEntry+AppKit.swift"; sourceTree = "<group>"; };
 		8E75753109F31D5A0080F1EE /* PlaylistView.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = PlaylistView.h; sourceTree = "<group>"; };
-		8E75753209F31D5A0080F1EE /* PlaylistView.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = PlaylistView.m; sourceTree = "<group>"; };
+		8E75753209F31D5A0080F1EE /* PlaylistView.swift */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.swift; path = PlaylistView.swift; sourceTree = "<group>"; };
 		835F00D10000000000000021 /* Shuffle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shuffle.swift; sourceTree = "<group>"; };
 		8E8D40820CBB036600135C1B /* M3u.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = M3u.xcodeproj; path = Plugins/M3u/M3u.xcodeproj; sourceTree = "<group>"; };
 		8E8D41C20CBB0DA000135C1B /* Pls.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = Pls.xcodeproj; path = Plugins/Pls/Pls.xcodeproj; sourceTree = "<group>"; };
@@ -2200,7 +2200,7 @@
 				8E75752D09F31D5A0080F1EE /* PlaylistController.h */,
 				8E75752E09F31D5A0080F1EE /* PlaylistController.m */,
 				8E75753109F31D5A0080F1EE /* PlaylistView.h */,
-				8E75753209F31D5A0080F1EE /* PlaylistView.m */,
+				8E75753209F31D5A0080F1EE /* PlaylistView.swift */,
 				1755E1F60BA0D2B600CA3560 /* PlaylistLoader.h */,
 				1755E1F70BA0D2B600CA3560 /* PlaylistLoader.m */,
 				8E75752B09F31D5A0080F1EE /* DNDArrayController.h */,
@@ -3105,7 +3105,7 @@
 				8325F59A2F713FF900400A88 /* SpotlightTransformers.swift in Sources */,
 				0A5F1A0C3100000000000004 /* SpotlightPanelView.swift in Sources */,
 				0A877A80307074E2000C7A1B /* InfoInspectorView.swift in Sources */,
-				8E75757409F31D5A0080F1EE /* PlaylistView.m in Sources */,
+				8E75757409F31D5A0080F1EE /* PlaylistView.swift in Sources */,
 				835F00D10000000000000022 /* Shuffle.swift in Sources */,
 				835F00D1000000000000001A /* PreferencesController.swift in Sources */,
 				835F00D10000000000000028 /* SpectrumItem.swift in Sources */,
