@@ -33,8 +33,7 @@
 		8328995727CB51B700D7F028 /* SHA256Digest.h in Headers */ = {isa = PBXBuildFile; fileRef = 8328995527CB51B700D7F028 /* SHA256Digest.h */; };
 		8328995827CB51B700D7F028 /* SHA256Digest.m in Sources */ = {isa = PBXBuildFile; fileRef = 8328995627CB51B700D7F028 /* SHA256Digest.m */; };
 		8328995A27CB51C900D7F028 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8328995927CB51C900D7F028 /* Security.framework */; };
-		833442422D6EFA6700C51D38 /* VisualizationController.h in Headers */ = {isa = PBXBuildFile; fileRef = 833442402D6EFA6700C51D38 /* VisualizationController.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		833442432D6EFA6700C51D38 /* VisualizationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 833442412D6EFA6700C51D38 /* VisualizationController.m */; };
+		833442432D6EFA6700C51D38 /* VisualizationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 833442412D6EFA6700C51D38 /* VisualizationController.swift */; };
 		8347C7412796C58800FA8A7D /* NSFileHandle+CreateFile.h in Headers */ = {isa = PBXBuildFile; fileRef = 8347C73F2796C58800FA8A7D /* NSFileHandle+CreateFile.h */; };
 		8347C7422796C58800FA8A7D /* NSFileHandle+CreateFile.m in Sources */ = {isa = PBXBuildFile; fileRef = 8347C7402796C58800FA8A7D /* NSFileHandle+CreateFile.m */; };
 		834A41A9287A90AB00EB9D9B /* freesurround_decoder.h in Headers */ = {isa = PBXBuildFile; fileRef = 834A41A5287A90AB00EB9D9B /* freesurround_decoder.h */; };
@@ -58,8 +57,7 @@
 		8377C64E27B8C54400E8BC0F /* fft.h in Headers */ = {isa = PBXBuildFile; fileRef = 8377C64D27B8C54400E8BC0F /* fft.h */; };
 		8384912718080FF100E7332D /* Logging.h in Headers */ = {isa = PBXBuildFile; fileRef = 8384912618080FF100E7332D /* Logging.h */; };
 		838A33722D06A97D00D0D770 /* librubberband.3.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 838A33712D06A97D00D0D770 /* librubberband.3.dylib */; platformFilters = (macos, ); };
-		83907FBD2E88CB9600D5D683 /* MIDIVisualizationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 83907FBC2E88CB9600D5D683 /* MIDIVisualizationController.m */; };
-		83907FBF2E88CBC200D5D683 /* MIDIVisualizationController.h in Headers */ = {isa = PBXBuildFile; fileRef = 83907FBE2E88CBC200D5D683 /* MIDIVisualizationController.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		83907FBD2E88CB9600D5D683 /* MIDIVisualizationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83907FBC2E88CB9600D5D683 /* MIDIVisualizationController.swift */; };
 		83907FCF2E88E31C00D5D683 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 83907FCE2E88E31C00D5D683 /* Cocoa.framework */; platformFilters = (macos, ); };
 		839366681815923C006DD712 /* CogPluginMulti.swift in Sources */ = {isa = PBXBuildFile; fileRef = 839366661815923C006DD712 /* CogPluginMulti.swift */; };
 		8399CF2C27B5D1D5008751F1 /* NSDictionary+Merge.h in Headers */ = {isa = PBXBuildFile; fileRef = 8399CF2A27B5D1D4008751F1 /* NSDictionary+Merge.h */; };
@@ -130,8 +128,7 @@
 		8328995527CB51B700D7F028 /* SHA256Digest.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SHA256Digest.h; path = ../../Utils/SHA256Digest.h; sourceTree = "<group>"; };
 		8328995627CB51B700D7F028 /* SHA256Digest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SHA256Digest.m; path = ../../Utils/SHA256Digest.m; sourceTree = "<group>"; };
 		8328995927CB51C900D7F028 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
-		833442402D6EFA6700C51D38 /* VisualizationController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VisualizationController.h; sourceTree = "<group>"; };
-		833442412D6EFA6700C51D38 /* VisualizationController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VisualizationController.m; sourceTree = "<group>"; };
+		833442412D6EFA6700C51D38 /* VisualizationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisualizationController.swift; sourceTree = "<group>"; };
 		8347C73F2796C58800FA8A7D /* NSFileHandle+CreateFile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "NSFileHandle+CreateFile.h"; path = "../../Utils/NSFileHandle+CreateFile.h"; sourceTree = "<group>"; };
 		8347C7402796C58800FA8A7D /* NSFileHandle+CreateFile.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "NSFileHandle+CreateFile.m"; path = "../../Utils/NSFileHandle+CreateFile.m"; sourceTree = "<group>"; };
 		834A41A5287A90AB00EB9D9B /* freesurround_decoder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = freesurround_decoder.h; sourceTree = "<group>"; };
@@ -156,8 +153,7 @@
 		8377C64D27B8C54400E8BC0F /* fft.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = fft.h; sourceTree = "<group>"; };
 		8384912618080FF100E7332D /* Logging.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Logging.h; path = ../../Utils/Logging.h; sourceTree = "<group>"; };
 		838A33712D06A97D00D0D770 /* librubberband.3.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = librubberband.3.dylib; path = ../ThirdParty/rubberband/lib/librubberband.3.dylib; sourceTree = SOURCE_ROOT; };
-		83907FBC2E88CB9600D5D683 /* MIDIVisualizationController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MIDIVisualizationController.m; sourceTree = "<group>"; };
-		83907FBE2E88CBC200D5D683 /* MIDIVisualizationController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MIDIVisualizationController.h; sourceTree = "<group>"; };
+		83907FBC2E88CB9600D5D683 /* MIDIVisualizationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MIDIVisualizationController.swift; sourceTree = "<group>"; };
 		83907FCE2E88E31C00D5D683 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = /System/Library/Frameworks/Cocoa.framework; sourceTree = "<absolute>"; };
 		839366661815923C006DD712 /* CogPluginMulti.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CogPluginMulti.swift; sourceTree = "<group>"; };
 		8399CF2A27B5D1D4008751F1 /* NSDictionary+Merge.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "NSDictionary+Merge.h"; path = "../Utils/NSDictionary+Merge.h"; sourceTree = SOURCE_ROOT; };
@@ -416,10 +412,8 @@
 		8377C64F27B8CAAB00E8BC0F /* Visualization */ = {
 			isa = PBXGroup;
 			children = (
-				833442402D6EFA6700C51D38 /* VisualizationController.h */,
-				833442412D6EFA6700C51D38 /* VisualizationController.m */,
-				83907FBE2E88CBC200D5D683 /* MIDIVisualizationController.h */,
-				83907FBC2E88CB9600D5D683 /* MIDIVisualizationController.m */,
+				833442412D6EFA6700C51D38 /* VisualizationController.swift */,
+				83907FBC2E88CB9600D5D683 /* MIDIVisualizationController.swift */,
 			);
 			path = Visualization;
 			sourceTree = "<group>";
@@ -481,8 +475,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				835C7024306CD07D003A9DEB /* CogAudio.h in Headers */,
-				83907FBF2E88CBC200D5D683 /* MIDIVisualizationController.h in Headers */,
-				833442422D6EFA6700C51D38 /* VisualizationController.h in Headers */,
 				831A50142865A7FD0049CFE4 /* rsstate.hpp in Headers */,
 				834A41AC287A90AB00EB9D9B /* channelmaps.h in Headers */,
 				83CB56652E06464D003DD379 /* NSDictionary+Optional.h in Headers */,
@@ -627,11 +619,11 @@
 			files = (
 				8399CF2D27B5D1D5008751F1 /* NSDictionary+Merge.m in Sources */,
 				834A41AB287A90AB00EB9D9B /* channelmaps.cpp in Sources */,
-				833442432D6EFA6700C51D38 /* VisualizationController.m in Sources */,
+				833442432D6EFA6700C51D38 /* VisualizationController.swift in Sources */,
 				831A50162865A8800049CFE4 /* rsstate.cpp in Sources */,
 				835C88B2279811A500E28EAE /* hdcd_decode2.c in Sources */,
 				835FAC5F27BCA14D00BA8562 /* BadSampleCleaner.m in Sources */,
-				83907FBD2E88CB9600D5D683 /* MIDIVisualizationController.m in Sources */,
+				83907FBD2E88CB9600D5D683 /* MIDIVisualizationController.swift in Sources */,
 				8347C7422796C58800FA8A7D /* NSFileHandle+CreateFile.m in Sources */,
 				17D21DC80B8BE79700D1EBDE /* CoreAudioUtils.m in Sources */,
 				8328995327CB511000D7F028 /* RedundantPlaylistDataStore.m in Sources */,

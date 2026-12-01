@@ -1,5 +1,8 @@
 // Plugins! HOORAY!
 
+#ifndef CogAudio_Plugin_h
+#define CogAudio_Plugin_h
+
 #if __has_include(<CogAudio/AudioChunk.h>)
 #    import <CogAudio/AudioChunk.h>
 #else
@@ -193,3 +196,5 @@ extern NSString *guess_encoding_of_string(const char *input);
 - (const void *_Nullable)beginFolderAccess:(NSURL *)fileUrl;
 - (void)endFolderAccess:(const void *_Nullable)handle;
 @end
+
+#endif /* CogAudio_Plugin_h */

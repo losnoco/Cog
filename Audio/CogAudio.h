@@ -35,9 +35,9 @@ FOUNDATION_EXPORT const unsigned char CogAudioVersionString[];
 #import <CogAudio/CogEqualizer.h>
 #import <CogAudio/FSurroundFilter.h>
 
-// Visualization
-#import <CogAudio/MIDIVisualizationController.h>
-#import <CogAudio/VisualizationController.h>
+// Visualization: VisualizationController, MIDIVisualizationController,
+// MIDIEvent and SCVisEvent are Swift now; `import CogAudio` sees them through
+// the module's Swift interface, Objective-C callers via CogAudio-Swift.h.
 
 // Engine real-time core
 #import <CogAudio/CogRing.h>

@@ -5,7 +5,7 @@
 
 #import <Foundation/Foundation.h>
 
-#import <CogAudio/VisualizationController.h>
+#import <CogAudio/CogAudio-Swift.h>
 
 class SCPlayer : public MIDIPlayer {
 	public:

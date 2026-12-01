@@ -13,7 +13,7 @@
 
 #import "Cog-Swift.h"
 
-#import <CogAudio/VisualizationController.h>
+#import <CogAudio/CogAudio-Swift.h>
 
 #import <nuked_sc55/api.h>
 

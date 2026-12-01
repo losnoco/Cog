@@ -14,7 +14,7 @@
 // table (ProjectMSurface.h), taken from ANGLE.
 #import <GLES3/gl3.h>
 
-#import <CogAudio/VisualizationController.h>
+#import <CogAudio/CogAudio-Swift.h>
 
 #import <projectM-4/playlist.h>
 #import <projectM-4/projectM.h>

@@ -17,5 +17,6 @@
 #include "../Core/CogSignalsmith.h"
 #include "../../Shared/ChunkListDSP.h"
 #include "../../ThirdParty/hdcd/hdcd_decode2.h"
+#include "../../ThirdParty/deadbeef/fft.h"
 
 #endif /* CogAudioEngineInternal_h */
