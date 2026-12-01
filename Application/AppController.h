@@ -10,6 +10,9 @@
 @end
 #endif
 
+// Set while the app is quitting, so playback stops touching the store.
+extern BOOL kAppControllerShuttingDown;
+
 @class FileTreeViewController;
 @class MainSplitViewController;
 @class PlaybackController;

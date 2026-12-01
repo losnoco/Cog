@@ -84,7 +84,7 @@ final class LyricsWindowController: PaneWindowController {
 	private var playback: LyricsPlayback {
 		LyricsPlayback(position: { [weak self] entry in
 			guard let self, self.currentEntryController?.content as? PlaylistEntry === entry else { return nil }
-			return self.appController?.playbackController.audioPlayer().amountPlayed()
+			return self.appController?.playbackController.audioPlayer.amountPlayed()
 		}, seek: { [weak self] seconds in
 			self?.appController?.playbackController.seek(self, toTime: seconds)
 		})

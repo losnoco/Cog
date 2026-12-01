@@ -339,8 +339,8 @@ final class ProjectMWindowController: PaneWindowController {
 
 	private func updatePosition() {
 		guard let playbackController else { return }
-		model.position = playbackController.position()
-		model.isSeekable = playbackController.seekable()
+		model.position = playbackController.position
+		model.isSeekable = playbackController.seekable
 		model.volume = playbackController.volume()
 	}
 

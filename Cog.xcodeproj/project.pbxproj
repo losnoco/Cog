@@ -61,6 +61,7 @@
 		1755E1F90BA0D2B600CA3560 /* PlaylistLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 1755E1F70BA0D2B600CA3560 /* PlaylistLoader.m */; };
 		1770429C0B8BC53600B86321 /* AppController.m in Sources */ = {isa = PBXBuildFile; fileRef = 177042980B8BC53600B86321 /* AppController.m */; };
 		1770429E0B8BC53600B86321 /* PlaybackController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1770429A0B8BC53600B86321 /* PlaybackController.m */; };
+		835F00D20000000000000018 /* PlaybackController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835F00D20000000000000017 /* PlaybackController.swift */; };
 		177EBFA70B8BC2A70000BC8C /* ImageTextCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 177EBF870B8BC2A70000BC8C /* ImageTextCell.m */; };
 		835F00D10000000000000047 /* Tracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835F00D10000000000000046 /* Tracking.swift */; };
 		17818A950C0B27AC001C4916 /* aiff.icns in Resources */ = {isa = PBXBuildFile; fileRef = 17818A8E0C0B27AC001C4916 /* aiff.icns */; };
@@ -994,6 +995,7 @@
 		177042980B8BC53600B86321 /* AppController.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = AppController.m; sourceTree = "<group>"; };
 		177042990B8BC53600B86321 /* PlaybackController.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = PlaybackController.h; sourceTree = "<group>"; };
 		1770429A0B8BC53600B86321 /* PlaybackController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlaybackController.m; sourceTree = "<group>"; };
+		835F00D20000000000000017 /* PlaybackController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackController.swift; sourceTree = "<group>"; };
 		177EBF860B8BC2A70000BC8C /* ImageTextCell.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = ImageTextCell.h; sourceTree = "<group>"; };
 		177EBF870B8BC2A70000BC8C /* ImageTextCell.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = ImageTextCell.m; sourceTree = "<group>"; };
 		835F00D10000000000000046 /* Tracking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tracking.swift; sourceTree = "<group>"; };
@@ -1455,6 +1457,7 @@
 				CA11E7A10000000000000001 /* ContentTypes.swift */,
 				177042990B8BC53600B86321 /* PlaybackController.h */,
 				1770429A0B8BC53600B86321 /* PlaybackController.m */,
+				835F00D20000000000000017 /* PlaybackController.swift */,
 				835F00D10000000000000015 /* MediaKeysApplication.swift */,
 				835F00D10000000000000037 /* DockIconController.swift */,
 				835F00D10000000000000058 /* PlaybackEventController.swift */,
@@ -3114,6 +3117,7 @@
 				1770429C0B8BC53600B86321 /* AppController.m in Sources */,
 				CA11E7A10000000000000002 /* ContentTypes.swift in Sources */,
 				1770429E0B8BC53600B86321 /* PlaybackController.m in Sources */,
+				835F00D20000000000000018 /* PlaybackController.swift in Sources */,
 				835F00D1000000000000003F /* NSData+MD5.swift in Sources */,
 				0A0038583086B9BC00C5352B /* LyricsWindowController.swift in Sources */,
 				83E9987C2F713A570017AE33 /* MiniModeMenuTitleTransformer.swift in Sources */,

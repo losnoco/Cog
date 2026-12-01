@@ -57,7 +57,7 @@ final class VUMeterWindowController: PaneWindowController {
 
 	override func paneVisibilityDidChange() {
 		if isPaneVisible {
-			OutputMeter.shared.subscribe(self, player: playbackController?.audioPlayer()) { [weak self] metrics in
+			OutputMeter.shared.subscribe(self, player: playbackController?.audioPlayer) { [weak self] metrics in
 				self?.model.update(metrics)
 			}
 		} else {
@@ -127,7 +127,7 @@ final class VUMeterItemView: NSView {
 
 	private func updateMetering() {
 		if let window, window.isVisible, window.occlusionState.contains(.visible) {
-			OutputMeter.shared.subscribe(self, player: playbackController?.audioPlayer()) { [weak self] metrics in
+			OutputMeter.shared.subscribe(self, player: playbackController?.audioPlayer) { [weak self] metrics in
 				self?.model.update(metrics)
 			}
 		} else {

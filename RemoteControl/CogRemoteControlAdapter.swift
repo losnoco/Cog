@@ -80,8 +80,8 @@ import CogPlaylist
 
 		var info: [String: Any] = [
 			"status": status,
-			"position": playback.position(),
-			"seekable": playback.seekable(),
+			"position": playback.position,
+			"seekable": playback.seekable,
 		]
 		info["title"] = entry.value(forKey: "title") as? String
 		info["artist"] = entry.value(forKey: "artist") as? String
@@ -107,7 +107,7 @@ import CogPlaylist
 		guard let playback,
 		      playback.playbackStatus == .playing || playback.playbackStatus == .paused
 		else { return nil }
-		return playback.position() as NSNumber
+		return playback.position as NSNumber
 	}
 
 	func remoteSeek(to position: Double) {
@@ -115,7 +115,7 @@ import CogPlaylist
 	}
 
 	func remoteIsSeekable() -> Bool {
-		playback?.seekable() ?? false
+		playback?.seekable ?? false
 	}
 
 	// MARK: - Shuffle / Repeat

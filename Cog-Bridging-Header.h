@@ -16,6 +16,7 @@
 #import "ThirdParty/avif/source/AVIFDecoder.h"
 #import "Playlist/PlaylistControllerEnums.h"
 #import "Preferences/MIDIConfig.h"
+#import "Equalizer/EqualizerWindowController.h"
 #import "Visualization/ProjectMView.h"
 #import <MetalKit/MetalKit.h>
 #import "Visualization/SCView.h"

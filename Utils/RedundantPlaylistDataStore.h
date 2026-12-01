@@ -10,6 +10,9 @@
 // until the list is fully loaded. This instance will be discarded after the
 // info is loaded, freeing up hopefully way less memory afterward than now.
 
+#ifndef RedundantPlaylistDataStore_h
+#define RedundantPlaylistDataStore_h
+
 #import <Foundation/Foundation.h>
 
 NS_ASSUME_NONNULL_BEGIN
@@ -28,3 +31,5 @@ NS_ASSUME_NONNULL_BEGIN
 @end
 
 NS_ASSUME_NONNULL_END
+
+#endif /* RedundantPlaylistDataStore_h */

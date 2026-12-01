@@ -68,7 +68,7 @@ final class SignalInspectorWindowController: PaneWindowController {
 
 	override func paneVisibilityDidChange() {
 		if isPaneVisible {
-			OutputMeter.shared.subscribe(self, player: playbackController?.audioPlayer()) { [weak self] metrics in
+			OutputMeter.shared.subscribe(self, player: playbackController?.audioPlayer) { [weak self] metrics in
 				self?.meters.update(metrics)
 			}
 		} else {
