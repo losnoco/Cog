@@ -30,7 +30,7 @@ final class Player: NSObject, ObservableObject {
 	let waveform = WaveformModel()
 	// -init returns id, so Swift sees it as failable; it never fails. The
 	// VU meter reads its levels.
-	let audioPlayer: AudioPlayer = AudioPlayer()!
+	let audioPlayer: AudioPlayer = AudioPlayer()
 
 	@Published private(set) var status: CogStatus = .stopped
 	/// Seconds into the entry playing, refreshed while it plays, in `clock`

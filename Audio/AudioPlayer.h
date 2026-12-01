@@ -12,9 +12,14 @@
 #import <AudioToolbox/AudioToolbox.h>
 #import <AudioUnit/AudioUnit.h>
 #import <CoreAudio/CoreAudioTypes.h>
-#import <CoreAudio/CoreAudioTypes.h>
 
 #import <CogAudio/Status.h>
+
+// The AudioPlayer class itself is Swift now (Audio/AudioPlayer.swift);
+// Objective-C callers reach it through CogAudio-Swift.h. This header keeps
+// the output-status notification keys and the delegate protocol.
+@class AudioPlayer;
+@class SignalMetrics;
 
 // What playback sends to the output device, as heard. Posted on the main
 // thread by the AudioPlayer whenever any of it changes (a new track, a DSP
@@ -133,86 +138,6 @@ FOUNDATION_EXPORT NSString *const CogAudioOutputModificationCrossfeed;
 FOUNDATION_EXPORT NSString *const CogAudioOutputModificationSpatialAudio;
 FOUNDATION_EXPORT NSString *const CogAudioOutputModificationChannelLayout;
 FOUNDATION_EXPORT NSString *const CogAudioOutputModificationVolume;
-
-@class SignalMetrics;
-
-@interface AudioPlayer : NSObject {
-	double volume;
-
-	NSURL *nextStream;
-	id nextStreamUserInfo;
-	NSDictionary *nextStreamRGInfo;
-
-	id previousUserInfo; // Track currently last heard track for play counts
-
-	id delegate;
-}
-
-- (id)init;
-
-- (void)setDelegate:(id)d;
-- (id)delegate;
-
-- (void)play:(NSURL *)url withUserInfo:(id)userInfo withRGInfo:(NSDictionary *)rgi startPaused:(BOOL)paused andSeekTo:(double)time;
-- (void)playBG:(NSURL *)url withUserInfo:(id)userInfo withRGInfo:(NSDictionary *)rgi startPaused:(NSNumber *)paused andSeekTo:(NSNumber *)time;
-
-- (void)stop;
-- (void)pause;
-- (void)resume;
-
-- (void)seekToTime:(double)time;
-- (void)seekToTimeBG:(NSNumber *)time;
-- (void)setVolume:(double)v;
-- (double)volume;
-- (double)volumeUp:(double)amount;
-- (double)volumeDown:(double)amount;
-
-- (double)amountPlayed;
-
-- (void)setScrobbleThreshold:(double)threshold;
-
-- (void)setNextStream:(NSURL *)url;
-- (void)setNextStream:(NSURL *)url withUserInfo:(id)userInfo withRGInfo:(NSDictionary *)rgi;
-- (void)resetNextStreams;
-
-- (void)pushInfo:(NSDictionary *)info toTrack:(id)userInfo;
-
-// New ReplayGain info for a track that is playing or queued, for example
-// once its tags have loaded after playback began.
-- (void)setRGInfo:(NSDictionary *)rgi forTrack:(id)userInfo;
-
-// Meters what reaches the output device, for -signalMetrics. Off by
-// default; leave it off when nobody is looking.
-@property(nonatomic) BOOL meteringEnabled;
-// The output since the last call, and the state of the buffers; nil while
-// nothing plays. Main thread.
-- (SignalMetrics *)signalMetrics;
-
-+ (NSArray *)fileTypes;
-+ (NSArray *)schemes;
-+ (NSArray *)containerTypes;
-// The extensions some plugin decodes, or reads the properties of. A file of
-// any other extension is opened by the silence decoder, whatever it holds.
-+ (NSArray *)decoderTypes;
-
-@end
-
-@interface AudioPlayer (Private) // Dont use this stuff!
-
-- (void)setPlaybackStatus:(CogStatus)status waitUntilDone:(BOOL)wait;
-
-- (void)requestNextStream:(id)userInfo;
-
-- (void)notifyStreamChanged:(id)userInfo;
-
-- (void)beginEqualizer:(void *)eq;
-- (void)endEqualizer:(void *)eq;
-
-- (void)setError:(BOOL)status forTrack:(id)userInfo;
-- (void)sendDelegateMethod:(SEL)selector withVoid:(void *)obj waitUntilDone:(BOOL)wait;
-- (void)sendDelegateMethod:(SEL)selector withObject:(id)obj waitUntilDone:(BOOL)wait;
-- (void)sendDelegateMethod:(SEL)selector withObject:(id)obj withObject:(id)obj2 waitUntilDone:(BOOL)wait;
-@end
 
 @protocol AudioPlayerDelegate
 - (void)audioPlayer:(AudioPlayer *)player willEndStream:(id)userInfo; // You must use setNextStream in this method

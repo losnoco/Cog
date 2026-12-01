@@ -876,7 +876,7 @@ NSDictionary *makeRGInfo(PlaylistEntry *pe) {
 	[self stepVolume:1];
 }
 
-- (void)audioPlayer:(AudioPlayer *)player displayEqualizer:(void *)eq {
+- (void)audioPlayer:(AudioPlayer *)player displayEqualizer:(AudioUnit)eq {
 	if(_eq && _eq != eq) {
 		[equalizerWindowController setEQ:nil];
 	}
@@ -888,7 +888,7 @@ NSDictionary *makeRGInfo(PlaylistEntry *pe) {
 	[equalizerWindowController setEQ:eq];
 }
 
-- (void)audioPlayer:(AudioPlayer *)player removeEqualizer:(void *)eq {
+- (void)audioPlayer:(AudioPlayer *)player removeEqualizer:(AudioUnit)eq {
 	if(eq == _eq) {
 		[equalizerWindowController setEQ:nil];
 

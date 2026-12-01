@@ -14,7 +14,7 @@ import Combine
 @MainActor
 final class PreviewPlayer: NSObject, ObservableObject {
 	// -init returns id, so Swift sees it as failable; it never fails.
-	private let audioPlayer: AudioPlayer = AudioPlayer()!
+	private let audioPlayer: AudioPlayer = AudioPlayer()
 	private var url: URL?
 	private var positionTimer: Timer?
 

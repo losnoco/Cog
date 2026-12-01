@@ -4,6 +4,7 @@
 
 #import "AppController.h"
 #import "CogAudio/AudioPlayer.h"
+#import "CogAudio/CogAudio-Swift.h"
 #import "CogAudio/Status.h"
 
 #import <AVFoundation/AVFoundation.h>
@@ -30,7 +31,7 @@ extern NSDictionary *makeRGInfo(PlaylistEntry *pe);
 @class PlaylistView;
 @class PlaylistLoader;
 
-@interface PlaybackController : NSObject {
+@interface PlaybackController : NSObject <AudioPlayerDelegate> {
 	IBOutlet AppController *appController;
 
 	IBOutlet PlaylistController *playlistController;
