@@ -103,7 +103,7 @@ class HLSMemorySource: NSObject, CogSource {
 		return u
 	}
 
-	func mimeType() -> String! {
+	func mimeType() -> String? {
 		cond.lock()
 		let m = _mimeType
 		cond.unlock()

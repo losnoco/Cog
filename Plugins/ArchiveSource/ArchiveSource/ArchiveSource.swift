@@ -213,7 +213,7 @@ class ArchiveSource: NSObject, CogSource {
 		return _url
 	}
 
-	func mimeType() -> String! {
+	func mimeType() -> String? {
 		return nil
 	}
 

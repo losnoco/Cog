@@ -39,7 +39,7 @@ class FFMPEGContainer: NSObject, CogContainer {
 		if pluginController.propertiesReadersByExtension()[ext] != nil {
 			return false
 		}
-		if pluginController.propertiesReadersByMimeType()[source.mimeType().lowercased()] != nil {
+		if pluginController.propertiesReadersByMimeType()[(source.mimeType() ?? "").lowercased()] != nil {
 			return false
 		}
 

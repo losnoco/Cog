@@ -1087,7 +1087,7 @@ class HTTPSource: NSObject, CogHTTPSource, URLSessionDelegate, URLSessionDataDel
 		return true
 	}
 
-	func mimeType() -> String! {
+	func mimeType() -> String? {
 		return contentType
 	}
 

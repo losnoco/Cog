@@ -9,11 +9,16 @@
 #    import "AudioChunk.h"
 #endif
 
+// Only some of this header is audited for nullability so far; keep clang from
+// warning about every other pointer in it, in every file that includes it.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wnullability-completeness"
+
 @protocol CogSource <NSObject>
 + (NSArray *)schemes; // http, file, etc
 
 - (NSURL *)url;
-- (NSString *)mimeType;
+- (nullable NSString *)mimeType;
 
 - (BOOL)open:(NSURL *)url;
 - (BOOL)seekable;
@@ -196,5 +201,7 @@ extern NSString *guess_encoding_of_string(const char *input);
 - (const void *_Nullable)beginFolderAccess:(NSURL *)fileUrl;
 - (void)endFolderAccess:(const void *_Nullable)handle;
 @end
+
+#pragma clang diagnostic pop
 
 #endif /* CogAudio_Plugin_h */
