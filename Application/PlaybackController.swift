@@ -328,7 +328,9 @@ class PlaybackController: NSObject, @preconcurrency AudioPlayerDelegate, @unchec
 			NSLog("Someone sent [PlaybackController seek:] a non-seekbar object: %@", String(describing: sender))
 			return
 		}
-		let time = sender.perform(Selector(("doubleValue")))?.takeUnretainedValue() as? Double ?? 0
+		// doubleValue returns a scalar, so perform(_:)'s object return would be
+		// garbage; read it boxed through KVC instead.
+		let time = (sender.value(forKey: "doubleValue") as? NSNumber)?.doubleValue ?? 0
 		seek(toTime: time)
 	}
 
@@ -832,7 +834,7 @@ class PlaybackController: NSObject, @preconcurrency AudioPlayerDelegate, @unchec
 
 	// MARK: - Position / seekable / error
 
-	@objc var position: Double {
+	@objc dynamic var position: Double {
 		get { _position }
 		set {
 			_position = newValue
@@ -848,7 +850,7 @@ class PlaybackController: NSObject, @preconcurrency AudioPlayerDelegate, @unchec
 		}
 	}
 
-	@objc var seekable: Bool {
+	@objc dynamic var seekable: Bool {
 		get { _seekable && (playlistController.currentEntry?.seekable ?? false) }
 		set { _seekable = newValue }
 	}
