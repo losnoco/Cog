@@ -15,6 +15,7 @@ FOUNDATION_EXPORT const unsigned char CogAudioVersionString[];
 // Plugin contract and player
 #import <CogAudio/Plugin.h>
 #import <CogAudio/PluginController.h>
+#import <CogAudio/RedundantPlaylistDataStore.h>
 #import <CogAudio/Status.h>
 #import <CogAudio/Helper.h>
 #import <CogAudio/AudioPlayer.h>

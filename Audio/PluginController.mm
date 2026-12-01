@@ -19,146 +19,38 @@
 // sortClassesByPriority (highest priority first) now comes from
 // CogPluginMulti.swift via CogAudio-Swift.h.
 
-#import <chrono>
-#import <map>
-#import <mutex>
-#import <thread>
-
-struct Cached_Metadata {
-	std::chrono::steady_clock::time_point time_accessed;
-	NSDictionary *properties;
-	NSDictionary *metadata;
-	Cached_Metadata()
-	: properties(nil), metadata(nil) {
-	}
-};
-
-static std::mutex *Cache_Lock = NULL;
-
-static std::map<std::string, Cached_Metadata> Cache_List;
-
-static RedundantPlaylistDataStore *Cache_Data_Store = nil;
-
-static bool Cache_Running = false;
-static bool Cache_Stopped = false;
-
-static std::thread *Cache_Thread = NULL;
-
-static void cache_run();
-
-static std::string cache_key(NSURL *url, bool skipCue) {
-	std::string key = [[url absoluteString] UTF8String];
-	key.append(skipCue ? "\x1fskip-cue" : "\x1fwith-cue");
-	return key;
-}
+// The metadata/properties cache lives in PluginCache.swift now; these
+// wrappers keep the call sites below unchanged.
 
 static void cache_init() {
-	id dataStoreClass = NSClassFromString(@"RedundantPlaylistDataStore"); // CogAudio
-	Cache_Data_Store = [dataStoreClass new];
-	Cache_Lock = new std::mutex;
-	Cache_Thread = new std::thread(cache_run);
+	[[PluginCache shared] start];
 }
 
 static void cache_deinit() {
-	Cache_Running = false;
-	Cache_Thread->join();
-	while(!Cache_Stopped)
-		usleep(500);
-	delete Cache_Thread;
-	Cache_Thread = NULL;
-	delete Cache_Lock;
-	Cache_Lock = NULL;
-	Cache_Data_Store = nil;
+	[[PluginCache shared] stop];
 }
 
 static void cache_insert_properties(NSURL *url, BOOL skipCue, NSDictionary *properties) {
 	if(properties == nil) return;
-
-	std::lock_guard<std::mutex> lock(*Cache_Lock);
-
-	std::string path = cache_key(url, skipCue);
-	if(Cache_Data_Store) properties = [Cache_Data_Store coalesceEntryInfo:properties];
-
-	Cached_Metadata &entry = Cache_List[path];
-
-	entry.properties = properties;
-	entry.time_accessed = std::chrono::steady_clock::now();
+	[[PluginCache shared] insertProperties:url skipCue:skipCue properties:properties];
 }
 
 static void cache_insert_metadata(NSURL *url, BOOL skipCue, NSDictionary *metadata) {
 	if(metadata == nil) return;
-
-	std::lock_guard<std::mutex> lock(*Cache_Lock);
-
-	std::string path = cache_key(url, skipCue);
-	if(Cache_Data_Store) metadata = [Cache_Data_Store coalesceEntryInfo:metadata];
-
-	Cached_Metadata &entry = Cache_List[path];
-
-	entry.metadata = metadata;
-	entry.time_accessed = std::chrono::steady_clock::now();
+	[[PluginCache shared] insertMetadata:url skipCue:skipCue metadata:metadata];
 }
 
-// Drops the file's entries, both cue variants, and those of its subsongs
-// ("file#3"), whose keys start with the file's.
 static void cache_forget(NSURL *url) {
-	std::lock_guard<std::mutex> lock(*Cache_Lock);
-
-	const std::string file = [[url absoluteString] UTF8String];
-	const std::string subsongs = file + "#";
-	for(auto it = Cache_List.lower_bound(file); it != Cache_List.end();) {
-		const std::string &key = it->first;
-		const bool sameFile = key.compare(0, file.size(), file) == 0 && (key.size() == file.size() || key[file.size()] == '\x1f');
-		const bool subsong = key.compare(0, subsongs.size(), subsongs) == 0;
-		if(sameFile || subsong) {
-			it = Cache_List.erase(it);
-		} else if(key.compare(0, file.size(), file) == 0) {
-			++it;
-		} else {
-			break;
-		}
-	}
+	[[PluginCache shared] forget:url];
 }
 
 static NSDictionary *cache_access_properties(NSURL *url, BOOL skipCue) {
-	std::lock_guard<std::mutex> lock(*Cache_Lock);
-
-	std::string path = cache_key(url, skipCue);
-
-	Cached_Metadata &entry = Cache_List[path];
-
-	if(entry.properties) {
-		entry.time_accessed = std::chrono::steady_clock::now();
-		return entry.properties;
-	}
-
-	return nil;
+	return [[PluginCache shared] accessProperties:url skipCue:skipCue];
 }
 
 static NSDictionary *cache_access_metadata(NSURL *url, BOOL skipCue) {
-	std::lock_guard<std::mutex> lock(*Cache_Lock);
-
-	std::string path = cache_key(url, skipCue);
-
-	Cached_Metadata &entry = Cache_List[path];
-
-	if(entry.metadata) {
-		entry.time_accessed = std::chrono::steady_clock::now();
-		return entry.metadata;
-	}
-
-	return nil;
+	return [[PluginCache shared] accessMetadata:url skipCue:skipCue];
 }
-
-// The cover image file in each folder lately looked in, or NSNull for none,
-// so adding a folder's tracks lists it and reads its cover once, not once a
-// track. Kept as long as the tags around it are.
-struct Cached_Folder_Art {
-	std::chrono::steady_clock::time_point time_accessed;
-	id image;
-};
-
-static std::map<std::string, Cached_Folder_Art> Folder_Art_List;
 
 /// Running in an app extension (the Quick Look preview) rather than the app.
 static BOOL in_app_extension(void) {
@@ -171,80 +63,7 @@ static BOOL in_app_extension(void) {
 }
 
 static NSData *folder_cover_art(NSString *path) {
-	// A preview reads only the file it shows: listing its folder would have
-	// macOS ask for access to the Desktop, Downloads or a network volume.
-	if(in_app_extension()) return nil;
-
-	std::string key = [path UTF8String];
-	{
-		std::lock_guard<std::mutex> lock(*Cache_Lock);
-		auto it = Folder_Art_List.find(key);
-		if(it != Folder_Art_List.end()) {
-			it->second.time_accessed = std::chrono::steady_clock::now();
-			return it->second.image == [NSNull null] ? nil : it->second.image;
-		}
-	}
-
-	// Gather list of candidate image files
-	NSArray *fileNames = [[NSFileManager defaultManager] contentsOfDirectoryAtPath:path error:nil];
-	NSArray *types = @[@"jpg", @"jpeg", @"png", @"gif", @"webp", @"avif", @"heic"];
-	NSArray *imageFileNames = [fileNames pathsMatchingExtensions:types];
-
-	NSData *image = nil;
-	for(NSString *fileName in imageFileNames) {
-		if([PluginController isCoverFile:fileName]) {
-			image = [NSData dataWithContentsOfFile:[path stringByAppendingPathComponent:fileName]];
-			break;
-		}
-	}
-
-	std::lock_guard<std::mutex> lock(*Cache_Lock);
-	Cached_Folder_Art &entry = Folder_Art_List[key];
-	entry.image = image ? image : [NSNull null];
-	entry.time_accessed = std::chrono::steady_clock::now();
-	return image;
-}
-
-static void cache_run() {
-	std::chrono::milliseconds dura(250);
-
-	Cache_Running = true;
-
-	while(Cache_Running) {
-		std::chrono::steady_clock::time_point now = std::chrono::steady_clock::now();
-
-		@autoreleasepool {
-			std::lock_guard<std::mutex> lock(*Cache_Lock);
-
-			size_t cacheListOriginalSize = Cache_List.size();
-
-			for(auto it = Cache_List.begin(); it != Cache_List.end();) {
-				auto elapsed = std::chrono::duration_cast<std::chrono::seconds>(now - it->second.time_accessed);
-				if(elapsed.count() >= 10) {
-					it = Cache_List.erase(it);
-					continue;
-				}
-				++it;
-			}
-
-			for(auto it = Folder_Art_List.begin(); it != Folder_Art_List.end();) {
-				auto elapsed = std::chrono::duration_cast<std::chrono::seconds>(now - it->second.time_accessed);
-				if(elapsed.count() >= 10) {
-					it = Folder_Art_List.erase(it);
-					continue;
-				}
-				++it;
-			}
-
-			if(cacheListOriginalSize && Cache_List.size() == 0) {
-				[Cache_Data_Store reset];
-			}
-		}
-
-		std::this_thread::sleep_for(dura);
-	}
-	
-	Cache_Stopped = true;
+	return [[PluginCache shared] folderCoverArt:path];
 }
 
 @implementation PluginController
