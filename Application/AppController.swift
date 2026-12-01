@@ -185,7 +185,8 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 			MIDIPluginStateMigrate()
 		}
 
-		UserDefaults.standard.register(defaults: ["sentryConsented": false, "sentryAskedConsent": false, "trashAskedConsent": false])
+		UserDefaults.standard.register(defaults: ["sentryConsented": false, "sentryAskedConsent": false, "sentryConsentVersion": 0, "trashAskedConsent": false])
+		migrateSentryConsent()
 		NSUserDefaultsController.shared.addObserver(self, forKeyPath: "values.sentryConsented", options: [.initial, .new], context: &appControllerKVOContext)
 
 		#if COG_SPARKLE
@@ -349,7 +350,7 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 			if enabled != consentLastEnabled {
 				if enabled {
 					SentrySDK.start { options in
-						options.dsn = "https://d70ca316b053af0573f4b48f742d4d8e@cog-analytics.losno.co/5"
+						options.dsn = "https://8d513c80b8d4859ee7681f30c1afba67@o4511625069658112.ingest.us.sentry.io/4512494178861056"
 						options.debug = true
 						options.enableAppHangTracking = false
 						options.enableMetricKit = true

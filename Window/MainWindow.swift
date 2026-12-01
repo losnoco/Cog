@@ -14,9 +14,27 @@ import AppKit
 // For instance, for the first option to get this treatment, we want time stretching to stay enabled
 // for existing installations, but disable itself by default on new installs, to spare processing.
 
+// Bump when the Sentry endpoint changes, so that users who consented to the
+// old one are asked again. Users who declined are never re-asked.
+let sentryConsentVersionCurrent = 2
+
+// Withdraw consent given to an older endpoint, so the prompt is shown again
+// and nothing is sent to the new one until it is answered. Idempotent, and
+// called before both the prompt and Sentry startup, whichever runs first.
+@MainActor
+func migrateSentryConsent() {
+	let defaults = UserDefaults.standard
+	guard defaults.bool(forKey: "sentryAskedConsent"),
+	      defaults.bool(forKey: "sentryConsented"),
+	      defaults.integer(forKey: "sentryConsentVersion") < sentryConsentVersionCurrent else { return }
+	defaults.set(false, forKey: "sentryConsented")
+	defaults.set(false, forKey: "sentryAskedConsent")
+}
+
 @MainActor
 func showSentryConsent(_ window: NSWindow) {
 	let defaults = UserDefaults.standard
+	migrateSentryConsent()
 	guard !defaults.bool(forKey: "sentryAskedConsent") else { return }
 
 	window.orderFront(window)
@@ -28,9 +46,8 @@ func showSentryConsent(_ window: NSWindow) {
 	alert.addButton(withTitle: NSLocalizedString("ConsentYes", comment: ""))
 
 	alert.beginSheetModal(for: window) { returnCode in
-		if returnCode == .alertSecondButtonReturn {
-			UserDefaults.standard.set(true, forKey: "sentryConsented")
-		}
+		UserDefaults.standard.set(returnCode == .alertSecondButtonReturn, forKey: "sentryConsented")
+		UserDefaults.standard.set(sentryConsentVersionCurrent, forKey: "sentryConsentVersion")
 	}
 
 	defaults.set(true, forKey: "sentryAskedConsent")
