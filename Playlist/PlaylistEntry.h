@@ -16,6 +16,8 @@
 // for a track that started playing first can bring its ReplayGain late.
 extern NSNotificationName _Nonnull const CogPlaylistEntryMetadataLoadedNotification;
 
+@class AudioScrobblerTrack;
+
 @interface PlaylistEntry (Extension)
 
 + (NSSet *_Nonnull)keyPathsForValuesAffectingStatusMessage;

@@ -15,7 +15,7 @@ import Foundation
 
 @objc public final class ArtworkStore: NSObject {
 	/// The store entries keep their art in.
-	@objc public static var shared: ArtworkStore?
+	@objc nonisolated(unsafe) public static var shared: ArtworkStore?
 
 	@objc public let context: NSManagedObjectContext
 
