@@ -10,6 +10,7 @@
 #import <CoreData/CoreData.h>
 
 #import "SQLiteStore.h"
+#import "PlaylistEntry.h"
 #import "Logging.h"
 
 #import "SHA256Digest.h"

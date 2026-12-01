@@ -6,9 +6,13 @@
 //
 
 #ifndef NSTableViewDataSource_sqlite_h
-#import "PlaylistEntry.h"
 #import <Cocoa/Cocoa.h>
 #import <sqlite3.h>
+
+// Forward-declared rather than importing PlaylistEntry.h: this header is in
+// the bridging header, and PlaylistEntry.h pulls in Cog-Swift.h, which doesn't
+// exist yet when Swift scans the bridging header.
+@class PlaylistEntry;
 
 @interface SQLiteStore : NSObject {
 	@private
