@@ -18,5 +18,7 @@
 #include "../../Shared/ChunkListDSP.h"
 #include "../../ThirdParty/hdcd/hdcd_decode2.h"
 #include "../../ThirdParty/deadbeef/fft.h"
+#include "../../../Utils/CogURLNormalization.h"
+#include "../../../Utils/NSDictionary+Merge.h"
 
 #endif /* CogAudioEngineInternal_h */

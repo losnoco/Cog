@@ -43,16 +43,16 @@ enum AboutDiagnostics {
 		}
 
 		if let plugins = PluginController.shared() as? PluginController {
-			let sources = classes(from: plugins.sources)
+			let sources = classes(from: plugins.sources() as NSDictionary?)
 			lines.append("")
 			lines.append("Sources (\(sources.count)):")
 			lines += sources.map { "  \($0.name): \($0.keys.joined(separator: " "))" }
 
 			let sections: [(String, NSDictionary?)] = [
-				("Containers", plugins.containers),
-				("Decoders", plugins.decodersByExtension),
-				("Metadata readers", plugins.metadataReaders),
-				("Properties readers", plugins.propertiesReadersByExtension),
+				("Containers", plugins.containers() as NSDictionary?),
+				("Decoders", plugins.decodersByExtension() as NSDictionary?),
+				("Metadata readers", plugins.metadataReaders() as NSDictionary?),
+				("Properties readers", plugins.propertiesReadersByExtension() as NSDictionary?),
 			]
 			for (title, dictionary) in sections {
 				let entries = classes(from: dictionary)

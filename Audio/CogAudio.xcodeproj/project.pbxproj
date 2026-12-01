@@ -22,6 +22,7 @@
 		17D21EBE0B8BF44000D1EBDE /* AudioPlayer.m in Sources */ = {isa = PBXBuildFile; fileRef = 17D21EBC0B8BF44000D1EBDE /* AudioPlayer.m */; };
 		835F00D20000000000000012 /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835F00D20000000000000011 /* AudioPlayer.swift */; };
 		835F00D20000000000000014 /* PluginCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835F00D20000000000000013 /* PluginCache.swift */; };
+		835F00D20000000000000016 /* PluginController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835F00D20000000000000015 /* PluginController.swift */; };
 		17F94DD50B8D0F7000A34E87 /* PluginController.h in Headers */ = {isa = PBXBuildFile; fileRef = 17F94DD30B8D0F7000A34E87 /* PluginController.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		17F94DD60B8D0F7000A34E87 /* PluginController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 17F94DD40B8D0F7000A34E87 /* PluginController.mm */; };
 		17F94DDD0B8D101100A34E87 /* Plugin.h in Headers */ = {isa = PBXBuildFile; fileRef = 17F94DDC0B8D101100A34E87 /* Plugin.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -118,6 +119,7 @@
 		17D21EBC0B8BF44000D1EBDE /* AudioPlayer.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = AudioPlayer.m; sourceTree = "<group>"; };
 		835F00D20000000000000011 /* AudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
 		835F00D20000000000000013 /* PluginCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginCache.swift; sourceTree = "<group>"; };
+		835F00D20000000000000015 /* PluginController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginController.swift; sourceTree = "<group>"; };
 		17F94DD30B8D0F7000A34E87 /* PluginController.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = PluginController.h; sourceTree = "<group>"; };
 		17F94DD40B8D0F7000A34E87 /* PluginController.mm */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.objcpp; path = PluginController.mm; sourceTree = "<group>"; };
 		17F94DDC0B8D101100A34E87 /* Plugin.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = Plugin.h; sourceTree = "<group>"; };
@@ -289,6 +291,7 @@
 				17D21EBC0B8BF44000D1EBDE /* AudioPlayer.m */,
 				835F00D20000000000000011 /* AudioPlayer.swift */,
 				835F00D20000000000000013 /* PluginCache.swift */,
+				835F00D20000000000000015 /* PluginController.swift */,
 				835F00D20000000000000009 /* AudioContainer.swift */,
 				D4FBBB369A684384871FD68E /* CogExceptionCatching.h */,
 				93D1661D35A9335C079703CA /* CogExceptionCatching.m */,
@@ -635,6 +638,7 @@
 				17D21EBE0B8BF44000D1EBDE /* AudioPlayer.m in Sources */,
 				835F00D20000000000000012 /* AudioPlayer.swift in Sources */,
 				835F00D20000000000000014 /* PluginCache.swift in Sources */,
+				835F00D20000000000000016 /* PluginController.swift in Sources */,
 				17F94DD60B8D0F7000A34E87 /* PluginController.mm in Sources */,
 				835F00D20000000000000002 /* AudioDecoder.swift in Sources */,
 				8328995827CB51B700D7F028 /* SHA256Digest.m in Sources */,
