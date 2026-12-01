@@ -127,7 +127,7 @@
 		51500000000000000000000C /* SandboxPathModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50500000000000000000000C /* SandboxPathModel.swift */; };
 		51500000000000000000000D /* AudioDeviceModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50500000000000000000000D /* AudioDeviceModel.swift */; };
 		51500000000000000000000E /* LastFMPaneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50500000000000000000000E /* LastFMPaneView.swift */; };
-		5604D45B0D60349B004F5C5D /* SpotlightWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 5604D4590D60349B004F5C5D /* SpotlightWindowController.m */; };
+		5604D45B0D60349B004F5C5D /* SpotlightWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5604D4590D60349B004F5C5D /* SpotlightWindowController.swift */; };
 		835F00D1000000000000002E /* SpotlightPlaylistEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835F00D1000000000000002D /* SpotlightPlaylistEntry.swift */; };
 		56462EB20D634206000AB68C /* SpotlightPlaylistController.m in Sources */ = {isa = PBXBuildFile; fileRef = 56462EB10D634206000AB68C /* SpotlightPlaylistController.m */; };
 		835F00D10000000000000030 /* NSComparisonPredicate+CogPredicate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835F00D1000000000000002F /* NSComparisonPredicate+CogPredicate.swift */; };
@@ -1070,7 +1070,7 @@
 		50500000000000000000000C /* SandboxPathModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SandboxPathModel.swift; sourceTree = "<group>"; };
 		50500000000000000000000D /* AudioDeviceModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioDeviceModel.swift; sourceTree = "<group>"; };
 		50500000000000000000000E /* LastFMPaneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LastFMPaneView.swift; sourceTree = "<group>"; };
-		5604D4590D60349B004F5C5D /* SpotlightWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SpotlightWindowController.m; path = Spotlight/SpotlightWindowController.m; sourceTree = "<group>"; };
+		5604D4590D60349B004F5C5D /* SpotlightWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SpotlightWindowController.swift; path = Spotlight/SpotlightWindowController.swift; sourceTree = "<group>"; };
 		5604D45A0D60349B004F5C5D /* SpotlightWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SpotlightWindowController.h; path = Spotlight/SpotlightWindowController.h; sourceTree = "<group>"; };
 		835F00D1000000000000002D /* SpotlightPlaylistEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SpotlightPlaylistEntry.swift; path = Spotlight/SpotlightPlaylistEntry.swift; sourceTree = "<group>"; };
 		56462EB00D634206000AB68C /* SpotlightPlaylistController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SpotlightPlaylistController.h; path = Spotlight/SpotlightPlaylistController.h; sourceTree = "<group>"; };
@@ -1846,7 +1846,7 @@
 				0A5F1A0C3100000000000003 /* SpotlightPanelView.swift */,
 				8325F5992F713FF900400A88 /* SpotlightTransformers.swift */,
 				5604D45A0D60349B004F5C5D /* SpotlightWindowController.h */,
-				5604D4590D60349B004F5C5D /* SpotlightWindowController.m */,
+				5604D4590D60349B004F5C5D /* SpotlightWindowController.swift */,
 				835F00D1000000000000002D /* SpotlightPlaylistEntry.swift */,
 			);
 			name = Spotlight;
@@ -3138,7 +3138,7 @@
 				0A0038623086B9BD00C5352B /* SpeedPopoverView.swift in Sources */,
 				0ABB371330843A63000AAB12 /* WaveformSliderCell.swift in Sources */,
 				835F00D10000000000000016 /* MediaKeysApplication.swift in Sources */,
-				5604D45B0D60349B004F5C5D /* SpotlightWindowController.m in Sources */,
+				5604D45B0D60349B004F5C5D /* SpotlightWindowController.swift in Sources */,
 				0A9CEA032861501700E47168 /* AboutWindowController.swift in Sources */,
 				835F00D1000000000000002E /* SpotlightPlaylistEntry.swift in Sources */,
 				830C37A527B95EB300E02BB0 /* EqualizerWindowController.m in Sources */,
