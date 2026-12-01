@@ -9,6 +9,8 @@
 
 #import "SandboxBroker.h"
 
+#import <CogAudio/Plugin.h>
+
 #import "Logging.h"
 
 // How far above a tune the collection's root is looked for. The collection
@@ -138,8 +140,8 @@ static NSMutableDictionary<NSString *, NSDictionary<NSString *, NSString *> *> *
 		// The database is above the tune, so only a folder the user gave
 		// Cog as a whole, or one above it, reaches both. Access is asked
 		// for outside the lock, as the broker answers on the main thread.
-		id sandboxBrokerClass = NSClassFromString(@"SandboxBroker");
-		id sandboxBroker = [sandboxBrokerClass sharedSandboxBroker];
+		Class<CogSandboxBroker> sandboxBrokerClass = (Class<CogSandboxBroker>)NSClassFromString(@"SandboxBroker");
+		id<CogSandboxBroker> sandboxBroker = [sandboxBrokerClass sharedSandboxBroker];
 		const void *handle = [sandboxBroker beginFolderAccess:url];
 		[lock lock];
 		lengths = [self databaseForFolder:folder][key];

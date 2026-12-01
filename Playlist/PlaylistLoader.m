@@ -38,11 +38,15 @@
 
 #import "SandboxBroker.h"
 
+#import <CogAudio/Plugin.h>
+
 @import Sentry;
 
 
 /// The sandbox broker grants the expander its access to folders and files.
-@interface SandboxBroker (PlaylistExpanderSandbox) <PlaylistExpanderSandbox>
+/// CogSandboxBroker is the plugin-facing contract; the broker is Swift now,
+/// and this category declares the conformance the old .m class extension did.
+@interface SandboxBroker (PlaylistExpanderSandbox) <PlaylistExpanderSandbox, CogSandboxBroker>
 @end
 
 @implementation SandboxBroker (PlaylistExpanderSandbox)
