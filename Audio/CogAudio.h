@@ -30,7 +30,8 @@ FOUNDATION_EXPORT const unsigned char CogAudioVersionString[];
 
 // Audio formats and processing shared with the plugins and the engine
 #import <CogAudio/AudioChunk.h>
-#import <CogAudio/ChunkList.h>
+// ChunkList is Swift now: `import CogAudio` sees it through the module's
+// Swift interface; Objective-C callers reach it via CogAudio-Swift.h.
 #import <CogAudio/CogEqualizer.h>
 #import <CogAudio/FSurroundFilter.h>
 

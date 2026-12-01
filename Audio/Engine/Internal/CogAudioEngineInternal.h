@@ -15,5 +15,7 @@
 #include "../../ThirdParty/lvqcl/lpc.h"
 #include "../../../ThirdParty/rubberband/include/rubberband/rubberband-c.h"
 #include "../Core/CogSignalsmith.h"
+#include "../../Shared/ChunkListDSP.h"
+#include "../../ThirdParty/hdcd/hdcd_decode2.h"
 
 #endif /* CogAudioEngineInternal_h */

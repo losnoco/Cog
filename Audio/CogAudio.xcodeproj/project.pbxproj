@@ -185,7 +185,6 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			publicHeaders = (
 				AudioChunk.h,
-				ChunkList.h,
 				CogEqualizer.h,
 				FSurroundFilter.h,
 			);
