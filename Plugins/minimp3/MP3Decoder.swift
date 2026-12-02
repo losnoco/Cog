@@ -217,7 +217,7 @@ class MP3Decoder: NSObject, CogDecoder {
 			decoderIO.seek = mp3SeekCallback
 			decoderIO.seek_data = Unmanaged.passUnretained(source as AnyObject).toOpaque()
 			let error = mp3dec_ex_open_cb(&decoderEx, &decoderIO, MP3D_SEEK_TO_SAMPLE)
-			if error != 0 {
+			if error != 0 || (decoderEx.detected_samples == 0 && decoderEx.samples == 0) || decoderEx.info.channels == 0 {
 				return false
 			}
 			if foundiTunSMPB {
