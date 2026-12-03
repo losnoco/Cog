@@ -339,3 +339,158 @@ import CogPlaylist
 		return NSNumber(value: entry.queued)
 	}
 }
+
+// MARK: - Inspectors
+
+@available(macOS 13.0, *)
+extension CogRemoteControlAdapter {
+	func remoteInfo(forEntryAt index: NSNumber?) -> [String: Any]? {
+		let entry: PlaylistEntry?
+		if let index = index?.intValue {
+			let entries = (playlist?.arrangedObjects as? [PlaylistEntry]) ?? []
+			entry = entries.indices.contains(index) ? entries[index] : nil
+		} else if let playback, playback.playbackStatus == .playing || playback.playbackStatus == .paused {
+			entry = playlist?.currentEntry
+		} else {
+			entry = nil
+		}
+		return entry.map(Self.info(of:))
+	}
+
+	/// The Info Inspector's fields, typed rather than formatted. Read through
+	/// KVC like the inspector, as some live in Objective-C categories.
+	private static func info(of entry: PlaylistEntry) -> [String: Any] {
+		var info: [String: Any] = [:]
+		func string(_ key: String) -> String? {
+			(entry.value(forKey: key) as? String).flatMap { $0.isEmpty ? nil : $0 }
+		}
+		func number(_ key: String) -> NSNumber? {
+			entry.value(forKey: key) as? NSNumber
+		}
+		func positive(_ key: String) -> NSNumber? {
+			number(key).flatMap { $0.doubleValue > 0 ? $0 : nil }
+		}
+		info["title"] = string("title")
+		info["artist"] = string("artist")
+		info["album_artist"] = string("albumartist")
+		info["album"] = string("album")
+		info["composer"] = string("composer")
+		info["genre"] = string("genre")
+		info["date"] = string("date")
+		info["year"] = positive("year")
+		info["track"] = positive("track")
+		info["disc"] = positive("disc")
+		info["comment"] = string("comment")
+		info["length"] = number("length")?.doubleValue
+		info["url"] = (entry.value(forKey: "url") as? URL)?.absoluteString
+		info["filename"] = string("filename")
+		info["sample_rate"] = positive("sampleRate")?.doubleValue
+		info["channels"] = positive("channels")
+		info["bitrate"] = positive("bitrate")
+		info["bits_per_sample"] = positive("bitsPerSample")
+		info["codec"] = string("codec")
+		info["encoding"] = string("encoding")
+		info["cuesheet"] = (string("cuesheet") != nil)
+
+		var replayGain: [String: Any] = [:]
+		for (name, key) in [("track_gain", "replayGainTrackGain"), ("track_peak", "replayGainTrackPeak"),
+		                    ("album_gain", "replayGainAlbumGain"), ("album_peak", "replayGainAlbumPeak")] {
+			if let value = number(key), value.doubleValue != 0 {
+				replayGain[name] = value.doubleValue
+			}
+		}
+		replayGain["applied"] = string("gainCorrection")
+		info["replaygain"] = replayGain
+
+		let iso = ISO8601DateFormatter()
+		if let playCount = entry.playCountItem {
+			info["play_count"] = Int(playCount.count)
+			info["first_seen"] = playCount.firstSeen.map(iso.string(from:))
+			info["last_played"] = playCount.lastPlayed.map(iso.string(from:))
+		} else {
+			info["play_count"] = 0
+		}
+		info["rating"] = Int(entry.rating.rounded())
+
+		var tags: [String: [String]] = [:]
+		for (key, value) in entry.metadataBlob as? [String: Any] ?? [:] {
+			let values = (value as? [Any])?.map { "\($0)" } ?? ["\(value)"]
+			tags[PlaylistEntry.metaTag(forKey: key)] = values
+		}
+		info["tags"] = tags
+		return info
+	}
+
+	func remoteSignalPath() -> [String: Any]? {
+		let model = SignalStatusModel.shared
+		guard let chain = model.chain, let status = model.status else { return nil }
+		let verdict: String
+		switch chain.verdict {
+		case .bitPerfect: verdict = "bit_perfect"
+		case .modified: verdict = "modified"
+		case .unknown: verdict = "unknown"
+		}
+		let stages: [[String: Any]] = chain.stages.map { stage in
+			var item: [String: Any] = ["id": stage.id, "name": stage.name]
+			switch stage.state {
+			case .passes: item["state"] = "passes"
+			case .modifies: item["state"] = "modifies"
+			case .bypassed: item["state"] = "bypassed"
+			}
+			item["detail"] = stage.detail
+			item["format"] = stage.format
+			return item
+		}
+		var raw: [String: Any] = [:]
+		for (key, value) in status {
+			raw["\(key)"] = Self.jsonValue(value)
+		}
+		return [
+			"verdict": verdict,
+			"summary": chain.summary,
+			"description": chain.toolTip,
+			"stages": stages,
+			"status": raw,
+		]
+	}
+
+	/// The engine's status values as JSON: audio formats (boxed
+	/// AudioStreamBasicDescriptions) become dictionaries.
+	private static func jsonValue(_ value: Any) -> Any {
+		switch value {
+		case let number as NSNumber:
+			return number
+		case let string as String:
+			return string
+		case let array as [Any]:
+			return array.map(jsonValue)
+		case let dictionary as [AnyHashable: Any]:
+			var result: [String: Any] = [:]
+			for (key, item) in dictionary {
+				result["\(key)"] = jsonValue(item)
+			}
+			return result
+		case let boxed as NSValue:
+			guard let format = SignalFormatting.format(from: boxed) else { return "\(boxed)" }
+			let flags = format.mFormatFlags
+			let id = format.mFormatID.bigEndian
+			let fourCC = withUnsafeBytes(of: id) { String(decoding: $0, as: UTF8.self) }
+			return [
+				"sample_rate": format.mSampleRate,
+				"format_id": fourCC,
+				"format_flags": Int(flags),
+				"float": flags & kAudioFormatFlagIsFloat != 0,
+				"big_endian": flags & kAudioFormatFlagIsBigEndian != 0,
+				"non_interleaved": flags & kAudioFormatFlagIsNonInterleaved != 0,
+				"bytes_per_packet": Int(format.mBytesPerPacket),
+				"frames_per_packet": Int(format.mFramesPerPacket),
+				"bytes_per_frame": Int(format.mBytesPerFrame),
+				"channels": Int(format.mChannelsPerFrame),
+				"bits_per_channel": Int(format.mBitsPerChannel),
+				"description": SignalFormatting.sampleFormatName(format, isDoP: false),
+			] as [String: Any]
+		default:
+			return "\(value)"
+		}
+	}
+}

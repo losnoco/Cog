@@ -120,6 +120,33 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /v1/now-playing/info:
+    get:
+      tags: [Status]
+      operationId: getTrackInfo
+      summary: Get the current track's information
+      description: |
+        What Cog's Info Inspector shows: the tags Cog reads into named
+        fields, the file's properties, ReplayGain, play count and rating.
+        With `raw_tags`, also every tag under the name its reader gave it,
+        as the inspector's "Show raw tags" does.
+      parameters:
+        - $ref: "#/components/parameters/RawTags"
+      responses:
+        "200":
+          description: The track's information.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrackInfo"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
   /v1/now-playing/rating:
     put:
       tags: [Playback]
@@ -140,6 +167,30 @@ paths:
                 $ref: "#/components/schemas/Rating"
         "400":
           $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /v1/signal:
+    get:
+      tags: [Status]
+      operationId: getSignalPath
+      summary: Get the signal path
+      description: |
+        What Cog's Signal Inspector shows: whether Cog passes the decoded
+        samples on unchanged, and each stage from the decoder to the output
+        device. `summary`, `description` and the stages' names and details
+        are in the interface's language; `status` is the audio engine's own
+        description, whose keys and values don't depend on it.
+      responses:
+        "200":
+          description: The signal path.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignalPath"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -610,6 +661,34 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+  /v1/playlist/entries/{index}/info:
+    get:
+      tags: [Playlists]
+      operationId: getEntryInfo
+      summary: Get an entry's information
+      description: |
+        What Cog's Info Inspector shows: the tags Cog reads into named
+        fields, the file's properties, ReplayGain, play count and rating.
+        With `raw_tags`, also every tag under the name its reader gave it,
+        as the inspector's "Show raw tags" does.
+      parameters:
+        - $ref: "#/components/parameters/Index"
+        - $ref: "#/components/parameters/RawTags"
+      responses:
+        "200":
+          description: The track's information.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrackInfo"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /v1/events:
     get:
       tags: [Events]
@@ -631,6 +710,7 @@ paths:
         | `repeat` | `RepeatMode` | the repeat mode changed |
         | `rating` | `Rating` | the current track's rating changed |
         | `playlist` | `PlaylistEvent` | another playlist is shown or playing |
+        | `signal` | `SignalPath` | the signal path changed; `{}` once nothing plays |
 
         Changes are picked up within half a second. A `: keepalive` comment
         comes every 15 seconds when nothing else does.
@@ -661,6 +741,8 @@ paths:
                     $ref: "#/components/schemas/Rating"
                   playlist:
                     $ref: "#/components/schemas/PlaylistEvent"
+                  signal:
+                    $ref: "#/components/schemas/SignalPath"
               example: |
                 event: snapshot
                 data: {"now_playing":{"status":"stopped"},"repeat":"none","shuffle":"off","volume":80}
@@ -778,6 +860,13 @@ components:
         minimum: 1
         maximum: 1000
         default: 200
+    RawTags:
+      name: raw_tags
+      in: query
+      description: Also return `tags`, every tag as read from the file.
+      schema:
+        type: boolean
+        default: false
     Query:
       name: query
       in: query
@@ -1000,6 +1089,185 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Entry"
+    TrackInfo:
+      type: object
+      description: Fields are missing when the track doesn't have them.
+      properties:
+        title:
+          type: string
+        artist:
+          type: string
+        album_artist:
+          type: string
+        album:
+          type: string
+        composer:
+          type: string
+        genre:
+          type: string
+        date:
+          type: string
+        year:
+          type: integer
+        track:
+          type: integer
+        disc:
+          type: integer
+        comment:
+          type: string
+        length:
+          type: number
+          description: Seconds.
+        url:
+          type: string
+        filename:
+          type: string
+        sample_rate:
+          type: number
+          description: Hz.
+        channels:
+          type: integer
+        bitrate:
+          type: integer
+          description: kbit/s.
+        bits_per_sample:
+          type: integer
+        codec:
+          type: string
+        encoding:
+          type: string
+          description: '"lossless", "lossy" or "synthesized", as the decoder names it.'
+        cuesheet:
+          type: boolean
+          description: Whether the track comes with a cue sheet.
+        replaygain:
+          type: object
+          properties:
+            track_gain:
+              type: number
+              description: dB.
+            track_peak:
+              type: number
+            album_gain:
+              type: number
+              description: dB.
+            album_peak:
+              type: number
+            applied:
+              type: string
+              description: The gain Cog applies, as the Info Inspector words it.
+        play_count:
+          type: integer
+        first_seen:
+          type: string
+          format: date-time
+        last_played:
+          type: string
+          format: date-time
+        rating:
+          type: integer
+          minimum: 0
+          maximum: 5
+        tags:
+          type: object
+          description: With `raw_tags` only. Every tag under the name its reader gave it.
+          additionalProperties:
+            type: array
+            items:
+              type: string
+    SignalPath:
+      type: object
+      required: [verdict, summary, description, stages, status]
+      properties:
+        verdict:
+          type: string
+          enum: [bit_perfect, modified, unknown]
+          description: Whether Cog passes the decoded samples on unchanged; unknown when the decoder didn't describe them.
+        summary:
+          type: string
+          description: The status bar's summary, such as "Bit perfect · Float32 · 48 kHz".
+        description:
+          type: string
+          description: The status bar's tooltip, several lines.
+        stages:
+          type: array
+          items:
+            $ref: "#/components/schemas/SignalStage"
+        status:
+          type: object
+          description: |
+            The audio engine's output status (`CogAudioOutputStatusDidChangeNotification`
+            in `Audio/AudioPlayer.h`), such as `sourceFormat`, `renderFormat`,
+            `deviceName`, `exclusive` and `modifications`. Audio formats are
+            `AudioFormat` objects; each DSP stage present has a dictionary of
+            its settings.
+          additionalProperties: true
+          properties:
+            sourceFormat:
+              $ref: "#/components/schemas/AudioFormat"
+            renderFormat:
+              $ref: "#/components/schemas/AudioFormat"
+            virtualFormats:
+              type: array
+              items:
+                $ref: "#/components/schemas/AudioFormat"
+            physicalFormats:
+              type: array
+              items:
+                $ref: "#/components/schemas/AudioFormat"
+            modifications:
+              type: array
+              items:
+                type: string
+              description: How Cog changes the samples, in signal order; missing when that can't be told.
+    SignalStage:
+      type: object
+      required: [id, name, state]
+      properties:
+        id:
+          type: string
+          description: Stable, such as `decoder`, `resampler`, `equalizer` or `device`.
+        name:
+          type: string
+        state:
+          type: string
+          enum: [passes, modifies, bypassed]
+        detail:
+          type: string
+          description: Its settings, or why it is bypassed.
+        format:
+          type: string
+          description: The format leaving it, where worth showing.
+    AudioFormat:
+      type: object
+      description: A Core Audio stream description.
+      properties:
+        sample_rate:
+          type: number
+        format_id:
+          type: string
+          description: Four characters, such as `lpcm`.
+        format_flags:
+          type: integer
+        float:
+          type: boolean
+        big_endian:
+          type: boolean
+        non_interleaved:
+          type: boolean
+        bytes_per_packet:
+          type: integer
+        frames_per_packet:
+          type: integer
+        bytes_per_frame:
+          type: integer
+        channels:
+          type: integer
+        bits_per_channel:
+          type: integer
+        description:
+          type: string
+          description: The sample format's name, such as "Float32" or "16-bit".
     StateEvent:
       type: object
       required: [status]

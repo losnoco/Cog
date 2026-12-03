@@ -38,6 +38,24 @@ NS_SWIFT_SENDABLE
 /// Rates the current track, 0-5 (0 removes the rating). NO when stopped.
 - (BOOL)remoteSetCurrentRating:(NSInteger)rating;
 
+/// What the Info Inspector shows for the current track (index nil) or the
+/// shown playlist's entry at index; nil when stopped or the index is
+/// invalid. JSON-ready values under snake_case keys (title, artist,
+/// album_artist, album, composer, genre, date, year, track, disc, comment,
+/// length, url, filename, sample_rate, channels, bitrate, bits_per_sample,
+/// codec, encoding, cuesheet, replaygain, play_count, first_seen,
+/// last_played, rating), and tags: every tag under the name its reader gave
+/// it, each an array of strings. Values may be missing when unknown.
+- (nullable NSDictionary<NSString *, id> *)remoteInfoForEntryAtIndex:(nullable NSNumber *)index NS_SWIFT_NAME(remoteInfo(forEntryAt:));
+
+/// What the Signal Inspector shows, JSON-ready; nil while nothing plays.
+/// Keys: verdict (@"bit_perfect", @"modified" or @"unknown"), summary and
+/// description (in the interface's language), stages (array of id, name,
+/// state: @"passes"/@"modifies"/@"bypassed", detail, format), and status:
+/// CogAudioOutputStatusDidChangeNotification's userInfo, with each audio
+/// format as a dictionary.
+- (nullable NSDictionary<NSString *, id> *)remoteSignalPath;
+
 /// Volume on the linear 0-100 scale used by the volume slider.
 - (double)remoteVolume;
 - (void)remoteSetVolume:(double)volume;

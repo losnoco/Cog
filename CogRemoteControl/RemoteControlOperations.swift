@@ -36,6 +36,7 @@ protocol RemoteControlArguments {
 	func number(_ key: String) -> Double?
 	func integer(_ key: String) -> Int?
 	func string(_ key: String) -> String?
+	func boolean(_ key: String) -> Bool?
 	/// nil when missing, or when any element isn't a string.
 	func strings(_ key: String) -> [String]?
 	func has(_ key: String) -> Bool
@@ -86,6 +87,8 @@ enum RemoteControlOperation: String, CaseIterable {
 	case setRating = "set_rating"
 	case listPlaylists = "list_playlists"
 	case showPlaylist = "show_playlist"
+	case getTrackInfo = "get_track_info"
+	case getSignalPath = "get_signal_path"
 }
 
 @available(macOS 13.0, *)
@@ -233,6 +236,33 @@ enum RemoteControlOperation: String, CaseIterable {
 
 		case .listPlaylists:
 			return .object(["playlists": target.remoteListPlaylists()])
+
+		case .getTrackInfo:
+			var index: NSNumber?
+			if arguments.has("index") {
+				index = try NSNumber(value: requireIndex(arguments))
+			}
+			guard var info = target.remoteInfo(forEntryAt: index) else {
+				if let index {
+					throw RemoteControlError.notFound("No playlist entry at index \(index).")
+				}
+				throw RemoteControlError.conflict("No track is playing.")
+			}
+			if arguments.has("raw_tags") {
+				guard let rawTags = arguments.boolean("raw_tags") else {
+					throw RemoteControlError.invalidParams("raw_tags must be a boolean")
+				}
+				if !rawTags { info.removeValue(forKey: "tags") }
+			} else {
+				info.removeValue(forKey: "tags")
+			}
+			return .object(info)
+
+		case .getSignalPath:
+			guard let signal = target.remoteSignalPath() else {
+				throw RemoteControlError.conflict("Nothing is playing.")
+			}
+			return .object(signal)
 
 		case .showPlaylist:
 			guard let id = arguments.string("id"), !id.isEmpty else {

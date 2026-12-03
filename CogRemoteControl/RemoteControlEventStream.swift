@@ -24,6 +24,7 @@ import Foundation
 	private var clients: [UUID: Writer] = [:]
 	private var pollTask: Task<Void, Never>?
 	private var last: [String: Any]?
+	private var lastSignal: Data?
 	private var lastPositionSent = Date.distantPast
 	private var lastKeepalive = Date()
 
@@ -38,6 +39,7 @@ import Foundation
 		clients[id] = writer
 		if last == nil {
 			last = status
+			lastSignal = signalData()
 		}
 		startPolling()
 	}
@@ -54,6 +56,13 @@ import Foundation
 		pollTask?.cancel()
 		pollTask = nil
 		last = nil
+		lastSignal = nil
+	}
+
+	/// The signal path as compared between polls: the Signal Inspector's
+	/// model caches it, so reading it is cheap.
+	private func signalData() -> Data? {
+		target.remoteSignalPath().flatMap { try? JSONSerialization.data(withJSONObject: $0, options: [.sortedKeys]) }
 	}
 
 	private func startPolling() {
@@ -99,6 +108,12 @@ import Foundation
 			playlists["shown_playlist"] = status["shown_playlist"]
 			playlists["playing_playlist"] = status["playing_playlist"]
 			events.append(("playlist", playlists))
+		}
+
+		let signal = signalData()
+		if signal != lastSignal {
+			lastSignal = signal
+			events.append(("signal", target.remoteSignalPath() ?? [:]))
 		}
 
 		let now = Date()

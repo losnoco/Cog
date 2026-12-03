@@ -46,7 +46,9 @@ enum RemoteControlHTTPRouter {
 		(.GET, "/v1/status", .operation(.getStatus)),
 		(.GET, "/v1/now-playing", .operation(.nowPlaying)),
 		(.GET, "/v1/now-playing/artwork", .operation(.getArtwork)),
+		(.GET, "/v1/now-playing/info", .operation(.getTrackInfo)),
 		(.PUT, "/v1/now-playing/rating", .operation(.setRating)),
+		(.GET, "/v1/signal", .operation(.getSignalPath)),
 		(.POST, "/v1/play", .operation(.play)),
 		(.POST, "/v1/pause", .operation(.pause)),
 		(.POST, "/v1/resume", .operation(.resume)),
@@ -70,6 +72,7 @@ enum RemoteControlHTTPRouter {
 		(.POST, "/v1/playlist/entries/{index}/play", .operation(.playPlaylistEntry)),
 		(.POST, "/v1/playlist/entries/{index}/queue", .operation(.toggleQueue)),
 		(.PUT, "/v1/playlist/entries/{index}/rating", .operation(.setRating)),
+		(.GET, "/v1/playlist/entries/{index}/info", .operation(.getTrackInfo)),
 		(.GET, "/v1/events", .events),
 		(.GET, "/v1/openapi.yaml", .documentation(.openAPI)),
 		(.GET, "/v1/docs", .documentation(.page)),
@@ -201,6 +204,21 @@ struct HTTPArguments: RemoteControlArguments {
 
 	func string(_ key: String) -> String? {
 		values[key] as? String
+	}
+
+	func boolean(_ key: String) -> Bool? {
+		switch values[key] {
+		case let number as NSNumber where Self.isBool(number):
+			return number.boolValue
+		case let string as String:
+			switch string.lowercased() {
+			case "true", "1", "yes", "": return true
+			case "false", "0", "no": return false
+			default: return nil
+			}
+		default:
+			return nil
+		}
 	}
 
 	func strings(_ key: String) -> [String]? {

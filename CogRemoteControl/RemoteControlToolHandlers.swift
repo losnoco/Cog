@@ -62,6 +62,14 @@ enum RemoteControlTools {
 			],
 			"required": ["rating"],
 		])),
+		Tool(name: "get_track_info", description: "Get what Cog's Info Inspector shows for a track as JSON: tags (title, artist, album artist, album, composer, genre, date, track, disc, comment) and the file's properties (length, sample rate, channels, bitrate, bits per sample, codec, encoding, cue sheet, ReplayGain), play count and rating. With raw_tags, also every tag under the name it was read by.", inputSchema: .object([
+			"type": "object",
+			"properties": [
+				"index": ["type": "integer", "description": "Zero-based index in the shown playlist. Omit for the current track."],
+				"raw_tags": ["type": "boolean", "description": "Also return every tag as read from the file, each as an array of strings (default false)."],
+			],
+		])),
+		Tool(name: "get_signal_path", description: "Get what Cog's Signal Inspector shows as JSON: whether Cog plays the track bit perfect, each stage from decoder to output device and what it does, and the audio engine's raw output status.", inputSchema: emptySchema),
 		Tool(name: "list_playlists", description: "List Cog's playlists (its tabs) as JSON: id, name, entry count, and whether each is shown or playing.", inputSchema: emptySchema),
 		Tool(name: "show_playlist", description: "Show the playlist with the given ID. The index-based playlist tools act on the shown playlist.", inputSchema: .object([
 			"type": "object",
@@ -194,6 +202,10 @@ private struct MCPArguments: RemoteControlArguments {
 
 	func string(_ key: String) -> String? {
 		values[key]?.stringValue
+	}
+
+	func boolean(_ key: String) -> Bool? {
+		values[key]?.boolValue
 	}
 
 	func strings(_ key: String) -> [String]? {
