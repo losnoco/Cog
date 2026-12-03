@@ -123,5 +123,11 @@ async function start() {
 	});
 }
 
+// Mobile Safari zooms on a pinch whatever the viewport says, outside a home
+// screen web app; its gesture events are the way to stop it.
+for (const type of ['gesturestart', 'gesturechange', 'gestureend']) {
+	document.addEventListener(type, (event) => event.preventDefault(), { passive: false });
+}
+
 takeTokenFromAddress();
 start();

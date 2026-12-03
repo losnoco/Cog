@@ -28,7 +28,8 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--album-bottom); }
+/* A remote, not a page: no pinch or double-tap zoom; panning still scrolls. */
+html { background: var(--album-bottom); touch-action: pan-x pan-y; }
 html, body { margin: 0; height: 100%; overflow: hidden; }
 button, input, select { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
