@@ -399,7 +399,7 @@ extension CogRemoteControlAdapter {
 				replayGain[name] = value.doubleValue
 			}
 		}
-		replayGain["applied"] = string("gainCorrection")
+		replayGain["applied"] = Self.appliedGain(of: entry)
 		info["replaygain"] = replayGain
 
 		let iso = ISO8601DateFormatter()
@@ -421,9 +421,30 @@ extension CogRemoteControlAdapter {
 		return info
 	}
 
+	/// Which gain Cog applies, as the Info Inspector's ReplayGain row tells
+	/// it (PlaylistEntry.gainCorrection), but as a code rather than words.
+	private static func appliedGain(of entry: PlaylistEntry) -> String {
+		if entry.replayGainAlbumGain != 0 {
+			return entry.replayGainAlbumPeak != 0 ? "album_gain_peak" : "album_gain"
+		}
+		if entry.replayGainTrackGain != 0 {
+			return entry.replayGainTrackPeak != 0 ? "track_gain_peak" : "track_gain"
+		}
+		if let soundcheck = entry.soundcheck, !soundcheck.isEmpty {
+			return "soundcheck"
+		}
+		if entry.volume != 0, entry.volume != 1 {
+			return "volume_scale"
+		}
+		return "none"
+	}
+
 	func remoteSignalPath() -> [String: Any]? {
-		let model = SignalStatusModel.shared
-		guard let chain = model.chain, let status = model.status else { return nil }
+		// Built again rather than taken from the model, whose chain is in the
+		// interface's language: the API's is in English whatever that is.
+		guard let status = SignalStatusModel.shared.status,
+		      let chain = SignalText.$isEnglish.withValue(true, operation: { SignalChain(status: status) })
+		else { return nil }
 		let verdict: String
 		switch chain.verdict {
 		case .bitPerfect: verdict = "bit_perfect"
@@ -487,7 +508,7 @@ extension CogRemoteControlAdapter {
 				"bytes_per_frame": Int(format.mBytesPerFrame),
 				"channels": Int(format.mChannelsPerFrame),
 				"bits_per_channel": Int(format.mBitsPerChannel),
-				"description": SignalFormatting.sampleFormatName(format, isDoP: false),
+				"description": SignalText.$isEnglish.withValue(true) { SignalFormatting.sampleFormatName(format, isDoP: false) },
 			] as [String: Any]
 		default:
 			return "\(value)"

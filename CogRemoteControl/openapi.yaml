@@ -181,9 +181,9 @@ paths:
       description: |
         What Cog's Signal Inspector shows: whether Cog passes the decoded
         samples on unchanged, and each stage from the decoder to the output
-        device. `summary`, `description` and the stages' names and details
-        are in the interface's language; `status` is the audio engine's own
-        description, whose keys and values don't depend on it.
+        device, in English whatever language Cog runs in; numbers are written
+        with a period for decimals. `status` is the audio engine's own
+        description.
       responses:
         "200":
           description: The signal path.
@@ -1155,7 +1155,12 @@ components:
               type: number
             applied:
               type: string
-              description: The gain Cog applies, as the Info Inspector words it.
+              enum: [album_gain_peak, album_gain, track_gain_peak, track_gain, soundcheck, volume_scale, none]
+              description: |
+                The gain Cog applies, as the Info Inspector's ReplayGain row
+                tells it: album or track gain (with `_peak` when a peak
+                comes with it, to keep the gain from clipping), Sound Check,
+                the file's volume scale, or none.
         play_count:
           type: integer
         first_seen:

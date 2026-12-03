@@ -43,14 +43,16 @@ NS_SWIFT_SENDABLE
 /// invalid. JSON-ready values under snake_case keys (title, artist,
 /// album_artist, album, composer, genre, date, year, track, disc, comment,
 /// length, url, filename, sample_rate, channels, bitrate, bits_per_sample,
-/// codec, encoding, cuesheet, replaygain, play_count, first_seen,
+/// codec, encoding, cuesheet, replaygain (with applied: a code such as
+/// @"album_gain_peak" or @"none"), play_count, first_seen,
 /// last_played, rating), and tags: every tag under the name its reader gave
 /// it, each an array of strings. Values may be missing when unknown.
 - (nullable NSDictionary<NSString *, id> *)remoteInfoForEntryAtIndex:(nullable NSNumber *)index NS_SWIFT_NAME(remoteInfo(forEntryAt:));
 
 /// What the Signal Inspector shows, JSON-ready; nil while nothing plays.
 /// Keys: verdict (@"bit_perfect", @"modified" or @"unknown"), summary and
-/// description (in the interface's language), stages (array of id, name,
+/// description (in English, whatever the interface's language), stages
+/// (array of id, name,
 /// state: @"passes"/@"modifies"/@"bypassed", detail, format), and status:
 /// CogAudioOutputStatusDidChangeNotification's userInfo, with each audio
 /// format as a dictionary.
