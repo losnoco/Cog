@@ -455,7 +455,9 @@ class PlaybackController: NSObject, @preconcurrency AudioPlayerDelegate, @unchec
 	@IBAction func changeVolume(_ sender: Any?) {
 		let volumeLimit = UserDefaults.standard.bool(forKey: "volumeLimit")
 		let maxVolume = volumeLimit ? 100.0 : 800.0
-		let value = (sender as? NSNumber)?.doubleValue ?? 0
+		// The volume sliders send this; read their position, as the
+		// Objective-C [sender doubleValue] did.
+		guard let value = (sender as? NSControl)?.doubleValue ?? (sender as? NSNumber)?.doubleValue else { return }
 		setVolumeControlsValue(value)
 		audioPlayer.setVolume(linearToLogarithmic(value, maxVolume))
 		UserDefaults.standard.set(audioPlayer.volume(), forKey: "volume")
