@@ -7,6 +7,7 @@
 
 import Cocoa
 import Combine
+import SystemConfiguration
 
 /// Observable facade for the Preferences pane, updated after start/stop.
 @available(macOS 13.0, *)
@@ -15,6 +16,13 @@ import Combine
 	@Published var lastError: String?
 	/// The stdio command MCP clients should launch while the server runs.
 	@Published var clientCommand: String?
+
+	@Published var isHTTPRunning = false
+	@Published var httpError: String?
+	/// Where the HTTP API can be reached while it runs: this Mac's address
+	/// first, then the network ones when LAN access is on.
+	@Published var httpBaseURLs: [String] = []
+	@Published var httpToken = ""
 }
 
 /// Owns the adapter and status model, and starts/stops the MCP server based
@@ -47,6 +55,15 @@ import Combine
 	}
 
 	static let enabledKey = "remoteControlEnabled"
+	static let httpEnabledKey = "remoteControlHTTPEnabled"
+	static let httpPortKey = "remoteControlHTTPPort"
+	static let httpAllowLANKey = "remoteControlHTTPAllowLAN"
+	static let httpTokenlessLocalhostKey = "remoteControlHTTPTokenlessLocalhost"
+	static let defaultHTTPPort = 7391
+
+	/// The HTTP API's bearer token lives in the Keychain.
+	private static let tokenService = "co.losno.Cog.remoteControlHTTP"
+	private static let tokenAccount = "token"
 
 	/// The Unix domain socket the server listens on, shared with the bundled
 	/// cog-mcp helper via the app-group container (both declare the group in
@@ -60,6 +77,10 @@ import Combine
 	private init() {
 		UserDefaults.standard.register(defaults: [
 			Self.enabledKey: false,
+			Self.httpEnabledKey: false,
+			Self.httpPortKey: Self.defaultHTTPPort,
+			Self.httpAllowLANKey: false,
+			Self.httpTokenlessLocalhostKey: true,
 		])
 	}
 
@@ -70,8 +91,12 @@ import Combine
 	}
 
 	func autostartIfNeeded() {
-		guard UserDefaults.standard.bool(forKey: Self.enabledKey) else { return }
-		start()
+		if UserDefaults.standard.bool(forKey: Self.enabledKey) {
+			start()
+		}
+		if UserDefaults.standard.bool(forKey: Self.httpEnabledKey) {
+			startHTTP()
+		}
 	}
 
 	/// Called by the Preferences pane when the toggle changes.
@@ -124,5 +149,130 @@ import Combine
 	/// Best-effort shutdown for app termination.
 	func shutdown() {
 		Self.bridgeClassIfLoaded?.stop(completion: nil)
+		Self.bridgeClassIfLoaded?.stopHTTP(completion: nil)
+	}
+
+	// MARK: - HTTP API
+
+	/// Called by the Preferences pane when any HTTP setting changes: starts,
+	/// restarts with the new settings, or stops the API.
+	func applyHTTPSettingsChange() {
+		if UserDefaults.standard.bool(forKey: Self.httpEnabledKey) {
+			startHTTP()
+		} else {
+			stopHTTP()
+		}
+	}
+
+	/// Replaces the token, which signs out every client, and restarts the API
+	/// if it runs.
+	func regenerateHTTPToken() {
+		_ = KeychainHelper.save(Self.makeToken(), service: Self.tokenService, account: Self.tokenAccount)
+		statusModel.httpToken = httpToken()
+		applyHTTPSettingsChange()
+	}
+
+	/// Shows the token in the Preferences pane, making it if there is none.
+	func loadHTTPTokenForDisplay() {
+		statusModel.httpToken = httpToken()
+	}
+
+	/// The stored token, made on first use.
+	private func httpToken() -> String {
+		if let token = KeychainHelper.load(service: Self.tokenService, account: Self.tokenAccount), !token.isEmpty {
+			return token
+		}
+		let token = Self.makeToken()
+		_ = KeychainHelper.save(token, service: Self.tokenService, account: Self.tokenAccount)
+		return token
+	}
+
+	/// 32 random bytes, base64url without padding.
+	private static func makeToken() -> String {
+		var bytes = [UInt8](repeating: 0, count: 32)
+		let status = SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes)
+		precondition(status == errSecSuccess, "SecRandomCopyBytes failed")
+		return Data(bytes).base64EncodedString()
+			.replacingOccurrences(of: "+", with: "-")
+			.replacingOccurrences(of: "/", with: "_")
+			.replacingOccurrences(of: "=", with: "")
+	}
+
+	static var httpPort: Int {
+		let port = UserDefaults.standard.integer(forKey: httpPortKey)
+		return (1024 ... 65535).contains(port) ? port : defaultHTTPPort
+	}
+
+	private func startHTTP() {
+		let defaults = UserDefaults.standard
+		let port = Self.httpPort
+		let allowLAN = defaults.bool(forKey: Self.httpAllowLANKey)
+		let token = httpToken()
+		statusModel.httpToken = token
+		guard let bridge = Self.bridgeClass else {
+			statusModel.isHTTPRunning = false
+			statusModel.httpBaseURLs = []
+			statusModel.httpError = NSLocalizedString("The Remote Control component could not be loaded.", comment: "Remote Control error")
+			return
+		}
+		bridge.startHTTP(
+			withPort: port,
+			allowLAN: allowLAN,
+			token: token,
+			allowTokenlessLocalhost: defaults.bool(forKey: Self.httpTokenlessLocalhostKey),
+			target: adapter
+		) { [weak self] errorDescription in
+			Task { @MainActor in
+				guard let self else { return }
+				let statusModel = self.statusModel
+				statusModel.isHTTPRunning = errorDescription == nil
+				statusModel.httpBaseURLs = errorDescription == nil ? Self.baseURLs(port: port, allowLAN: allowLAN) : []
+				statusModel.httpError = errorDescription.map {
+					String(format: NSLocalizedString("The HTTP API could not start on port %ld: %@", comment: "Remote Control error"), port, $0)
+				}
+			}
+		}
+	}
+
+	private func stopHTTP() {
+		Self.bridgeClassIfLoaded?.stopHTTP(completion: nil)
+		statusModel.isHTTPRunning = false
+		statusModel.httpBaseURLs = []
+		statusModel.httpError = nil
+	}
+
+	/// localhost, then (with LAN access) the Bonjour name and each IPv4
+	/// address of the network interfaces that are up.
+	private static func baseURLs(port: Int, allowLAN: Bool) -> [String] {
+		var hosts = ["localhost"]
+		if allowLAN {
+			if let name = SCDynamicStoreCopyLocalHostName(nil) as String? {
+				hosts.append("\(name).local")
+			}
+			hosts.append(contentsOf: lanAddresses())
+		}
+		return hosts.map { "http://\($0):\(port)" }
+	}
+
+	private static func lanAddresses() -> [String] {
+		var addresses: [String] = []
+		var list: UnsafeMutablePointer<ifaddrs>?
+		guard getifaddrs(&list) == 0, let first = list else { return [] }
+		defer { freeifaddrs(list) }
+		for pointer in sequence(first: first, next: { $0.pointee.ifa_next }) {
+			let interface = pointer.pointee
+			let flags = Int32(interface.ifa_flags)
+			guard let address = interface.ifa_addr, address.pointee.sa_family == UInt8(AF_INET),
+			      flags & IFF_UP != 0, flags & IFF_LOOPBACK == 0
+			else { continue }
+			var host = [CChar](repeating: 0, count: Int(NI_MAXHOST))
+			if getnameinfo(address, socklen_t(address.pointee.sa_len), &host, socklen_t(host.count), nil, 0, NI_NUMERICHOST) == 0 {
+				let string = String(decoding: host.prefix { $0 != 0 }.map { UInt8(bitPattern: $0) }, as: UTF8.self)
+				if !string.hasPrefix("169.254."), !addresses.contains(string) {
+					addresses.append(string)
+				}
+			}
+		}
+		return addresses
 	}
 }

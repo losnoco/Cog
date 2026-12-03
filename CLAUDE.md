@@ -204,6 +204,11 @@ decoder (ObjC plugin) → Feeder thread → deep SPSC ring → DSP thread → sh
     Unix socket (`ipc.sock`) in the app-group container.
   - `CogMCP/main.swift` builds `cog-mcp`, a dependency-free stdio↔socket byte pump that MCP clients launch.
   - New tools go in the tool handlers. `cog-mcp` stays dumb.
+  - The same framework serves an HTTP API (`RemoteControlHTTP*.swift`, NIOHTTP1), off by default. MCP tools and
+    HTTP routes share `RemoteControlOperations`, so add an operation there and expose it in both.
+  - `CogRemoteControl/openapi.yaml` documents the HTTP API; a new route goes in it too (Debug builds assert at
+    server start that the two match). Cog serves it at `/v1/openapi.yaml` and renders it at `/v1/docs` with Scalar
+    (`ThirdParty/Scalar/`).
 - Logging: `DLog` (debug builds only) and `ALog` in `Utils/Logging.h`. Sentry crash reporting needs the user's
   consent (`sentryConsented`).
 
