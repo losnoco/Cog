@@ -39,11 +39,8 @@ enum RemoteControlTools {
 
 	// MARK: - Tool definitions
 
-	/// Page-size bounds for list_playlist: large playlists (thousands of
-	/// entries) must never exceed MCP clients' tool-result size caps (1 MB in
-	/// Claude's case), so a full page stays in the tens of kilobytes.
-	private static let listDefaultLimit = 200
-	private static let listMaxLimit = 1000
+	private static let listDefaultLimit = RemoteControlOperations.listDefaultLimit
+	private static let listMaxLimit = RemoteControlOperations.listMaxLimit
 
 	private static let emptySchema: Value = .object(["type": "object", "properties": [:]])
 
@@ -120,160 +117,28 @@ enum RemoteControlTools {
 	}
 
 	@MainActor private static func callOnMain(name: String, arguments: [String: Value], target: any CogRemoteControlTarget) throws -> CallTool.Result {
-		switch name {
-		case "play":
-			target.remotePlay()
-			return text("Playback started.")
-		case "pause":
-			target.remotePause()
-			return text("Toggled pause.")
-		case "resume":
-			target.remoteResume()
-			return text("Playback resumed.")
-		case "stop":
-			target.remoteStop()
-			return text("Playback stopped.")
-		case "next":
-			target.remoteNext()
-			return text("Skipped to next track.")
-		case "previous":
-			target.remotePrevious()
-			return text("Went back to previous track.")
-
-		case "now_playing":
-			if let info = target.remoteNowPlaying() {
-				return try json(info)
-			}
-			return try json(["status": "stopped"])
-
-		case "get_volume":
-			let volume = target.remoteVolume()
-			return text("Volume: \(format(volume))%")
-		case "set_volume":
-			guard let volume = number(arguments["volume"]) else {
-				throw MCPError.invalidParams("volume (number, 0-100) is required")
-			}
-			let clamped = min(max(volume, 0.0), 100.0)
-			target.remoteSetVolume(clamped)
-			return text("Volume set to \(format(clamped))%")
-
-		case "get_position":
-			guard let position = target.remotePosition() else {
-				return errorText("No track is playing.")
-			}
-			return text("Position: \(format(position.doubleValue)) seconds")
-		case "seek":
-			guard target.remotePosition() != nil else {
-				return errorText("No track is playing.")
-			}
-			guard target.remoteIsSeekable() else {
-				return errorText("The current track is not seekable.")
-			}
-			guard let position = number(arguments["position"]), position >= 0 else {
-				throw MCPError.invalidParams("position (number of seconds, >= 0) is required")
-			}
-			target.remoteSeek(to: position)
-			return text("Seeked to \(format(position)) seconds.")
-
-		case "get_shuffle":
-			return text("Shuffle mode: \(target.remoteShuffleMode())")
-		case "set_shuffle":
-			guard let mode = arguments["mode"]?.stringValue, ["off", "albums", "all"].contains(mode) else {
-				throw MCPError.invalidParams("mode must be one of: off, albums, all")
-			}
-			target.remoteSetShuffleMode(mode)
-			return text("Shuffle mode set to \(mode).")
-
-		case "get_repeat":
-			return text("Repeat mode: \(target.remoteRepeatMode())")
-		case "set_repeat":
-			guard let mode = arguments["mode"]?.stringValue, ["none", "one", "album", "all"].contains(mode) else {
-				throw MCPError.invalidParams("mode must be one of: none, one, album, all")
-			}
-			target.remoteSetRepeatMode(mode)
-			return text("Repeat mode set to \(mode).")
-
-		case "list_playlist":
-			var entries = target.remoteListPlaylist()
-			let offset = arguments["offset"]?.intValue ?? 0
-			let limit = arguments["limit"]?.intValue ?? listDefaultLimit
-			guard offset >= 0, limit >= 0 else {
-				throw MCPError.invalidParams("offset and limit must be non-negative")
-			}
-			if let query = arguments["query"]?.stringValue, !query.isEmpty {
-				entries = entries.filter { entry in
-					["title", "artist", "album"].contains { key in
-						(entry[key] as? String)?
-							.range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) != nil
-					}
-				}
-			}
-			let clamped = min(max(limit, 1), listMaxLimit)
-			let page = Array(entries.dropFirst(offset).prefix(clamped))
-			var result: [String: Any] = [
-				"total": entries.count,
-				"offset": offset,
-				"count": page.count,
-				"entries": page,
-			]
-			if offset + page.count < entries.count {
-				result["next_offset"] = offset + page.count
-			}
-			return try json(result)
-
-		case "add_to_playlist":
-			guard let values = arguments["urls"]?.arrayValue else {
-				throw MCPError.invalidParams("urls (array of strings) is required")
-			}
-			let urls = values.compactMap(\.stringValue)
-			guard !urls.isEmpty, urls.count == values.count else {
-				throw MCPError.invalidParams("urls must be a non-empty array of strings")
-			}
-			let count = target.remoteAdd(toPlaylist: urls)
-			return text("Queued \(count) entr\(count == 1 ? "y" : "ies") for adding to the playlist.")
-
-		case "remove_from_playlist":
-			guard let index = arguments["index"]?.intValue else {
-				throw MCPError.invalidParams("index (integer) is required")
-			}
-			if target.remoteRemoveFromPlaylist(at: index) {
-				return text("Removed playlist entry \(index).")
-			}
-			return errorText("No playlist entry at index \(index).")
-
-		case "play_playlist_entry":
-			guard let index = arguments["index"]?.intValue else {
-				throw MCPError.invalidParams("index (integer) is required")
-			}
-			if target.remotePlayPlaylistEntry(at: index) {
-				return text("Playing playlist entry \(index).")
-			}
-			return errorText("No playlist entry at index \(index).")
-
-		case "toggle_queue":
-			guard let index = arguments["index"]?.intValue else {
-				throw MCPError.invalidParams("index (integer) is required")
-			}
-			if let queued = target.remoteToggleQueue(at: index) {
-				return text("Playlist entry \(index) is \(queued.boolValue ? "now" : "no longer") queued.")
-			}
-			return errorText("No playlist entry at index \(index).")
-
-		default:
+		guard let operation = RemoteControlOperation(rawValue: name) else {
 			throw MCPError.methodNotFound("Unknown tool: \(name)")
+		}
+		do {
+			let result = try RemoteControlOperations.perform(operation, arguments: MCPArguments(values: arguments), target: target)
+			if let message = result.text {
+				return text(message)
+			}
+			return try json(result.json ?? [:])
+		} catch let error as RemoteControlError {
+			switch error {
+			case let .invalidParams(message):
+				throw MCPError.invalidParams(message)
+			case let .unknownOperation(message):
+				throw MCPError.methodNotFound(message)
+			case let .notFound(message), let .conflict(message):
+				return errorText(message)
+			}
 		}
 	}
 
 	// MARK: - Helpers
-
-	private static func number(_ value: Value?) -> Double? {
-		guard let value else { return nil }
-		return value.doubleValue ?? value.intValue.map(Double.init)
-	}
-
-	private static func format(_ value: Double) -> String {
-		String(format: "%.1f", value)
-	}
 
 	private static func text(_ message: String) -> CallTool.Result {
 		.init(content: [.text(text: message, annotations: nil, _meta: nil)], isError: false)
@@ -290,5 +155,34 @@ enum RemoteControlTools {
 		)
 		let string = String(data: data, encoding: .utf8) ?? "{}"
 		return .init(content: [.text(text: string, annotations: nil, _meta: nil)], isError: false)
+	}
+}
+
+/// MCP tool arguments as `RemoteControlArguments`.
+@available(macOS 13.0, *)
+private struct MCPArguments: RemoteControlArguments {
+	let values: [String: Value]
+
+	func number(_ key: String) -> Double? {
+		guard let value = values[key] else { return nil }
+		return value.doubleValue ?? value.intValue.map(Double.init)
+	}
+
+	func integer(_ key: String) -> Int? {
+		values[key]?.intValue
+	}
+
+	func string(_ key: String) -> String? {
+		values[key]?.stringValue
+	}
+
+	func strings(_ key: String) -> [String]? {
+		guard let array = values[key]?.arrayValue else { return nil }
+		let strings = array.compactMap(\.stringValue)
+		return strings.count == array.count ? strings : nil
+	}
+
+	func has(_ key: String) -> Bool {
+		values[key] != nil
 	}
 }

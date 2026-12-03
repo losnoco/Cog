@@ -301,6 +301,7 @@
 		ED69CBCA25BE32E80090B90D /* MASShortcut.framework in Copy Files */ = {isa = PBXBuildFile; fileRef = ED69CBBF25BE328C0090B90D /* MASShortcut.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		EDAAA41F25A665C000731773 /* PositionSliderToolbarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDAAA41E25A665C000731773 /* PositionSliderToolbarItem.swift */; };
 		835F00D1000000000000005D /* NSString+FinderCompare.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835F00D1000000000000005C /* NSString+FinderCompare.swift */; };
+		CEC0CAFE000000000000B110 /* RemoteControlOperations.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F110 /* RemoteControlOperations.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1275,6 +1276,7 @@
 		EDAAA41E25A665C000731773 /* PositionSliderToolbarItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PositionSliderToolbarItem.swift; path = Window/PositionSliderToolbarItem.swift; sourceTree = "<group>"; };
 		F56961334CC939A7158B7470 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
 		835F00D1000000000000005C /* NSString+FinderCompare.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSString+FinderCompare.swift"; sourceTree = "<group>"; };
+		CEC0CAFE000000000000F110 /* RemoteControlOperations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteControlOperations.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -2289,6 +2291,7 @@
 				CEC0CAFE000000000000F104 /* RemoteControlToolHandlers.swift */,
 				CEC0CAFE000000000000F105 /* RemoteControlSocketApp.swift */,
 				CEC0CAFE000000000000F108 /* RemoteControlServerBridge.swift */,
+				CEC0CAFE000000000000F110 /* RemoteControlOperations.swift */,
 			);
 			path = CogRemoteControl;
 			sourceTree = "<group>";
@@ -3269,6 +3272,7 @@
 				CEC0CAFE000000000000B104 /* RemoteControlToolHandlers.swift in Sources */,
 				CEC0CAFE000000000000B105 /* RemoteControlSocketApp.swift in Sources */,
 				CEC0CAFE000000000000B108 /* RemoteControlServerBridge.swift in Sources */,
+				CEC0CAFE000000000000B110 /* RemoteControlOperations.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
