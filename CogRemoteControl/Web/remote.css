@@ -28,7 +28,8 @@
 }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: var(--album-bottom); overflow: hidden; }
+html { background: var(--album-bottom); }
+html, body { margin: 0; height: 100%; overflow: hidden; }
 button, input, select { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
 button:disabled { cursor: default; opacity: 0.4; }
@@ -75,24 +76,13 @@ button:disabled { cursor: default; opacity: 0.4; }
 }
 .close-playlist, .now-playing .show-playlist { display: none; }
 
-@media (max-width: 899px) {
-	.remote { grid-template-columns: 1fr; }
-	.now-playing .show-playlist { display: inline-grid; }
-	.playlist {
-		position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-		height: 88dvh;
-		border-radius: 22px 22px 0 0;
-		border: 1px solid var(--glass-stroke);
-		background: var(--sheet);
-		-webkit-backdrop-filter: blur(30px) saturate(1.8);
-		backdrop-filter: blur(30px) saturate(1.8);
-		transform: translateY(102%);
-		transition: transform 0.42s var(--ease);
-		box-shadow: 0 -10px 40px rgb(0 0 0 / 0.35);
-	}
-	.remote.playlist-open .playlist { transform: none; }
-	.close-playlist { display: inline-grid; position: absolute; top: 12px; right: 12px; z-index: 2; }
-	.playlist-header { padding-right: 64px; }
+/* Before the narrow-screen rules below, which make it a sheet. */
+.playlist {
+	position: relative;
+	display: flex; flex-direction: column;
+	min-height: 0;
+	background: rgb(0 0 0 / 0.22);
+	border-right: 1px solid var(--hairline);
 }
 
 /* Now Playing. */
@@ -226,13 +216,6 @@ button:disabled { cursor: default; opacity: 0.4; }
 .extras { display: flex; justify-content: center; gap: 16px; }
 
 /* The playlist. */
-.playlist {
-	position: relative;
-	display: flex; flex-direction: column;
-	min-height: 0;
-	background: rgb(0 0 0 / 0.22);
-	border-right: 1px solid var(--hairline);
-}
 .playlist-header {
 	display: flex; flex-direction: column; gap: 10px;
 	padding: max(16px, env(safe-area-inset-top)) 16px 12px max(16px, env(safe-area-inset-left));
@@ -408,6 +391,62 @@ button:disabled { cursor: default; opacity: 0.4; }
 @keyframes rise {
 	from { opacity: 0; transform: translateY(6px); }
 	to { opacity: 1; transform: none; }
+}
+
+/* Layouts, after the rules they change: the playlist as a sheet on narrow
+   screens, and the panes across a fold. */
+@media (max-width: 899px) {
+	.remote { grid-template-columns: 1fr; }
+	.now-playing .show-playlist { display: inline-grid; }
+	.playlist {
+		position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+		height: 88dvh;
+		border-radius: 22px 22px 0 0;
+		border: 1px solid var(--glass-stroke);
+		background: var(--sheet);
+		-webkit-backdrop-filter: blur(30px) saturate(1.8);
+		backdrop-filter: blur(30px) saturate(1.8);
+		transform: translateY(102%);
+		transition: transform 0.42s var(--ease);
+		box-shadow: 0 -10px 40px rgb(0 0 0 / 0.35);
+	}
+	.remote.playlist-open .playlist { transform: none; }
+	.close-playlist { display: inline-grid; position: absolute; top: 12px; right: 12px; z-index: 2; }
+	.playlist-header { padding-right: 64px; }
+}
+
+/* Across a fold (the iPhone Duo, with Safari's Viewport Segments API),
+   each half gets one pane, and nothing lies on the fold: side by side, the
+   playlist and Now Playing as columns; one above the other, Now Playing
+   above and the playlist below. */
+@media (horizontal-viewport-segments: 2), (vertical-viewport-segments: 2) {
+	.playlist {
+		position: relative; left: auto; right: auto; bottom: auto; z-index: auto;
+		height: auto;
+		border-radius: 0; border: 0;
+		background: rgb(0 0 0 / 0.22);
+		-webkit-backdrop-filter: none; backdrop-filter: none;
+		transform: none; transition: none; box-shadow: none;
+	}
+	.close-playlist, .now-playing .show-playlist { display: none !important; }
+	.playlist-header { padding-right: 16px; }
+}
+@media (horizontal-viewport-segments: 2) {
+	.remote {
+		grid-template-columns: env(viewport-segment-width 0 0) 1fr;
+		column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));
+	}
+	.playlist { border-right: 0; }
+}
+@media (vertical-viewport-segments: 2) {
+	.remote {
+		grid-template-columns: 1fr;
+		grid-template-rows: env(viewport-segment-height 0 0) 1fr;
+		row-gap: calc(env(viewport-segment-top 0 1) - env(viewport-segment-bottom 0 0));
+	}
+	.now-playing { grid-row: 1; gap: 10px; padding-block: max(12px, env(safe-area-inset-top)) 12px; }
+	.now-playing .art-frame { width: min(100%, calc(env(viewport-segment-height 0 0) - 300px)); }
+	.playlist { grid-row: 2; border-right: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
