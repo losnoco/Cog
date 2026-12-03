@@ -29,8 +29,9 @@ enum RemoteControlDocumentation {
 	}
 
 	/// The page loads only its own scripts and talks only to this server, so
-	/// nothing in Scalar can reach anywhere else.
-	private static let contentSecurityPolicy = [
+	/// nothing in Scalar can reach anywhere else. The web remote's pages use
+	/// it too.
+	static let contentSecurityPolicy = [
 		"default-src 'none'",
 		"script-src 'self'",
 		"style-src 'self' 'unsafe-inline'",

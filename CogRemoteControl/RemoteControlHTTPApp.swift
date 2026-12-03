@@ -153,8 +153,9 @@ private final class RemoteControlHTTPHandler: ChannelInboundHandler, @unchecked 
 		let components = URLComponents(string: head.uri)
 		let path = components?.percentEncodedPath ?? head.uri
 
+		let isWebRemote = RemoteControlWebRemote.handles(path)
 		let match = RemoteControlHTTPRouter.match(method: head.method, path: path)
-		var requiresToken = true
+		var requiresToken = !isWebRemote
 		if case .found(.documentation, _) = match {
 			requiresToken = false
 		}
@@ -174,6 +175,11 @@ private final class RemoteControlHTTPHandler: ChannelInboundHandler, @unchecked 
 
 		guard !tooLarge else {
 			respond(.error(.payloadTooLarge, "The request body is too large."), head: head, keepAlive: false, channelContext: channelContext)
+			return
+		}
+
+		if isWebRemote {
+			respond(RemoteControlWebRemote.response(method: head.method, path: path), head: head, keepAlive: keepAlive, channelContext: channelContext)
 			return
 		}
 

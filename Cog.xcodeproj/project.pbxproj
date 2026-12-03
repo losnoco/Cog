@@ -312,6 +312,8 @@
 		CEC0CAFE000000000000B117 /* api-docs.html in Resources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F117 /* api-docs.html */; };
 		CEC0CAFE000000000000B118 /* api-docs.js in Resources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F118 /* api-docs.js */; };
 		CEC0CAFE000000000000B119 /* standalone.js in Resources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F119 /* standalone.js */; };
+		CEC0CAFE000000000000B120 /* RemoteControlWebRemote.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F120 /* RemoteControlWebRemote.swift */; };
+		CEC0CAFE000000000000B121 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F121 /* Web */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1296,6 +1298,8 @@
 		CEC0CAFE000000000000F117 /* api-docs.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = api-docs.html; path = Docs/api-docs.html; sourceTree = "<group>"; };
 		CEC0CAFE000000000000F118 /* api-docs.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = api-docs.js; path = Docs/api-docs.js; sourceTree = "<group>"; };
 		CEC0CAFE000000000000F119 /* standalone.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = standalone.js; path = ../ThirdParty/Scalar/standalone.js; sourceTree = "<group>"; };
+		CEC0CAFE000000000000F120 /* RemoteControlWebRemote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteControlWebRemote.swift; sourceTree = "<group>"; };
+		CEC0CAFE000000000000F121 /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -2311,7 +2315,9 @@
 				CEC0CAFE000000000000F104 /* RemoteControlToolHandlers.swift */,
 				CEC0CAFE000000000000F105 /* RemoteControlSocketApp.swift */,
 				CEC0CAFE000000000000F108 /* RemoteControlServerBridge.swift */,
+				CEC0CAFE000000000000F120 /* RemoteControlWebRemote.swift */,
 				CEC0CAFE000000000000F116 /* openapi.yaml */,
+				CEC0CAFE000000000000F121 /* Web */,
 				CEC0CAFE000000000000F119 /* standalone.js */,
 				CEC0CAFE000000000000F118 /* api-docs.js */,
 				CEC0CAFE000000000000F117 /* api-docs.html */,
@@ -3021,6 +3027,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				CEC0CAFE000000000000B116 /* openapi.yaml in Resources */,
+				CEC0CAFE000000000000B121 /* Web in Resources */,
 				CEC0CAFE000000000000B119 /* standalone.js in Resources */,
 				CEC0CAFE000000000000B118 /* api-docs.js in Resources */,
 				CEC0CAFE000000000000B117 /* api-docs.html in Resources */,
@@ -3314,6 +3321,7 @@
 				CEC0CAFE000000000000B104 /* RemoteControlToolHandlers.swift in Sources */,
 				CEC0CAFE000000000000B105 /* RemoteControlSocketApp.swift in Sources */,
 				CEC0CAFE000000000000B108 /* RemoteControlServerBridge.swift in Sources */,
+				CEC0CAFE000000000000B120 /* RemoteControlWebRemote.swift in Sources */,
 				CEC0CAFE000000000000B115 /* RemoteControlDocumentation.swift in Sources */,
 				CEC0CAFE000000000000B114 /* RemoteControlHTTPApp.swift in Sources */,
 				CEC0CAFE000000000000B113 /* RemoteControlEventStream.swift in Sources */,

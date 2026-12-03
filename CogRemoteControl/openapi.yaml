@@ -21,8 +21,8 @@ info:
 
     ## Browsers
 
-    The API sends no CORS headers; the only page it serves is its own
-    reference, at `/v1/docs`. To keep other web pages from reaching it
+    The API sends no CORS headers; the only pages it serves are its own
+    reference, at `/v1/docs`, and Cog's web remote, at `/`. To keep other web pages from reaching it
     through the browser, a request is refused with 403 when its `Host` is not
     `localhost`, an IP address, or (with LAN access) a `.local` name, or when
     it carries an `Origin` other than the server itself. A request body must

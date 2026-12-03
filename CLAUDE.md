@@ -209,6 +209,9 @@ decoder (ObjC plugin) → Feeder thread → deep SPSC ring → DSP thread → sh
   - `CogRemoteControl/openapi.yaml` documents the HTTP API; a new route goes in it too (Debug builds assert at
     server start that the two match). Cog serves it at `/v1/openapi.yaml` and renders it at `/v1/docs` with Scalar
     (`ThirdParty/Scalar/`).
+  - `CogRemoteControl/Web/` is a web remote (plain ES modules, no build step), served at `/` and `/web/<file>`.
+    Its look follows MobileCog's Now Playing; `palette.js` ports `ArtworkPalette` from `iOS/App/ArtworkView.swift`,
+    so change both together. Its strings are in `strings.js`, English and Spanish.
 - Logging: `DLog` (debug builds only) and `ALog` in `Utils/Logging.h`. Sentry crash reporting needs the user's
   consent (`sentryConsented`).
 
