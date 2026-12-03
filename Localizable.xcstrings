@@ -1780,6 +1780,17 @@
         }
       }
     },
+    "Copy pairing link" : {
+      "comment" : "Remote Control preference",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar enlace para vincular"
+          }
+        }
+      }
+    },
     "Copy token" : {
       "comment" : "Remote Control preference",
       "localizations" : {
@@ -4873,6 +4884,17 @@
         }
       }
     },
+    "Pair a device" : {
+      "comment" : "Remote Control preference",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vincular un dispositivo"
+          }
+        }
+      }
+    },
     "Passes the samples unchanged" : {
       "localizations" : {
         "es" : {
@@ -6232,6 +6254,17 @@
         }
       }
     },
+    "Scan with a phone or tablet on the same network to open the web remote, already paired. The code contains the token." : {
+      "comment" : "Remote Control preference",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanéalo con un teléfono o tablet en la misma red para abrir el control remoto web ya vinculado. El código contiene el token."
+          }
+        }
+      }
+    },
     "Search" : {
       "comment" : "projectM preset browser search field",
       "localizations" : {
@@ -6574,6 +6607,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar playlist anterior"
+          }
+        }
+      }
+    },
+    "Show QR Code" : {
+      "comment" : "Remote Control preference",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar código QR"
           }
         }
       }
@@ -8235,6 +8279,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, %@, %@, %@ y %@"
+          }
+        }
+      }
+    },
+    "Web remote" : {
+      "comment" : "Remote Control preference",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Control remoto web"
           }
         }
       }

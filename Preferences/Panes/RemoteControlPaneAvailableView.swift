@@ -1,3 +1,4 @@
+import CoreImage.CIFilterBuiltins
 import SwiftUI
 
 @available(macOS 13.0, *)
@@ -101,6 +102,18 @@ struct RemoteControlPaneAvailableView: View {
     @State private var portText = ""
     @State private var showsToken = false
     @State private var confirmsRegenerate = false
+    @State private var showsPairingCode = false
+
+    /// The web remote at an address other devices can reach, with the token
+    /// in its fragment, which the page keeps and the server never sees: an
+    /// IP address where there is one, as some phones don't resolve .local
+    /// names. Only with LAN access on.
+    private var pairingLink: String? {
+        guard prefs.allowLAN, status.isHTTPRunning, !status.httpToken.isEmpty else { return nil }
+        let lan = status.httpBaseURLs.dropFirst()
+        guard let base = lan.first(where: { !$0.contains(".local:") }) ?? lan.first else { return nil }
+        return "\(base)/#token=\(status.httpToken)"
+    }
 
     private static let portRange = 1024 ... 65535
 
@@ -164,6 +177,25 @@ struct RemoteControlPaneAvailableView: View {
                         }
                     }
                 }
+                if let base = status.httpBaseURLs.first, let remote = URL(string: base + "/") {
+                    LabeledContent(NSLocalizedString("Web remote", comment: "Remote Control preference")) {
+                        Link(remote.absoluteString, destination: remote)
+                            .font(.system(.body, design: .monospaced))
+                    }
+                }
+                if let pairing = pairingLink {
+                    LabeledContent(NSLocalizedString("Pair a device", comment: "Remote Control preference")) {
+                        HStack {
+                            Button(NSLocalizedString("Show QR Code", comment: "Remote Control preference")) {
+                                showsPairingCode = true
+                            }
+                            .popover(isPresented: $showsPairingCode, arrowEdge: .bottom) {
+                                PairingCodeView(link: pairing)
+                            }
+                            copyButton(pairing, help: NSLocalizedString("Copy pairing link", comment: "Remote Control preference"))
+                        }
+                    }
+                }
                 if let base = status.httpBaseURLs.first, let docs = URL(string: base + "/v1/docs") {
                     LabeledContent(NSLocalizedString("API reference", comment: "Remote Control preference")) {
                         Link(docs.absoluteString, destination: docs)
@@ -203,5 +235,41 @@ struct RemoteControlPaneAvailableView: View {
         }
         .buttonStyle(.borderless)
         .help(help)
+    }
+}
+
+/// A QR code of the pairing link, for a phone's camera.
+@available(macOS 13.0, *)
+private struct PairingCodeView: View {
+    let link: String
+
+    var body: some View {
+        VStack(spacing: 12) {
+            if let image = Self.code(for: link) {
+                Image(nsImage: image)
+                    .interpolation(.none)
+                    .resizable()
+                    .frame(width: 220, height: 220)
+                    .padding(10)
+                    .background(Color.white)
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+            }
+            Text(NSLocalizedString("Scan with a phone or tablet on the same network to open the web remote, already paired. The code contains the token.", comment: "Remote Control preference"))
+                .font(.callout)
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
+                .frame(width: 240)
+        }
+        .padding(16)
+    }
+
+    private static func code(for string: String) -> NSImage? {
+        let filter = CIFilter.qrCodeGenerator()
+        filter.message = Data(string.utf8)
+        filter.correctionLevel = "M"
+        guard let output = filter.outputImage,
+              let cgImage = CIContext().createCGImage(output, from: output.extent)
+        else { return nil }
+        return NSImage(cgImage: cgImage, size: NSSize(width: output.extent.width, height: output.extent.height))
     }
 }
