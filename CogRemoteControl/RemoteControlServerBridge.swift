@@ -40,4 +40,30 @@ public final class RemoteControlServerBridge: NSObject, CogRemoteControlServerBr
 			completion?()
 		}
 	}
+
+	@objc(startHTTPWithPort:allowLAN:token:allowTokenlessLocalhost:target:completion:) public static func startHTTP(
+		withPort port: Int,
+		allowLAN: Bool,
+		token: String,
+		allowTokenlessLocalhost: Bool,
+		target: any CogRemoteControlTarget,
+		completion: @escaping @Sendable (_ errorDescription: String?) -> Void
+	) {
+		let configuration = RemoteControlHTTPConfiguration(port: port, allowLAN: allowLAN, token: token, allowTokenlessLocalhost: allowTokenlessLocalhost)
+		Task {
+			do {
+				try await RemoteControlServer.shared.startHTTP(configuration: configuration, target: target)
+				completion(nil)
+			} catch {
+				completion(String(describing: error))
+			}
+		}
+	}
+
+	@objc(stopHTTPWithCompletion:) public static func stopHTTP(completion: (@Sendable () -> Void)?) {
+		Task {
+			await RemoteControlServer.shared.stopHTTP()
+			completion?()
+		}
+	}
 }

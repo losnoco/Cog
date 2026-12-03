@@ -108,6 +108,19 @@ API_AVAILABLE(macos(13.0))
 
 + (void)stopWithCompletion:(void (NS_SWIFT_SENDABLE ^_Nullable)(void))completion;
 
+/// Starts the HTTP API on the given TCP port, on loopback or, with allowLAN,
+/// on every interface; restarts it if it is running. Requests need the
+/// bearer token, except loopback ones when allowTokenlessLocalhost. The
+/// completion receives an error description, or nil on success.
++ (void)startHTTPWithPort:(NSInteger)port
+                 allowLAN:(BOOL)allowLAN
+                    token:(NSString *)token
+  allowTokenlessLocalhost:(BOOL)allowTokenlessLocalhost
+                   target:(id<CogRemoteControlTarget>)target
+               completion:(void (NS_SWIFT_SENDABLE ^)(NSString *_Nullable errorDescription))completion;
+
++ (void)stopHTTPWithCompletion:(void (NS_SWIFT_SENDABLE ^_Nullable)(void))completion;
+
 @end
 
 NS_ASSUME_NONNULL_END

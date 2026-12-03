@@ -302,6 +302,16 @@
 		EDAAA41F25A665C000731773 /* PositionSliderToolbarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDAAA41E25A665C000731773 /* PositionSliderToolbarItem.swift */; };
 		835F00D1000000000000005D /* NSString+FinderCompare.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835F00D1000000000000005C /* NSString+FinderCompare.swift */; };
 		CEC0CAFE000000000000B110 /* RemoteControlOperations.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F110 /* RemoteControlOperations.swift */; };
+		CEC0CAFE000000000000B111 /* RemoteControlHTTPRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F111 /* RemoteControlHTTPRouter.swift */; };
+		CEC0CAFE000000000000B112 /* RemoteControlHTTPAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F112 /* RemoteControlHTTPAuth.swift */; };
+		CEC0CAFE000000000000B113 /* RemoteControlEventStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F113 /* RemoteControlEventStream.swift */; };
+		CEC0CAFE000000000000B114 /* RemoteControlHTTPApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F114 /* RemoteControlHTTPApp.swift */; };
+		CEC0CAFE000000000000B115 /* RemoteControlDocumentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F115 /* RemoteControlDocumentation.swift */; };
+		CEC0CAFE000000000000B009 /* NIOHTTP1 in Frameworks */ = {isa = PBXBuildFile; productRef = CEC0CAFE000000000000AC09 /* NIOHTTP1 */; };
+		CEC0CAFE000000000000B116 /* openapi.yaml in Resources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F116 /* openapi.yaml */; };
+		CEC0CAFE000000000000B117 /* api-docs.html in Resources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F117 /* api-docs.html */; };
+		CEC0CAFE000000000000B118 /* api-docs.js in Resources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F118 /* api-docs.js */; };
+		CEC0CAFE000000000000B119 /* standalone.js in Resources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F119 /* standalone.js */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1277,6 +1287,15 @@
 		F56961334CC939A7158B7470 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
 		835F00D1000000000000005C /* NSString+FinderCompare.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSString+FinderCompare.swift"; sourceTree = "<group>"; };
 		CEC0CAFE000000000000F110 /* RemoteControlOperations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteControlOperations.swift; sourceTree = "<group>"; };
+		CEC0CAFE000000000000F111 /* RemoteControlHTTPRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteControlHTTPRouter.swift; sourceTree = "<group>"; };
+		CEC0CAFE000000000000F112 /* RemoteControlHTTPAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteControlHTTPAuth.swift; sourceTree = "<group>"; };
+		CEC0CAFE000000000000F113 /* RemoteControlEventStream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteControlEventStream.swift; sourceTree = "<group>"; };
+		CEC0CAFE000000000000F114 /* RemoteControlHTTPApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteControlHTTPApp.swift; sourceTree = "<group>"; };
+		CEC0CAFE000000000000F115 /* RemoteControlDocumentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteControlDocumentation.swift; sourceTree = "<group>"; };
+		CEC0CAFE000000000000F116 /* openapi.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = openapi.yaml; sourceTree = "<group>"; };
+		CEC0CAFE000000000000F117 /* api-docs.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = api-docs.html; path = Docs/api-docs.html; sourceTree = "<group>"; };
+		CEC0CAFE000000000000F118 /* api-docs.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = api-docs.js; path = Docs/api-docs.js; sourceTree = "<group>"; };
+		CEC0CAFE000000000000F119 /* standalone.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = standalone.js; path = ../ThirdParty/Scalar/standalone.js; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -1344,6 +1363,7 @@
 				CEC0CAFE000000000000B004 /* NIOCore in Frameworks */,
 				CEC0CAFE000000000000B005 /* NIOPosix in Frameworks */,
 				CEC0CAFE000000000000B007 /* Logging in Frameworks */,
+				CEC0CAFE000000000000B009 /* NIOHTTP1 in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2291,6 +2311,15 @@
 				CEC0CAFE000000000000F104 /* RemoteControlToolHandlers.swift */,
 				CEC0CAFE000000000000F105 /* RemoteControlSocketApp.swift */,
 				CEC0CAFE000000000000F108 /* RemoteControlServerBridge.swift */,
+				CEC0CAFE000000000000F116 /* openapi.yaml */,
+				CEC0CAFE000000000000F119 /* standalone.js */,
+				CEC0CAFE000000000000F118 /* api-docs.js */,
+				CEC0CAFE000000000000F117 /* api-docs.html */,
+				CEC0CAFE000000000000F115 /* RemoteControlDocumentation.swift */,
+				CEC0CAFE000000000000F114 /* RemoteControlHTTPApp.swift */,
+				CEC0CAFE000000000000F113 /* RemoteControlEventStream.swift */,
+				CEC0CAFE000000000000F112 /* RemoteControlHTTPAuth.swift */,
+				CEC0CAFE000000000000F111 /* RemoteControlHTTPRouter.swift */,
 				CEC0CAFE000000000000F110 /* RemoteControlOperations.swift */,
 			);
 			path = CogRemoteControl;
@@ -2436,6 +2465,7 @@
 				CEC0CAFE0000000000005003 /* Headers */,
 				CEC0CAFE0000000000005001 /* Sources */,
 				CEC0CAFE0000000000005002 /* Frameworks */,
+				CEC0CAFE0000000000005007 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -2447,6 +2477,7 @@
 				CEC0CAFE000000000000AC04 /* NIOCore */,
 				CEC0CAFE000000000000AC05 /* NIOPosix */,
 				CEC0CAFE000000000000AC07 /* Logging */,
+				CEC0CAFE000000000000AC09 /* NIOHTTP1 */,
 			);
 			productName = CogRemoteControl;
 			productReference = CEC0CAFE000000000000F001 /* CogRemoteControl.framework */;
@@ -2985,6 +3016,17 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CEC0CAFE0000000000005007 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CEC0CAFE000000000000B116 /* openapi.yaml in Resources */,
+				CEC0CAFE000000000000B119 /* standalone.js in Resources */,
+				CEC0CAFE000000000000B118 /* api-docs.js in Resources */,
+				CEC0CAFE000000000000B117 /* api-docs.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
@@ -3272,6 +3314,11 @@
 				CEC0CAFE000000000000B104 /* RemoteControlToolHandlers.swift in Sources */,
 				CEC0CAFE000000000000B105 /* RemoteControlSocketApp.swift in Sources */,
 				CEC0CAFE000000000000B108 /* RemoteControlServerBridge.swift in Sources */,
+				CEC0CAFE000000000000B115 /* RemoteControlDocumentation.swift in Sources */,
+				CEC0CAFE000000000000B114 /* RemoteControlHTTPApp.swift in Sources */,
+				CEC0CAFE000000000000B113 /* RemoteControlEventStream.swift in Sources */,
+				CEC0CAFE000000000000B112 /* RemoteControlHTTPAuth.swift in Sources */,
+				CEC0CAFE000000000000B111 /* RemoteControlHTTPRouter.swift in Sources */,
 				CEC0CAFE000000000000B110 /* RemoteControlOperations.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -4199,6 +4246,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = org.cogx.cog.RemoteControl;
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
 				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -4422,6 +4470,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = CEC0CAFE000000000000AC03 /* XCRemoteSwiftPackageReference "swift-nio" */;
 			productName = NIOCore;
+		};
+		CEC0CAFE000000000000AC09 /* NIOHTTP1 */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CEC0CAFE000000000000AC03 /* XCRemoteSwiftPackageReference "swift-nio" */;
+			productName = NIOHTTP1;
 		};
 		CEC0CAFE000000000000AC05 /* NIOPosix */ = {
 			isa = XCSwiftPackageProductDependency;

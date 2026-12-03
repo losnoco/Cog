@@ -1,0 +1,1018 @@
+openapi: 3.1.0
+info:
+  title: Cog Remote Control API
+  version: 1.0.0
+  description: |
+    Controls the Cog audio player on a Mac over HTTP: transport, volume,
+    seeking, shuffle and repeat, ratings, artwork, playlists, and a stream of
+    player events.
+
+    Turn the API on in Cog's Settings, under Remote Control. It listens on
+    this Mac only (`127.0.0.1` and `::1`), or on every network interface
+    when "Allow connections from other devices" is on.
+
+    ## Authentication
+
+    Requests carry the token shown in Settings as a bearer token:
+    `Authorization: Bearer <token>`. When "Allow this Mac without a token" is
+    on, requests from this Mac (loopback) need none; requests from other
+    devices always do. The documentation (this document, and the reference
+    page at `/v1/docs`) needs no token.
+
+    ## Browsers
+
+    The API sends no CORS headers; the only page it serves is its own
+    reference, at `/v1/docs`. To keep other web pages from reaching it
+    through the browser, a request is refused with 403 when its `Host` is not
+    `localhost`, an IP address, or (with LAN access) a `.local` name, or when
+    it carries an `Origin` other than the server itself. A request body must
+    be sent as `application/json`.
+
+    ## Playlists
+
+    Cog has several playlists, its tabs. Entry indices are zero-based
+    positions in the *shown* playlist, in the order its table shows them
+    (sorting and searching included). To act on another playlist's entries,
+    show it first with `POST /v1/playlists/{id}/show`.
+  license:
+    name: GPL-2.0-or-later
+    identifier: GPL-2.0-or-later
+servers:
+  - url: http://localhost:7391
+    description: This Mac, at the default port
+  - url: http://{host}:{port}
+    description: Another Mac on the network, with LAN access on
+    variables:
+      host:
+        default: localhost
+      port:
+        default: "7391"
+security:
+  - bearerAuth: []
+  - {}
+tags:
+  - name: Status
+    description: What is playing, and the player's state.
+  - name: Transport
+    description: Play, pause, stop and skip.
+  - name: Playback
+    description: Volume, position, shuffle, repeat and rating.
+  - name: Playlists
+    description: Cog's playlists and their entries.
+  - name: Events
+    description: Changes as they happen, as Server-Sent Events.
+  - name: Documentation
+    description: This document, and the interactive reference that renders it.
+paths:
+  /v1/status:
+    get:
+      tags: [Status]
+      operationId: getStatus
+      summary: Get the whole player state
+      responses:
+        "200":
+          description: The player state.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Status"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/now-playing:
+    get:
+      tags: [Status]
+      operationId: getNowPlaying
+      summary: Get the current track
+      responses:
+        "200":
+          description: The current track, or `{"status":"stopped"}`.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NowPlaying"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/now-playing/artwork:
+    get:
+      tags: [Status]
+      operationId: getArtwork
+      summary: Get the current track's artwork
+      description: The image as the track carries it (JPEG, PNG, WebP, AVIF, …).
+      responses:
+        "200":
+          description: The artwork.
+          content:
+            image/*:
+              schema:
+                type: string
+                contentMediaType: image/*
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Nothing is playing, or the track has no artwork.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /v1/now-playing/rating:
+    put:
+      tags: [Playback]
+      operationId: rateCurrentTrack
+      summary: Rate the current track
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RatingRequest"
+      responses:
+        "200":
+          description: The rating set.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Rating"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /v1/play:
+    post:
+      tags: [Transport]
+      operationId: play
+      summary: Start playback
+      description: Resumes if paused; otherwise starts the selected or first track.
+      responses:
+        "204":
+          description: Done.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/pause:
+    post:
+      tags: [Transport]
+      operationId: pause
+      summary: Toggle pause
+      description: Pauses if playing, resumes if paused.
+      responses:
+        "204":
+          description: Done.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/resume:
+    post:
+      tags: [Transport]
+      operationId: resume
+      summary: Resume playback if paused
+      responses:
+        "204":
+          description: Done.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/stop:
+    post:
+      tags: [Transport]
+      operationId: stop
+      summary: Stop playback
+      responses:
+        "204":
+          description: Done.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/next:
+    post:
+      tags: [Transport]
+      operationId: next
+      summary: Skip to the next track
+      responses:
+        "204":
+          description: Done.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/previous:
+    post:
+      tags: [Transport]
+      operationId: previous
+      summary: Go back to the previous track
+      responses:
+        "204":
+          description: Done.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/volume:
+    get:
+      tags: [Playback]
+      operationId: getVolume
+      summary: Get the volume
+      responses:
+        "200":
+          description: The volume.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Volume"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    put:
+      tags: [Playback]
+      operationId: setVolume
+      summary: Set the volume
+      description: Values outside 0-100 are clamped.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Volume"
+      responses:
+        "200":
+          description: The volume set.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Volume"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/position:
+    get:
+      tags: [Playback]
+      operationId: getPosition
+      summary: Get the position in the current track
+      responses:
+        "200":
+          description: The position.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Position"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+    put:
+      tags: [Playback]
+      operationId: seek
+      summary: Seek in the current track
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Position"
+      responses:
+        "200":
+          description: The position sought.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Position"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /v1/shuffle:
+    get:
+      tags: [Playback]
+      operationId: getShuffle
+      summary: Get the shuffle mode
+      responses:
+        "200":
+          description: The shuffle mode.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShuffleMode"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    put:
+      tags: [Playback]
+      operationId: setShuffle
+      summary: Set the shuffle mode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShuffleMode"
+      responses:
+        "200":
+          description: The shuffle mode set.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShuffleMode"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/repeat:
+    get:
+      tags: [Playback]
+      operationId: getRepeat
+      summary: Get the repeat mode
+      responses:
+        "200":
+          description: The repeat mode.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RepeatMode"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    put:
+      tags: [Playback]
+      operationId: setRepeat
+      summary: Set the repeat mode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RepeatMode"
+      responses:
+        "200":
+          description: The repeat mode set.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RepeatMode"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/playlists:
+    get:
+      tags: [Playlists]
+      operationId: listPlaylists
+      summary: List the playlists
+      responses:
+        "200":
+          description: Every playlist, in tab order.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [playlists]
+                properties:
+                  playlists:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Playlist"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/playlists/{id}/entries:
+    get:
+      tags: [Playlists]
+      operationId: listPlaylistEntries
+      summary: List a playlist's entries
+      description: |
+        The entries of any playlist. For the shown playlist this is the order
+        its table shows; for others, their stored order. Indices of a
+        playlist that isn't shown can't be used with the entry endpoints
+        until it is shown.
+      parameters:
+        - $ref: "#/components/parameters/PlaylistID"
+        - $ref: "#/components/parameters/Offset"
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Query"
+      responses:
+        "200":
+          description: A page of entries.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntryPage"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/playlists/{id}/show:
+    post:
+      tags: [Playlists]
+      operationId: showPlaylist
+      summary: Show a playlist
+      description: Puts the playlist in the main window. Playback goes on where it was.
+      parameters:
+        - $ref: "#/components/parameters/PlaylistID"
+      responses:
+        "204":
+          description: Done.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/playlist:
+    get:
+      tags: [Playlists]
+      operationId: listShownPlaylist
+      summary: List the shown playlist's entries
+      parameters:
+        - $ref: "#/components/parameters/Offset"
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Query"
+      responses:
+        "200":
+          description: A page of entries.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntryPage"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/playlist/entries:
+    post:
+      tags: [Playlists]
+      operationId: addEntries
+      summary: Add tracks to the shown playlist
+      description: |
+        Adds files, folders or URLs. Loading happens in the background, so
+        the entries appear shortly after the response. Cog is sandboxed:
+        files must be in folders Cog has been given access to, or they are
+        added but won't play.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [urls]
+              properties:
+                urls:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: string
+                  description: Absolute file paths or URLs.
+                  examples:
+                    - ["/Users/me/Music/Album", "https://example.com/stream.mp3"]
+      responses:
+        "202":
+          description: Accepted for adding.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [added]
+                properties:
+                  added:
+                    type: integer
+                    description: How many paths or URLs were accepted.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+  /v1/playlist/entries/{index}:
+    delete:
+      tags: [Playlists]
+      operationId: removeEntry
+      summary: Remove an entry
+      parameters:
+        - $ref: "#/components/parameters/Index"
+      responses:
+        "204":
+          description: Removed.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/playlist/entries/{index}/play:
+    post:
+      tags: [Playlists]
+      operationId: playEntry
+      summary: Play an entry
+      parameters:
+        - $ref: "#/components/parameters/Index"
+      responses:
+        "204":
+          description: Playing.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/playlist/entries/{index}/queue:
+    post:
+      tags: [Playlists]
+      operationId: toggleQueued
+      summary: Add an entry to the play queue, or take it out
+      parameters:
+        - $ref: "#/components/parameters/Index"
+      responses:
+        "200":
+          description: The entry's new queued state.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [index, queued]
+                properties:
+                  index:
+                    type: integer
+                  queued:
+                    type: boolean
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/playlist/entries/{index}/rating:
+    put:
+      tags: [Playlists]
+      operationId: rateEntry
+      summary: Rate an entry
+      parameters:
+        - $ref: "#/components/parameters/Index"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RatingRequest"
+      responses:
+        "200":
+          description: The rating set.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Rating"
+                  - type: object
+                    required: [index]
+                    properties:
+                      index:
+                        type: integer
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v1/events:
+    get:
+      tags: [Events]
+      operationId: streamEvents
+      summary: Stream player events
+      description: |
+        A [Server-Sent Events](https://html.spec.whatwg.org/multipage/server-sent-events.html)
+        stream. Each event has a name (`event:`) and one line of JSON
+        (`data:`):
+
+        | Event | Data | Sent |
+        | --- | --- | --- |
+        | `snapshot` | `Status` | first, once |
+        | `track` | `NowPlaying` | another track started, or playback stopped |
+        | `state` | `StateEvent` | playing, paused or stopped |
+        | `position` | `Position` | each second while playing |
+        | `volume` | `Volume` | the volume changed |
+        | `shuffle` | `ShuffleMode` | the shuffle mode changed |
+        | `repeat` | `RepeatMode` | the repeat mode changed |
+        | `rating` | `Rating` | the current track's rating changed |
+        | `playlist` | `PlaylistEvent` | another playlist is shown or playing |
+
+        Changes are picked up within half a second. A `: keepalive` comment
+        comes every 15 seconds when nothing else does.
+      responses:
+        "200":
+          description: The event stream; it stays open.
+          content:
+            text/event-stream:
+              schema:
+                type: string
+                description: Events, each an `event:` line naming it and a `data:` line of JSON.
+                x-event-data:
+                  snapshot:
+                    $ref: "#/components/schemas/Status"
+                  track:
+                    $ref: "#/components/schemas/NowPlaying"
+                  state:
+                    $ref: "#/components/schemas/StateEvent"
+                  position:
+                    $ref: "#/components/schemas/Position"
+                  volume:
+                    $ref: "#/components/schemas/Volume"
+                  shuffle:
+                    $ref: "#/components/schemas/ShuffleMode"
+                  repeat:
+                    $ref: "#/components/schemas/RepeatMode"
+                  rating:
+                    $ref: "#/components/schemas/Rating"
+                  playlist:
+                    $ref: "#/components/schemas/PlaylistEvent"
+              example: |
+                event: snapshot
+                data: {"now_playing":{"status":"stopped"},"repeat":"none","shuffle":"off","volume":80}
+
+                event: track
+                data: {"album":"Album","artist":"Artist","length":215.4,"position":0,"rating":0,"seekable":true,"status":"playing","title":"Title","url":"file:///Users/me/Music/track.flac"}
+
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/openapi.yaml:
+    get:
+      tags: [Documentation]
+      operationId: getOpenAPI
+      summary: Get this document
+      security: []
+      responses:
+        "200":
+          description: The OpenAPI document.
+          content:
+            application/yaml:
+              schema:
+                type: string
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/docs:
+    get:
+      tags: [Documentation]
+      operationId: getDocs
+      summary: Read this document as an interactive reference
+      description: |
+        A page that renders this document with Scalar, where requests can be
+        tried against this Cog. Open it in a browser. Enter the token under
+        Authentication, unless this Mac may go without one.
+      security: []
+      responses:
+        "200":
+          description: The page.
+          content:
+            text/html:
+              schema:
+                type: string
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/docs/api-docs.js:
+    get:
+      tags: [Documentation]
+      operationId: getDocsScript
+      summary: The reference page's script
+      security: []
+      responses:
+        "200":
+          description: The script.
+          content:
+            text/javascript:
+              schema:
+                type: string
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/docs/scalar.js:
+    get:
+      tags: [Documentation]
+      operationId: getScalar
+      summary: Scalar, which renders the reference page
+      security: []
+      responses:
+        "200":
+          description: The script.
+          content:
+            text/javascript:
+              schema:
+                type: string
+        "403":
+          $ref: "#/components/responses/Forbidden"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: |
+        The token shown in Cog's Remote Control settings. Requests from this
+        Mac may go without it when "Allow this Mac without a token" is on.
+  parameters:
+    PlaylistID:
+      name: id
+      in: path
+      required: true
+      description: A playlist's ID, from `GET /v1/playlists`.
+      schema:
+        type: string
+        format: uuid
+    Index:
+      name: index
+      in: path
+      required: true
+      description: Zero-based position in the shown playlist.
+      schema:
+        type: integer
+        minimum: 0
+    Offset:
+      name: offset
+      in: query
+      description: Index of the first entry to return.
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    Limit:
+      name: limit
+      in: query
+      description: Most entries to return.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 1000
+        default: 200
+    Query:
+      name: query
+      in: query
+      description: Only entries whose title, artist or album contains this text, ignoring case and diacritics.
+      schema:
+        type: string
+  responses:
+    BadRequest:
+      description: The arguments are missing or out of range, or the body isn't a JSON object.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unauthorized:
+      description: The bearer token is missing or wrong.
+      headers:
+        WWW-Authenticate:
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Forbidden:
+      description: The Host or Origin header shows a request from a web page.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: No such playlist or entry.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Conflict:
+      description: Not possible now, for example because nothing is playing or the track isn't seekable.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    UnsupportedMediaType:
+      description: The body wasn't sent as `application/json`.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          description: What went wrong, in English.
+    Status:
+      type: object
+      required: [now_playing, volume, shuffle, repeat]
+      properties:
+        now_playing:
+          $ref: "#/components/schemas/NowPlaying"
+        volume:
+          type: number
+          minimum: 0
+          maximum: 100
+        shuffle:
+          $ref: "#/components/schemas/ShuffleModeName"
+        repeat:
+          $ref: "#/components/schemas/RepeatModeName"
+        shown_playlist:
+          type: string
+          format: uuid
+          description: ID of the playlist in the main window.
+        playing_playlist:
+          type: string
+          format: uuid
+          description: ID of the playlist playback is in.
+    NowPlaying:
+      type: object
+      required: [status]
+      description: When stopped, only `status` is present.
+      properties:
+        status:
+          type: string
+          enum: [playing, paused, stopped]
+        title:
+          type: string
+        artist:
+          type: string
+        album:
+          type: string
+        url:
+          type: string
+          description: The track's file or stream URL.
+        length:
+          type: number
+          description: Seconds.
+        position:
+          type: number
+          description: Seconds into the track.
+        seekable:
+          type: boolean
+        rating:
+          type: integer
+          minimum: 0
+          maximum: 5
+          description: Stars; 0 is unrated.
+    Volume:
+      type: object
+      required: [volume]
+      properties:
+        volume:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: Percent, on the volume slider's scale.
+    Position:
+      type: object
+      required: [position]
+      properties:
+        position:
+          type: number
+          minimum: 0
+          description: Seconds into the current track.
+    ShuffleModeName:
+      type: string
+      enum: ["off", albums, all]
+    RepeatModeName:
+      type: string
+      enum: [none, one, album, all]
+    ShuffleMode:
+      type: object
+      required: [mode]
+      properties:
+        mode:
+          $ref: "#/components/schemas/ShuffleModeName"
+    RepeatMode:
+      type: object
+      required: [mode]
+      properties:
+        mode:
+          $ref: "#/components/schemas/RepeatModeName"
+    RatingRequest:
+      type: object
+      required: [rating]
+      properties:
+        rating:
+          type: integer
+          minimum: 0
+          maximum: 5
+          description: Stars, 1-5; 0 removes the rating.
+    Rating:
+      type: object
+      required: [rating]
+      properties:
+        rating:
+          type: integer
+          minimum: 0
+          maximum: 5
+    Playlist:
+      type: object
+      required: [id, name, count, shown, playing]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        count:
+          type: integer
+          description: Number of entries.
+        shown:
+          type: boolean
+          description: Whether the main window shows it.
+        playing:
+          type: boolean
+          description: Whether playback is in it.
+    Entry:
+      type: object
+      required: [index, queued, current]
+      properties:
+        index:
+          type: integer
+        title:
+          type: string
+        artist:
+          type: string
+        album:
+          type: string
+        url:
+          type: string
+        length:
+          type: number
+          description: Seconds.
+        rating:
+          type: integer
+          minimum: 0
+          maximum: 5
+        queued:
+          type: boolean
+        current:
+          type: boolean
+          description: Whether it is the track playing.
+    EntryPage:
+      type: object
+      required: [total, offset, count, entries]
+      properties:
+        total:
+          type: integer
+          description: Entries matching, over all pages.
+        offset:
+          type: integer
+        count:
+          type: integer
+          description: Entries in this page.
+        next_offset:
+          type: integer
+          description: Present when there are more; the offset of the next page.
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/Entry"
+    StateEvent:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [playing, paused, stopped]
+    PlaylistEvent:
+      type: object
+      properties:
+        shown_playlist:
+          type: string
+          format: uuid
+        playing_playlist:
+          type: string
+          format: uuid
