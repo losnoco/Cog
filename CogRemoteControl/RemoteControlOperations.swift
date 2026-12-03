@@ -81,6 +81,11 @@ enum RemoteControlOperation: String, CaseIterable {
 	case removeFromPlaylist = "remove_from_playlist"
 	case playPlaylistEntry = "play_playlist_entry"
 	case toggleQueue = "toggle_queue"
+	case getStatus = "get_status"
+	case getArtwork = "get_artwork"
+	case setRating = "set_rating"
+	case listPlaylists = "list_playlists"
+	case showPlaylist = "show_playlist"
 }
 
 @available(macOS 13.0, *)
@@ -197,7 +202,60 @@ enum RemoteControlOperation: String, CaseIterable {
 				throw RemoteControlError.notFound("No playlist entry at index \(index).")
 			}
 			return .message("Playlist entry \(index) is \(queued.boolValue ? "now" : "no longer") queued.", json: ["index": index, "queued": queued.boolValue])
+
+		case .getStatus:
+			return .object(status(target))
+
+		case .getArtwork:
+			guard let artwork = target.remoteArtwork(),
+			      let data = artwork["data"] as? Data,
+			      let mimeType = artwork["mimeType"] as? String
+			else {
+				throw RemoteControlError.notFound(target.remoteNowPlaying() == nil ? "No track is playing." : "The current track has no artwork.")
+			}
+			return .init(text: nil, json: nil, data: (data, mimeType))
+
+		case .setRating:
+			guard let rating = arguments.integer("rating"), (0 ... 5).contains(rating) else {
+				throw RemoteControlError.invalidParams("rating (integer, 0-5; 0 removes it) is required")
+			}
+			if arguments.has("index") {
+				let index = try requireIndex(arguments)
+				guard target.remoteSetRating(rating, forEntryAt: index) else {
+					throw RemoteControlError.notFound("No playlist entry at index \(index).")
+				}
+				return .message("Rated playlist entry \(index) \(rating).", json: ["index": index, "rating": rating])
+			}
+			guard target.remoteSetCurrentRating(rating) else {
+				throw RemoteControlError.conflict("No track is playing.")
+			}
+			return .message("Rated the current track \(rating).", json: ["rating": rating])
+
+		case .listPlaylists:
+			return .object(["playlists": target.remoteListPlaylists()])
+
+		case .showPlaylist:
+			guard let id = arguments.string("id"), !id.isEmpty else {
+				throw RemoteControlError.invalidParams("id (playlist ID) is required")
+			}
+			guard target.remoteShowPlaylist(id: id) else {
+				throw RemoteControlError.notFound("No playlist with ID \(id).")
+			}
+			return .message("Showing playlist \(id).")
 		}
+	}
+
+	/// Everything a remote shows at once; also what the event stream diffs.
+	static func status(_ target: any CogRemoteControlTarget) -> [String: Any] {
+		var status: [String: Any] = [
+			"now_playing": nowPlaying(target),
+			"volume": target.remoteVolume(),
+			"shuffle": target.remoteShuffleMode(),
+			"repeat": target.remoteRepeatMode(),
+		]
+		status["shown_playlist"] = target.remoteShownPlaylistID()
+		status["playing_playlist"] = target.remotePlayingPlaylistID()
+		return status
 	}
 
 	// MARK: - Helpers
@@ -212,7 +270,15 @@ enum RemoteControlOperation: String, CaseIterable {
 		guard offset >= 0, limit >= 0 else {
 			throw RemoteControlError.invalidParams("offset and limit must be non-negative")
 		}
-		var entries = target.remoteListPlaylist()
+		var entries: [[String: Any]]
+		if let id = arguments.string("playlist"), !id.isEmpty {
+			guard let listed = target.remoteListPlaylist(id: id) else {
+				throw RemoteControlError.notFound("No playlist with ID \(id).")
+			}
+			entries = listed
+		} else {
+			entries = target.remoteListPlaylist()
+		}
 		if let query = arguments.string("query"), !query.isEmpty {
 			entries = entries.filter { entry in
 				["title", "artist", "album"].contains { key in

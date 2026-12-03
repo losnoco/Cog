@@ -168,6 +168,8 @@ extern NSPersistentContainer *kPersistentContainer __attribute__((swift_attr("no
 - (IBAction)removeRatings:(id _Nullable)sender;
 
 // Play statistics
+/// Sets `pe`'s rating, 1-5 stars, or 0 for none.
+- (void)ratingUpdatedWithEntry:(PlaylistEntry *_Nonnull)pe rating:(CGFloat)rating;
 - (void)updatePlayCountForTrack:(PlaylistEntry *_Nonnull)pe;
 - (void)firstSawTrack:(PlaylistEntry *_Nonnull)pe;
 - (void)firstSawTrackWithoutReload:(PlaylistEntry *_Nonnull)pe;

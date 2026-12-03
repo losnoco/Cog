@@ -22,7 +22,7 @@ enum RemoteControlTools {
 		let server = Server(
 			name: "Cog",
 			version: hostAppVersion,
-			instructions: "Controls the Cog audio player running on this Mac: playback transport, volume, seeking, shuffle/repeat, and playlist management.",
+			instructions: "Controls the Cog audio player running on this Mac: playback transport, volume, seeking, shuffle/repeat, ratings, artwork, and playlist management.",
 			capabilities: Server.Capabilities(tools: .init(listChanged: false))
 		)
 
@@ -51,7 +51,23 @@ enum RemoteControlTools {
 		Tool(name: "stop", description: "Stop playback.", inputSchema: emptySchema),
 		Tool(name: "next", description: "Skip to the next track.", inputSchema: emptySchema),
 		Tool(name: "previous", description: "Go back to the previous track.", inputSchema: emptySchema),
-		Tool(name: "now_playing", description: "Get the current track and playback state as JSON (title, artist, album, position, length, status, seekable).", inputSchema: emptySchema),
+		Tool(name: "now_playing", description: "Get the current track and playback state as JSON (title, artist, album, position, length, status, seekable, rating, url).", inputSchema: emptySchema),
+		Tool(name: "get_status", description: "Get the whole player state as JSON: now playing, volume, shuffle and repeat modes, and the IDs of the shown and playing playlists.", inputSchema: emptySchema),
+		Tool(name: "get_artwork", description: "Get the current track's album artwork as an image.", inputSchema: emptySchema),
+		Tool(name: "set_rating", description: "Rate a track 1-5 stars, or 0 to remove its rating: the playlist entry at index if given, otherwise the current track.", inputSchema: .object([
+			"type": "object",
+			"properties": [
+				"rating": ["type": "integer", "minimum": 0, "maximum": 5, "description": "Stars, 1-5; 0 removes the rating."],
+				"index": ["type": "integer", "description": "Zero-based index in the shown playlist. Omit to rate the current track."],
+			],
+			"required": ["rating"],
+		])),
+		Tool(name: "list_playlists", description: "List Cog's playlists (its tabs) as JSON: id, name, entry count, and whether each is shown or playing.", inputSchema: emptySchema),
+		Tool(name: "show_playlist", description: "Show the playlist with the given ID. The index-based playlist tools act on the shown playlist.", inputSchema: .object([
+			"type": "object",
+			"properties": ["id": ["type": "string", "description": "Playlist ID from list_playlists."]],
+			"required": ["id"],
+		])),
 		Tool(name: "get_volume", description: "Get the current playback volume as a percentage (0-100).", inputSchema: emptySchema),
 		Tool(name: "set_volume", description: "Set the playback volume.", inputSchema: .object([
 			"type": "object",
@@ -82,6 +98,7 @@ enum RemoteControlTools {
 				"offset": ["type": "integer", "description": "Index of the first entry to return (default 0)."],
 				"limit": ["type": "integer", "description": "Maximum number of entries to return (default \(listDefaultLimit), max \(listMaxLimit))."],
 				"query": ["type": "string", "description": "Only return entries whose title, artist, or album contains this text (case-insensitive)."],
+				"playlist": ["type": "string", "description": "ID of the playlist to list (from list_playlists). Defaults to the shown playlist; indices of another playlist are its own order, not usable with the index-based tools until it is shown."],
 			],
 		])),
 		Tool(name: "add_to_playlist", description: "Add tracks to the playlist by file path or URL. Note: Cog is sandboxed, so file paths must be within folders Cog has been granted access to; other paths are added but will fail to play.", inputSchema: .object([
@@ -124,6 +141,9 @@ enum RemoteControlTools {
 			let result = try RemoteControlOperations.perform(operation, arguments: MCPArguments(values: arguments), target: target)
 			if let message = result.text {
 				return text(message)
+			}
+			if let data = result.data {
+				return .init(content: [.image(data: data.bytes.base64EncodedString(), mimeType: data.mimeType, annotations: nil, _meta: nil)], isError: false)
 			}
 			return try json(result.json ?? [:])
 		} catch let error as RemoteControlError {

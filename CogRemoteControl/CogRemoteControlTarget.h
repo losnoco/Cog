@@ -27,8 +27,16 @@ NS_SWIFT_SENDABLE
 
 /// nil when stopped; otherwise keys: title, artist, album (NSString),
 /// position, length (NSNumber seconds), status (@"playing"/@"paused"),
-/// seekable (NSNumber bool). Values may be missing when unknown.
+/// seekable (NSNumber bool), rating (NSNumber 0-5, 0 = none), url
+/// (NSString). Values may be missing when unknown.
 - (nullable NSDictionary<NSString *, id> *)remoteNowPlaying;
+
+/// The current track's embedded or folder artwork: keys data (NSData) and
+/// mimeType (NSString). nil when stopped or when the track has none.
+- (nullable NSDictionary<NSString *, id> *)remoteArtwork;
+
+/// Rates the current track, 0-5 (0 removes the rating). NO when stopped.
+- (BOOL)remoteSetCurrentRating:(NSInteger)rating;
 
 /// Volume on the linear 0-100 scale used by the volume slider.
 - (double)remoteVolume;
@@ -47,10 +55,30 @@ NS_SWIFT_SENDABLE
 - (NSString *)remoteRepeatMode;
 - (void)remoteSetRepeatMode:(NSString *)mode;
 
+/// The entries of the shown playlist, as the table orders them.
 /// Array of dictionaries with keys: index (NSNumber), title, artist, album
 /// (NSString), length (NSNumber seconds), url (NSString), queued, current
-/// (NSNumber bool). Values may be missing when unknown.
+/// (NSNumber bool), rating (NSNumber 0-5). Values may be missing when unknown.
 - (NSArray<NSDictionary<NSString *, id> *> *)remoteListPlaylist;
+
+/// The entries of the playlist with the given UUID string, in its stored
+/// order, with the same keys; nil if there is no such playlist.
+- (nullable NSArray<NSDictionary<NSString *, id> *> *)remoteListPlaylistWithID:(NSString *)playlistID NS_SWIFT_NAME(remoteListPlaylist(id:));
+
+/// Every playlist, in tab order: id (NSString UUID), name (NSString), count
+/// (NSNumber), shown, playing (NSNumber bool).
+- (NSArray<NSDictionary<NSString *, id> *> *)remoteListPlaylists;
+
+/// Shows the playlist with the given UUID string; NO if there is none.
+- (BOOL)remoteShowPlaylistWithID:(NSString *)playlistID NS_SWIFT_NAME(remoteShowPlaylist(id:));
+
+/// UUID strings of the shown playlist and of the one playback is in.
+- (nullable NSString *)remoteShownPlaylistID;
+- (nullable NSString *)remotePlayingPlaylistID;
+
+/// Rates the shown playlist's entry at index, 0-5 (0 removes the rating).
+/// NO if the index is invalid.
+- (BOOL)remoteSetRating:(NSInteger)rating forEntryAtIndex:(NSInteger)index NS_SWIFT_NAME(remoteSetRating(_:forEntryAt:));
 
 /// Returns the number of entries added.
 - (NSInteger)remoteAddToPlaylist:(NSArray<NSString *> *)urls NS_SWIFT_NAME(remoteAdd(toPlaylist:));
