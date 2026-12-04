@@ -3595,6 +3595,10 @@
         }
       }
     },
+    "MCP" : {
+      "comment" : "Remote Control preference",
+      "shouldTranslate" : false
+    },
     "HTTP/HTTPS streaming buffer" : {
       "localizations" : {
         "es" : {

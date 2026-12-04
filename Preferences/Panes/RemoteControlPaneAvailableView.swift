@@ -55,46 +55,53 @@ struct RemoteControlPaneAvailableView: View {
 
     var body: some View {
         Form {
-            Section {
-                Toggle(NSLocalizedString("Allow remote control via MCP", comment: "Remote Control preference"), isOn: $prefs.enabled)
-            } footer: {
-                Text(NSLocalizedString("Lets MCP clients like Claude control playback and the playlist. Add the command below to your MCP client (stdio); it only connects to Cog on this Mac and works only while this is enabled.", comment: "Remote Control preference"))
-                    .foregroundColor(.secondary)
-            }
-
-            Section {
-                if status.isRunning, let command = status.clientCommand {
-                    HStack {
-                        Text(NSLocalizedString("MCP client command", comment: "Remote Control preference"))
-                        Text(command)
-                            .textSelection(.enabled)
-                            .font(.system(.body, design: .monospaced))
-                            .lineLimit(1)
-                            .truncationMode(.middle)
-                        Button {
-                            NSPasteboard.general.clearContents()
-                            NSPasteboard.general.setString(command, forType: .string)
-                        } label: {
-                            Image(systemName: "doc.on.doc")
-                        }
-                        .buttonStyle(.borderless)
-                        .help(NSLocalizedString("Copy command", comment: "Remote Control preference"))
-                    }
-                } else if prefs.enabled {
-                    Text(NSLocalizedString("Server not running.", comment: "Remote Control preference"))
-                        .foregroundColor(.secondary)
-                }
-
-                if let error = status.lastError {
-                    Text(error)
-                        .foregroundColor(.red)
-                }
-            }
-
             httpSection
+            mcpSection
         }
         .formStyle(.grouped)
         .onAppear { RemoteControlBootstrap.shared.loadHTTPTokenForDisplay() }
+    }
+
+    // MARK: - MCP
+
+    @ViewBuilder private var mcpSection: some View {
+        Section {
+            Toggle(NSLocalizedString("Allow remote control via MCP", comment: "Remote Control preference"), isOn: $prefs.enabled)
+        } header: {
+            Text(NSLocalizedString("MCP", comment: "Remote Control preference"))
+        } footer: {
+            Text(NSLocalizedString("Lets MCP clients like Claude control playback and the playlist. Add the command below to your MCP client (stdio); it only connects to Cog on this Mac and works only while this is enabled.", comment: "Remote Control preference"))
+                .foregroundColor(.secondary)
+        }
+
+        Section {
+            if status.isRunning, let command = status.clientCommand {
+                HStack {
+                    Text(NSLocalizedString("MCP client command", comment: "Remote Control preference"))
+                    Text(command)
+                        .textSelection(.enabled)
+                        .font(.system(.body, design: .monospaced))
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                    Button {
+                        NSPasteboard.general.clearContents()
+                        NSPasteboard.general.setString(command, forType: .string)
+                    } label: {
+                        Image(systemName: "doc.on.doc")
+                    }
+                    .buttonStyle(.borderless)
+                    .help(NSLocalizedString("Copy command", comment: "Remote Control preference"))
+                }
+            } else if prefs.enabled {
+                Text(NSLocalizedString("Server not running.", comment: "Remote Control preference"))
+                    .foregroundColor(.secondary)
+            }
+
+            if let error = status.lastError {
+                Text(error)
+                    .foregroundColor(.red)
+            }
+        }
     }
 
     // MARK: - HTTP API
