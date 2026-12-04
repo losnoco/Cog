@@ -10,37 +10,46 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The SoundFont picked in Files, played where it is: "soundFontPath" is
-/// what the plugin reads, and a bookmark keeps access to it across launches.
+/// A SoundFont picked in Files, played where it is: the path is what the
+/// plugin reads, and a bookmark keeps access to it across launches. There
+/// are two, the general one and one for XG files.
 enum SoundFontAccess {
-	private static let bookmarkKey = "soundFontBookmark"
+	case general, xg
 
-	/// Resolves the bookmark and starts accessing the SoundFont, wherever it
-	/// has moved since.
+	var pathKey: String { self == .general ? "soundFontPath" : "soundFontPathXG" }
+	private var bookmarkKey: String { self == .general ? "soundFontBookmark" : "soundFontBookmarkXG" }
+
+	/// Resolves both bookmarks and starts accessing their SoundFonts,
+	/// wherever they have moved since.
 	static func restore() {
+		general.restore()
+		xg.restore()
+	}
+
+	private func restore() {
 		guard let bookmark = UserDefaults.standard.data(forKey: bookmarkKey) else { return }
 		var stale = false
 		guard let url = try? URL(resolvingBookmarkData: bookmark, options: .withoutUI, bookmarkDataIsStale: &stale) else {
-			NSLog("Could not resolve the SoundFont's bookmark")
+			NSLog("Could not resolve the bookmark in %@", bookmarkKey)
 			return
 		}
 		_ = url.startAccessingSecurityScopedResource()
-		UserDefaults.standard.set(url.path, forKey: "soundFontPath")
+		UserDefaults.standard.set(url.path, forKey: pathKey)
 		if stale, let fresh = try? url.bookmarkData(options: .minimalBookmark, includingResourceValuesForKeys: nil, relativeTo: nil) {
 			UserDefaults.standard.set(fresh, forKey: bookmarkKey)
 		}
 	}
 
-	static func set(_ url: URL) {
+	func set(_ url: URL) {
 		_ = url.startAccessingSecurityScopedResource()
 		UserDefaults.standard.set(try? url.bookmarkData(options: .minimalBookmark, includingResourceValuesForKeys: nil, relativeTo: nil),
 		                          forKey: bookmarkKey)
-		UserDefaults.standard.set(url.path, forKey: "soundFontPath")
+		UserDefaults.standard.set(url.path, forKey: pathKey)
 	}
 
-	static func reset() {
+	func reset() {
 		UserDefaults.standard.removeObject(forKey: bookmarkKey)
-		UserDefaults.standard.removeObject(forKey: "soundFontPath")
+		UserDefaults.standard.removeObject(forKey: pathKey)
 	}
 }
 
@@ -48,7 +57,10 @@ struct MIDISettingsView: View {
 	@AppStorage("midiPlugin") private var plugin = "Spessa"
 	@AppStorage("midi.flavor") private var flavor = "default"
 	@AppStorage("soundFontPath") private var soundFontPath = ""
+	@AppStorage("soundFontPathXG") private var soundFontPathXG = ""
 	@State private var picksSoundFont = false
+	/// Which SoundFont the importer picks.
+	@State private var soundFontTarget = SoundFontAccess.general
 	@State private var picksRoms = false
 	@State private var installedModel = SC55Roms.installedModel
 	@State private var installing = false
@@ -98,14 +110,21 @@ struct MIDISettingsView: View {
 					LabeledContent("SoundFont", value: soundFontPath.isEmpty
 						? String(localized: "Built In")
 						: (soundFontPath as NSString).lastPathComponent)
-					Button("Choose SoundFont…") { picksSoundFont = true }
+					Button("Choose SoundFont…") { soundFontTarget = .general; picksSoundFont = true }
 					if !soundFontPath.isEmpty {
-						Button("Use the Built-In SoundFonts") { SoundFontAccess.reset() }
+						Button("Use the Built-In SoundFonts") { SoundFontAccess.general.reset() }
+					}
+					LabeledContent("XG SoundFont", value: soundFontPathXG.isEmpty
+						? String(localized: "Same as Above")
+						: (soundFontPathXG as NSString).lastPathComponent)
+					Button("Choose XG SoundFont…") { soundFontTarget = .xg; picksSoundFont = true }
+					if !soundFontPathXG.isEmpty {
+						Button("Use the Same SoundFont for XG") { SoundFontAccess.xg.reset() }
 					}
 				} header: {
 					Text("SpessaSynth")
 				} footer: {
-					Text("SF2, SF3, DLS or an sflist, played where it is. Without one, Cog picks a built-in SoundFont for each file.")
+					Text("SF2, SF3, DLS or an sflist, played where it is. Without one, Cog picks a built-in SoundFont for each file. Files written for Yamaha XG play with the XG SoundFont, if you choose one.")
 				}
 			}
 
@@ -139,7 +158,7 @@ struct MIDISettingsView: View {
 		.background {
 			Color.clear.fileImporter(isPresented: $picksSoundFont, allowedContentTypes: Self.soundFontTypes) { result in
 				if case let .success(url) = result {
-					SoundFontAccess.set(url)
+					soundFontTarget.set(url)
 				}
 			}
 		}

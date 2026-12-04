@@ -122,8 +122,10 @@ class PathSuggester: NSWindowController {
 			// Append false name to dodge the directory/fragment trimmer
 			array.append(URL(string: (fileTreePath as NSString).appendingPathComponent("moo.mp3"))!)
 		}
-		if let soundFontPath = defaults.string(forKey: "soundFontPath"), !soundFontPath.isEmpty {
-			array.append(URL(fileURLWithPath: soundFontPath))
+		for key in ["soundFontPath", "soundFontPathXG"] {
+			if let soundFontPath = defaults.string(forKey: key), !soundFontPath.isEmpty {
+				array.append(URL(fileURLWithPath: soundFontPath))
+			}
 		}
 
 		var items: [PathItem] = []

@@ -2368,16 +2368,6 @@
         }
       }
     },
-    "SF2, SF3, DLS or an sflist, played where it is. Without one, Cog picks a built-in SoundFont for each file." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SF2, SF3, DLS o un sflist, que se reproduce donde está. Sin uno, Cog elige un SoundFont integrado para cada archivo."
-          }
-        }
-      }
-    },
     "Shifted" : {
       "localizations" : {
         "es" : {
@@ -2935,6 +2925,56 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usar los SoundFonts integrados"
+          }
+        }
+      }
+    },
+    "XG SoundFont" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SoundFont XG"
+          }
+        }
+      }
+    },
+    "Same as Above" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Igual que arriba"
+          }
+        }
+      }
+    },
+    "Choose XG SoundFont…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir SoundFont XG…"
+          }
+        }
+      }
+    },
+    "Use the Same SoundFont for XG" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar el mismo SoundFont para XG"
+          }
+        }
+      }
+    },
+    "SF2, SF3, DLS or an sflist, played where it is. Without one, Cog picks a built-in SoundFont for each file. Files written for Yamaha XG play with the XG SoundFont, if you choose one." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SF2, SF3, DLS o un sflist, que se reproduce donde está. Sin uno, Cog elige un SoundFont integrado para cada archivo. Los archivos escritos para Yamaha XG se reproducen con el SoundFont XG, si eliges uno."
           }
         }
       }

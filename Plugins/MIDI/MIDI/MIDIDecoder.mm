@@ -51,6 +51,23 @@ static OSType getOSType(const char *in_) {
 	return -1;
 }
 
+// Whether the file addresses a Yamaha XG synthesizer: any XG parameter
+// change, XG System On among them (F0 43 1n 4C …). The library's messages
+// leave out the F0.
+static bool has_xg(const SS_MIDIFile *midi) {
+	for(size_t ti = 0; ti < midi->track_count; ti++) {
+		const SS_MIDITrack *t = &midi->tracks[ti];
+		for(size_t ei = 0; ei < t->event_count; ei++) {
+			const SS_MIDIMessage *msg = &t->events[ei];
+			if(msg->status_byte != 0xf0 || msg->data_length < 4) continue;
+			const uint8_t *data = msg->data;
+			if(data[0] == 0x43 && (data[1] & 0xf0) == 0x10 && data[2] == 0x4c)
+				return true;
+		}
+	}
+	return false;
+}
+
 static double subsong_start_seconds(const SS_MIDIFile *midi, size_t subsong) {
 	if(!midi || midi->format != 2 || subsong == 0) return 0.0;
 	if(subsong >= midi->track_count) return 0.0;
@@ -241,7 +258,16 @@ static double subsong_end_seconds(const SS_MIDIFile *midi, size_t subsong) {
 	else if([flavor isEqualToString:@"xg"])
 		mode = MIDIPlayer::filter_xg;
 
-	globalSoundFontPath = [[NSUserDefaults standardUserDefaults] stringForKey:@"soundFontPath"];
+	// An XG file plays with the XG SoundFont, if one is set, in place of
+	// the general one.
+	NSString *soundFontKey = @"soundFontPath";
+	if(midi_file && has_xg(midi_file)) {
+		NSString *xgPath = [[NSUserDefaults standardUserDefaults] stringForKey:@"soundFontPathXG"];
+		if([xgPath length])
+			soundFontKey = @"soundFontPathXG";
+	}
+
+	globalSoundFontPath = [[NSUserDefaults standardUserDefaults] stringForKey:soundFontKey];
 
 	if(globalSoundFontPath && [globalSoundFontPath length] > 0) {
 		NSURL *sandboxURL = [NSURL fileURLWithPath:[globalSoundFontPath stringByDeletingLastPathComponent]];
@@ -256,7 +282,7 @@ static double subsong_end_seconds(const SS_MIDIFile *midi, size_t subsong) {
 
 	if(![[NSFileManager defaultManager] fileExistsAtPath:globalSoundFontPath]) {
 		globalSoundFontPath = nil;
-		[[NSUserDefaults standardUserDefaults] setValue:globalSoundFontPath forKey:@"soundFontPath"];
+		[[NSUserDefaults standardUserDefaults] setValue:globalSoundFontPath forKey:soundFontKey];
 	}
 
 	NSString *plugin = [[NSUserDefaults standardUserDefaults] stringForKey:@"midiPlugin"];
@@ -293,6 +319,8 @@ static double subsong_end_seconds(const SS_MIDIFile *midi, size_t subsong) {
 			plugin = @"Spessa";
 		}
 	}
+
+	DLog(@"SoundFont: %@ (from %@, XG: %d), file's own: %@", globalSoundFontPath, soundFontKey, midi_file ? (int)has_xg(midi_file) : 0, soundFontPath);
 
 	if((midi_file && midi_file->embedded_soundbank && midi_file->embedded_soundbank_size > 0) ||
 	   [soundFontPath length]) {

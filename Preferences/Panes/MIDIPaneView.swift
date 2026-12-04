@@ -23,6 +23,9 @@ private final class MIDIPrefs: ObservableObject {
     @Published var soundFontPath: String {
         didSet { guard isActive else { return }; UserDefaults.standard.set(soundFontPath.isEmpty ? nil : soundFontPath, forKey: "soundFontPath") }
     }
+    @Published var soundFontPathXG: String {
+        didSet { guard isActive else { return }; UserDefaults.standard.set(soundFontPathXG.isEmpty ? nil : soundFontPathXG, forKey: "soundFontPathXG") }
+    }
     @Published var synthDefaultSeconds: Double {
         didSet { guard isActive else { return }; UserDefaults.standard.set(synthDefaultSeconds, forKey: "synthDefaultSeconds") }
     }
@@ -51,6 +54,7 @@ private final class MIDIPrefs: ObservableObject {
         plugin = d.string(forKey: "midiPlugin") ?? "Spessa"
         flavor = d.string(forKey: "midi.flavor") ?? "default"
         soundFontPath = d.string(forKey: "soundFontPath") ?? ""
+        soundFontPathXG = d.string(forKey: "soundFontPathXG") ?? ""
         synthDefaultSeconds = d.object(forKey: "synthDefaultSeconds") as? Double ?? 150.0
         synthDefaultFadeSeconds = d.object(forKey: "synthDefaultFadeSeconds") as? Double ?? 8.0
         synthDefaultLoopCount = d.object(forKey: "synthDefaultLoopCount") as? Int ?? 2
@@ -184,8 +188,16 @@ struct MIDIPaneView: View {
                         .lineLimit(1)
                         .truncationMode(.middle)
                         .foregroundColor(.secondary)
-                    Button("Choose…") { pickSoundFont() }
+                    Button("Choose…") { pickSoundFont(\.soundFontPath) }
 					Button("Reset") { prefs.soundFontPath = "" }
+                }
+                FormRow("XG SoundFont:") {
+                    Text(prefs.soundFontPathXG.isEmpty ? "Same as above" : URL(fileURLWithPath: prefs.soundFontPathXG).lastPathComponent)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        .foregroundColor(.secondary)
+                    Button("Choose…") { pickSoundFont(\.soundFontPathXG) }
+					Button("Reset") { prefs.soundFontPathXG = "" }
                 }
             } header: {
                 Text("MIDI").bold()
@@ -225,18 +237,19 @@ struct MIDIPaneView: View {
         }
     }
 
-    private func pickSoundFont() {
+    private func pickSoundFont(_ path: ReferenceWritableKeyPath<MIDIPrefs, String>) {
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
         panel.canChooseFiles = true
         panel.isFloatingPanel = true
         panel.allowedContentTypes = ContentTypes.types(forExtensions: ["sf2", "sf2pack", "sflist", "sf3", "sf4", "json", "dls"])
-        if !prefs.soundFontPath.isEmpty {
-            panel.directoryURL = URL(fileURLWithPath: prefs.soundFontPath).deletingLastPathComponent()
+        let current = prefs[keyPath: path].isEmpty ? prefs.soundFontPath : prefs[keyPath: path]
+        if !current.isEmpty {
+            panel.directoryURL = URL(fileURLWithPath: current).deletingLastPathComponent()
         }
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        prefs.soundFontPath = url.path
+        prefs[keyPath: path] = url.path
     }
 
     private func configurePlugin() {
