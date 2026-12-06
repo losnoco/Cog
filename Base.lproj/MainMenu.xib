@@ -1219,11 +1219,11 @@
                     <toolbarItem implicitItemIdentifier="59219EB6-8475-4EE4-97FE-6CA445CFF11E" label="Show Equalizer" paletteLabel="Show Equalizer" image="slider.vertical.3" catalog="system" bordered="YES" sizingBehavior="auto" id="vzT-Gb-aGW">
                         <nil key="toolTip"/>
                         <button key="view" verticalHuggingPriority="750" id="pqI-qS-H6p">
-                            <rect key="frame" x="32" y="14" width="24" height="19"/>
+                            <rect key="frame" x="26" y="14" width="28" height="23"/>
                             <autoresizingMask key="autoresizingMask"/>
-                            <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="slider.vertical.3" catalog="system" imagePosition="only" alignment="center" controlSize="small" borderStyle="border" imageScaling="proportionallyUpOrDown" inset="2" id="pyB-k5-6Ls">
+                            <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="slider.vertical.3" catalog="system" imagePosition="only" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="pyB-k5-6Ls">
                                 <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                <font key="font" metaFont="smallSystem"/>
+                                <font key="font" metaFont="system"/>
                             </buttonCell>
                             <connections>
                                 <action selector="toggleWindow:" target="dJ9-b3-BFu" id="Vzd-iT-4dO"/>
@@ -1533,11 +1533,11 @@
                     <toolbarItem implicitItemIdentifier="1A6385ED-7F2D-4752-8113-C8693E5DDC1C" label="Show Equalizer" paletteLabel="Show Equalizer" image="slider.vertical.3" catalog="system" bordered="YES" sizingBehavior="auto" id="ZOn-sB-FR3">
                         <nil key="toolTip"/>
                         <button key="view" verticalHuggingPriority="750" id="pbi-yj-rqU">
-                            <rect key="frame" x="32" y="14" width="24" height="19"/>
+                            <rect key="frame" x="26" y="14" width="28" height="23"/>
                             <autoresizingMask key="autoresizingMask"/>
-                            <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="slider.vertical.3" catalog="system" imagePosition="only" alignment="center" controlSize="small" borderStyle="border" imageScaling="proportionallyUpOrDown" inset="2" id="SX9-eB-f6f">
+                            <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="slider.vertical.3" catalog="system" imagePosition="only" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="SX9-eB-f6f">
                                 <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                <font key="font" metaFont="smallSystem"/>
+                                <font key="font" metaFont="system"/>
                             </buttonCell>
                             <connections>
                                 <action selector="toggleWindow:" target="dJ9-b3-BFu" id="oEn-0F-9dV"/>
