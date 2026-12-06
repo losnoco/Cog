@@ -1760,6 +1760,17 @@
         }
       }
     },
+    "No tags" : {
+      "comment" : "Shown in the Info screen's raw tags when a track has none.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin etiquetas"
+          }
+        }
+      }
+    },
     "None" : {
       "localizations" : {
         "es" : {
@@ -2426,6 +2437,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar playlist anterior"
+          }
+        }
+      }
+    },
+    "Show raw tags" : {
+      "comment" : "Toggle on the Info screen that lists every tag under its own name.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar etiquetas sin procesar"
           }
         }
       }

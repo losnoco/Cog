@@ -21,6 +21,8 @@ struct InfoView: View {
 	var showsArtwork = true
 	@Environment(\.dismiss) private var dismiss
 	@State private var artwork: UIImage?
+	/// The macOS inspector's setting, under its name.
+	@AppStorage("infoInspectorShowsRawTags") private var showsRawTags = false
 
 	enum Presentation {
 		/// In a sheet of its own, with a Done button.
@@ -63,16 +65,28 @@ struct InfoView: View {
 					.listRowBackground(Color.clear)
 			}
 			Section {
-				row("Album Artist", entry.albumartist)
-				row("Artist", entry.artist)
-				row("Composer", entry.composer)
-				row("Album", entry.album)
-				row("Title", entry.title)
-				row("Track", entry.trackText)
-				row("Length", entry.metadataLoaded ? formatTime(entry.length.doubleValue) : nil,
-				    detail: entry.metadataLoaded ? Self.preciseTime(entry.length.doubleValue) : nil)
-				row("Date", entry.date)
-				row("Genre", entry.genre)
+				Toggle("Show raw tags", isOn: $showsRawTags)
+					.listRowBackground(rows)
+			}
+			if showsRawTags {
+				Section {
+					rawTagRows
+				}
+				Section {
+					lengthRow
+				}
+			} else {
+				Section {
+					row("Album Artist", entry.albumartist)
+					row("Artist", entry.artist)
+					row("Composer", entry.composer)
+					row("Album", entry.album)
+					row("Title", entry.title)
+					row("Track", entry.trackText)
+					lengthRow
+					row("Date", entry.date)
+					row("Genre", entry.genre)
+				}
 			}
 			Section {
 				row("Filename", entry.filenameFragment)
@@ -88,7 +102,7 @@ struct InfoView: View {
 				row("ReplayGain", gainCorrection, detail: gainInfo)
 				row("Play Count", playCount.count, detail: playCount.info)
 			}
-			if let comment = entry.comment, !comment.isEmpty {
+			if !showsRawTags, let comment = entry.comment, !comment.isEmpty {
 				Section("Comment") {
 					Text(comment)
 						.textSelection(.enabled)
@@ -104,6 +118,47 @@ struct InfoView: View {
 			guard showsArtwork, presentation != .card else { return }
 			artwork = await ArtworkCache.shared.image(for: entry, pixels: 640)
 		}
+	}
+
+	private var lengthRow: some View {
+		row("Length", entry.metadataLoaded ? formatTime(entry.length.doubleValue) : nil,
+		    detail: entry.metadataLoaded ? Self.preciseTime(entry.length.doubleValue) : nil)
+	}
+
+	/// One row per tag the entry holds, under the name its reader gave it,
+	/// which the named fields fold together or leave out; as the macOS
+	/// inspector's raw tags. The name goes above the value, since either
+	/// can be long.
+	@ViewBuilder
+	private var rawTagRows: some View {
+		let tags = rawTags
+		if tags.isEmpty {
+			Text("No tags")
+				.foregroundStyle(.secondary)
+				.listRowBackground(rows)
+		} else {
+			ForEach(tags, id: \.name) { tag in
+				VStack(alignment: .leading, spacing: 2) {
+					Text(verbatim: tag.name)
+						.font(.caption)
+						.foregroundStyle(.secondary)
+					Text(verbatim: tag.value)
+						// Lyrics, say, would fill the screen.
+						.lineLimit(8)
+				}
+				.textSelection(.enabled)
+				.listRowBackground(rows)
+			}
+		}
+	}
+
+	private var rawTags: [(name: String, value: String)] {
+		guard let blob = entry.metadataBlob as? [String: Any] else { return [] }
+		return blob.map { key, value in
+			let values = (value as? [Any])?.map { "\($0)" } ?? ["\(value)"]
+			return (name: PlaylistEntry.metaTag(forKey: key), value: values.joined(separator: ", "))
+		}
+		.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
 	}
 
 	/// A label and its value, left out when there is no value.
