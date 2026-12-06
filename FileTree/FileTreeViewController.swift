@@ -14,7 +14,11 @@ class FileTreeViewController: NSViewController, NSMenuItemValidation {
 	@IBOutlet var playbackController: PlaybackController?
 	@IBOutlet var fileTreeOutlineView: FileTreeOutlineView?
 
-	private var appliedSafeAreaTopInset: CGFloat = 0
+	// Each control's distance below the titlebar inset, as the xib frames it
+	// (a 400-point-tall view, the scroll view already carved out for the search
+	// field). Captured at load, before any layout pass moves the frames, so
+	// re-anchoring never compounds an earlier shift.
+	private var topGaps: [ObjectIdentifier: CGFloat] = [:]
 
 	override init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
 		super.init(nibName: nibNameOrNil, bundle: nibBundleOrNil)
@@ -32,12 +36,17 @@ class FileTreeViewController: NSViewController, NSMenuItemValidation {
 	override func viewDidLoad() {
 		super.viewDidLoad()
 		fileTreeOutlineView?.style = .sourceList
+		for subview in view.subviews where subview.autoresizingMask.contains(.minYMargin) || subview.autoresizingMask.contains(.height) {
+			topGaps[ObjectIdentifier(subview)] = 400 - subview.frame.maxY
+		}
 	}
 
 	// The view is laid out with autoresizing masks, so when the sidebar extends
-	// into the titlebar (full-height layout) the top controls must be shifted
-	// down below the titlebar and toolbar manually. The inset changes when the
-	// toolbar style is toggled at runtime, hence the delta-based adjustment.
+	// into the titlebar (full-height layout) the top controls must keep below
+	// the titlebar and toolbar manually. Anchor them to the view's top edge
+	// instead of shifting by deltas: on macOS 12 the first layout pass runs
+	// while the view is still at its collapsed height, and a delta applied
+	// there drives the scroll view's height negative, where it stays.
 	//
 	// Derive the inset from the window's content layout rect, not the view's
 	// safe-area top inset: in the expanded toolbar style the safe area reports
@@ -47,19 +56,21 @@ class FileTreeViewController: NSViewController, NSMenuItemValidation {
 	override func viewWillLayout() {
 		super.viewWillLayout()
 
+		guard view.window != nil else { return }
+		let height = view.bounds.height
+		guard height > 0 else { return }
+
 		let topInset = view.window.map { $0.frame.height - $0.contentLayoutRect.height } ?? view.safeAreaInsets.top
-		let delta = topInset - appliedSafeAreaTopInset
-		if delta != 0 {
-			for subview in view.subviews {
-				var frame = subview.frame
-				if subview.autoresizingMask.contains(.height) {
-					frame.size.height -= delta
-				} else {
-					frame.origin.y -= delta
-				}
-				subview.frame = frame
+		for subview in view.subviews {
+			guard let gap = topGaps[ObjectIdentifier(subview)] else { continue }
+			var frame = subview.frame
+			if subview.autoresizingMask.contains(.height) {
+				frame.origin.y = 0
+				frame.size.height = height - topInset - gap
+			} else {
+				frame.origin.y = height - topInset - gap - frame.height
 			}
-			appliedSafeAreaTopInset = topInset
+			subview.frame = frame
 		}
 	}
 
