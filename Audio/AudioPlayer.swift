@@ -24,7 +24,7 @@ public class AudioPlayer: NSObject, PlaybackEngineHost {
 
 	private var previousUserInfo: Any? // Track currently last heard track for play counts
 
-	private var delegateObj: AnyObject?
+	private var delegateObj: AudioPlayerDelegate?
 
 	private var engine: PlaybackEngine?
 
@@ -41,8 +41,11 @@ public class AudioPlayer: NSObject, PlaybackEngineHost {
 		PlaybackEngine.recoverAbandonedExclusiveOutput()
 	}
 
-	@objc public func setDelegate(_ d: Any?) {
-		delegateObj = d as AnyObject?
+	// Typed, so that a delegate that only implements the methods, without
+	// declaring the protocol, does not compile; cast from Any it would be
+	// dropped, and hear nothing.
+	@objc public func setDelegate(_ d: AudioPlayerDelegate?) {
+		delegateObj = d
 	}
 
 	@objc public func delegate() -> Any? {
@@ -52,7 +55,7 @@ public class AudioPlayer: NSObject, PlaybackEngineHost {
 	// Dispatch a delegate message on the main thread, running immediately when
 	// already there (as performSelectorOnMainThread:waitUntilDone: does).
 	private func sendDelegate(_ wait: Bool, _ block: @escaping (AudioPlayerDelegate) -> Void) {
-		guard let d = delegateObj as? AudioPlayerDelegate else { return }
+		guard let d = delegateObj else { return }
 		if Thread.isMainThread {
 			block(d)
 		} else if wait {

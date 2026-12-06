@@ -8,6 +8,7 @@
 //
 
 import AppKit
+import AudioUnit
 import CogAudio
 import Combine
 
@@ -169,7 +170,7 @@ final class PreviewPlayer: NSObject, ObservableObject {
 
 /// AudioPlayer calls these on the main thread, every one of them, waiting
 /// for willEndStream's answer (setNextStream) before it goes on.
-extension PreviewPlayer {
+extension PreviewPlayer: @preconcurrency AudioPlayerDelegate {
 	@objc func audioPlayer(_ player: AudioPlayer, willEndStream userInfo: Any?) {
 		// One file, played once.
 		player.setNextStream(nil)
@@ -213,6 +214,6 @@ extension PreviewPlayer {
 	@objc func audioPlayer(_ player: AudioPlayer, updatePosition userInfo: Any?) {}
 	@objc func audioPlayer(_ player: AudioPlayer, reportPlayCountForTrack userInfo: Any?) {}
 	@objc func audioPlayer(_ player: AudioPlayer, reportScrobbleForTrack userInfo: Any?) {}
-	@objc func audioPlayer(_ player: AudioPlayer, displayEqualizer equalizer: OpaquePointer?) {}
-	@objc func audioPlayer(_ player: AudioPlayer, removeEqualizer equalizer: OpaquePointer?) {}
+	@objc func audioPlayer(_ player: AudioPlayer, displayEqualizer equalizer: AudioUnit?) {}
+	@objc func audioPlayer(_ player: AudioPlayer, removeEqualizer equalizer: AudioUnit?) {}
 }

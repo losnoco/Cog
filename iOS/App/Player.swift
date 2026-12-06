@@ -394,7 +394,7 @@ final class Player: NSObject, ObservableObject {
 
 /// AudioPlayer calls these on the main thread, waiting for willEndStream's
 /// answer (setNextStream) before it goes on.
-extension Player {
+extension Player: @preconcurrency AudioPlayerDelegate {
 	@objc func audioPlayer(_ player: AudioPlayer, willEndStream userInfo: Any?) {
 		MainActor.assumeIsolated {
 			let entry = userInfo as? PlaylistEntry
