@@ -19,13 +19,16 @@ final class MemoryTrackDecoder: NSObject, CogDecoder {
 	let rate: Double
 	let channels: Int
 	let seekable: Bool
+	/// How many frames a chunk holds, as a plugin's own block size does.
+	let chunkFrames: Int
 	private var position = 0
 
-	init(samples: [Float], rate: Double, channels: Int, seekable: Bool) {
+	init(samples: [Float], rate: Double, channels: Int, seekable: Bool, chunkFrames: Int = 1777) {
 		self.samples = samples
 		self.rate = rate
 		self.channels = channels
 		self.seekable = seekable
+		self.chunkFrames = chunkFrames
 	}
 
 	var frameCount: Int { samples.count / channels }
@@ -45,7 +48,7 @@ final class MemoryTrackDecoder: NSObject, CogDecoder {
 	func readAudio() -> AudioChunk! {
 		let chunk = AudioChunk()
 		guard position < frameCount else { return chunk }
-		let count = min(1777, frameCount - position)
+		let count = min(chunkFrames, frameCount - position)
 		let bytesPerFrame = UInt32(4 * channels)
 		chunk.format = AudioStreamBasicDescription(mSampleRate: rate, mFormatID: kAudioFormatLinearPCM, mFormatFlags: kAudioFormatFlagsNativeFloatPacked,
 		                                           mBytesPerPacket: bytesPerFrame, mFramesPerPacket: 1, mBytesPerFrame: bytesPerFrame,
@@ -180,9 +183,9 @@ final class TrackReaderTests: XCTestCase {
 #if canImport(MusicUnderstanding)
 @available(macOS 27, iOS 27, *)
 final class TrackAnalyzerTests: XCTestCase {
-	private func analyze(_ samples: [Float], rate: Double, channels: Int, types: Set<AnalysisType> = TrackAnalyzer.allTypes) async -> TrackAnalysis? {
+	private func analyze(_ samples: [Float], rate: Double, channels: Int, chunkFrames: Int = 1777, types: Set<AnalysisType> = TrackAnalyzer.allTypes) async -> TrackAnalysis? {
 		let analyzer = TrackAnalyzer(url: URL(fileURLWithPath: "/tmp/memory.wav"), opener: { url in
-			TrackReader(url: url, source: nil, decoder: MemoryTrackDecoder(samples: samples, rate: rate, channels: channels, seekable: false))
+			TrackReader(url: url, source: nil, decoder: MemoryTrackDecoder(samples: samples, rate: rate, channels: channels, seekable: false, chunkFrames: chunkFrames))
 		})
 		return await analyzer.analyze(for: types)
 	}
@@ -198,6 +201,16 @@ final class TrackAnalyzerTests: XCTestCase {
 		XCTAssertEqual(loudness, -20, accuracy: 0.5)
 		XCTAssertEqual(try XCTUnwrap(analysis.replayGain), 2, accuracy: 0.5)
 		XCTAssertEqual(analysis.duration, 20, accuracy: 0.01)
+	}
+
+	/// A GSF track: 32.768 kHz, in the 1024-frame blocks its decoder hands
+	/// over. The session's own converter spun forever on these, so the feed
+	/// resamples to the models' rate and fills whole buffers.
+	func testATrackAtAGSFRateFinishes() async throws {
+		let samples = TestSignal.beat(seconds: 200, rate: 32768, bpm: 120)
+		let analysis = try await XCTUnwrapAsync(await analyze(samples, rate: 32768, channels: 2, chunkFrames: 1024))
+		XCTAssertEqual(analysis.duration, 200, accuracy: 0.05)
+		XCTAssertNotNil(analysis.beatsPerMinute)
 	}
 
 	func testTempoOfAPlainBeat() async throws {

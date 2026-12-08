@@ -76,6 +76,16 @@ final class TrackAnalysisFeed: @unchecked Sendable {
 	/// Decoding is not real-time work: utility, so playback is never starved.
 	static let queue = SerialQueue(label: "org.cogx.cog.analysis", qos: .utility)
 
+	/// The rate the models take. The session resamples to it itself, but its
+	/// converter can spin forever on the way — a GSF track at 32.768 kHz,
+	/// read in the 1024-frame blocks its decoder hands over, never finishes
+	/// — so the feed resamples here, with soxr, and the session is given
+	/// audio at the rate it wants.
+	static let modelRate: Double = 24000
+	/// Every buffer but the last is this many frames: a run of tiny buffers
+	/// spins the session's converter the same way.
+	static let bufferFrames = 4096
+
 	struct Buffers: AsyncSequence {
 		typealias Element = AVReadOnlyAudioPCMBuffer
 		typealias Failure = Never
@@ -105,14 +115,20 @@ final class TrackAnalysisFeed: @unchecked Sendable {
 	private let reader: TrackReader
 	private var state = State.reading
 	private var format: AVAudioFormat?
+	private var inputRate = 0.0
+	private var channels = 1
 	private var downmix: DownmixProcessor?
 	private var downmixInput: (rate: Double, channels: Int)?
+	private var resampler: soxr_t?
+	private var ratio = 1.0
 	private var interleaved: [Float] = []
+	/// Resampled audio, interleaved, waiting to fill a buffer.
+	private var staging: [Float] = []
 	private var frames = 0.0
 	private let lock = NSLock()
 	private var cancelled = false
-	/// The track's length at the blocks' rate, once the first is read; 0 if
-	/// unknown, when the limit on reading stands in for it.
+	/// The track's length in the buffers' frames, once the first block is
+	/// read; 0 if unknown, when the limit on reading stands in for it.
 	private var expectedFrames = 0.0
 	private let progress: @Sendable (Double) -> Void
 	private var lastReport = Date.distantPast
@@ -140,8 +156,12 @@ final class TrackAnalysisFeed: @unchecked Sendable {
 	func finish() async -> Double? {
 		await Self.queue.run { [self] in
 			reader.close()
-			guard state == .finished, !isCancelled, let format, frames > 0 else { return nil }
-			return frames / format.sampleRate
+			if let resampler {
+				soxr_delete(resampler)
+				self.resampler = nil
+			}
+			guard state == .finished, !isCancelled, frames > 0 else { return nil }
+			return frames / Self.modelRate
 		}
 	}
 
@@ -149,67 +169,74 @@ final class TrackAnalysisFeed: @unchecked Sendable {
 	/// cancelled.
 	func produce() -> AVReadOnlyAudioPCMBuffer? {
 		guard state == .reading else { return nil }
-		var buffer: AVAudioPCMBuffer?
-		while buffer == nil, state == .reading {
+		while staging.count < Self.bufferFrames * channels, state == .reading {
 			if isCancelled {
 				state = .failed
 				break
 			}
 			let step = reader.read { block in
 				if expectedFrames == 0 {
-					expectedFrames = block.totalFrames > 0 ? block.totalFrames : reader.unknownLengthLimit * block.rate
+					let total = block.totalFrames > 0 ? block.totalFrames : reader.unknownLengthLimit * block.rate
+					expectedFrames = total * Self.modelRate / block.rate
 				}
-				buffer = convert(block)
+				convert(block)
 			}
 			switch step {
 			case .block: break
-			case .reachedEnd, .ended: state = state == .failed ? .failed : .finished
+			case .reachedEnd, .ended:
+				flush()
+				state = state == .failed ? .failed : .finished
 			}
 		}
-		guard let buffer else {
+		let count = min(Self.bufferFrames, staging.count / channels)
+		guard count > 0, let format,
+		      let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(count)),
+		      let output = buffer.floatChannelData else {
 			progress(1)
 			return nil
 		}
-		frames += Double(buffer.frameLength)
+		buffer.frameLength = AVAudioFrameCount(count)
+		staging.withUnsafeBufferPointer { source in
+			for channel in 0..<channels {
+				let destination = output[channel]
+				for frame in 0..<count {
+					destination[frame] = source[frame * channels + channel]
+				}
+			}
+		}
+		staging.removeFirst(count * channels)
+		frames += Double(count)
 		let now = Date()
 		if now.timeIntervalSince(lastReport) >= Self.reportInterval, expectedFrames > 0 {
 			lastReport = now
 			progress(min(1, frames / expectedFrames))
 		}
+		if staging.isEmpty, state != .reading { progress(1) }
 		return AVReadOnlyAudioPCMBuffer(unsafeRetaining: buffer)
 	}
 
-	/// The block as non-interleaved float, in mono or stereo: whatever the
-	/// track holds beyond its front pair adds nothing to tempo, key or
-	/// structure. The session's format is fixed by the first block; a track
-	/// whose rate changes partway (a chained stream) is not analyzed.
-	private func convert(_ block: TrackReader.Block) -> AVAudioPCMBuffer? {
-		guard block.counted > 0 else { return nil }
+	/// The block as non-interleaved float at the models' rate, in mono or
+	/// stereo: whatever the track holds beyond its front pair adds nothing
+	/// to tempo, key or structure. The session's format is fixed by the
+	/// first block; a track whose rate changes partway (a chained stream)
+	/// is not analyzed.
+	private func convert(_ block: TrackReader.Block) {
+		guard block.counted > 0 else { return }
 		if format == nil {
-			format = AVAudioFormat(standardFormatWithSampleRate: block.rate, channels: block.channels == 1 ? 1 : 2)
+			inputRate = block.rate
+			channels = block.channels == 1 ? 1 : 2
+			format = AVAudioFormat(standardFormatWithSampleRate: Self.modelRate, channels: AVAudioChannelCount(channels))
+			configureResampler(for: block.rate)
 		}
-		guard let format, format.sampleRate == block.rate else {
+		guard block.rate == inputRate else {
 			NSLog("Not analyzing %@: its sample rate changes", reader.url.absoluteString)
 			state = .failed
-			return nil
+			return
 		}
-		let channels = Int(format.channelCount)
 		let frames = block.counted
-		guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(frames)),
-		      let output = buffer.floatChannelData else { return nil }
-		buffer.frameLength = AVAudioFrameCount(frames)
-
-		func deinterleave(_ source: UnsafeBufferPointer<Float>) {
-			for channel in 0..<channels {
-				let destination = output[channel]
-				for frame in 0..<frames {
-					destination[frame] = source[frame * channels + channel]
-				}
-			}
-		}
 		guard block.channels != channels else {
-			deinterleave(block.samples)
-			return buffer
+			resample(block.samples, count: frames)
+			return
 		}
 		if downmix == nil || downmixInput.map({ $0.rate != block.rate || $0.channels != block.channels }) ?? true {
 			downmix = DownmixProcessor(inputFormat: TrackReader.floatFormat(rate: block.rate, channels: block.channels), inputConfig: block.channelConfig,
@@ -222,9 +249,63 @@ final class TrackAnalysisFeed: @unchecked Sendable {
 		}
 		interleaved.withUnsafeMutableBufferPointer { mixed in
 			downmix?.process(block.samples.baseAddress!, frameCount: frames, output: mixed.baseAddress!)
-			deinterleave(UnsafeBufferPointer(mixed))
+			resample(UnsafeBufferPointer(mixed), count: frames)
 		}
-		return buffer
+	}
+
+	private func configureResampler(for rate: Double) {
+		guard rate != Self.modelRate else { return }
+		ratio = Self.modelRate / rate
+		var error: soxr_error_t?
+		var ioSpec = soxr_io_spec(SOXR_FLOAT32_I, SOXR_FLOAT32_I)
+		var qualitySpec = soxr_quality_spec(UInt(SOXR_HQ), 0)
+		var runtimeSpec = soxr_runtime_spec(0)
+		resampler = soxr_create(rate, Self.modelRate, UInt32(channels), &error, &ioSpec, &qualitySpec, &runtimeSpec)
+		if error != nil {
+			resampler = nil
+			state = .failed
+		}
+	}
+
+	private func resample(_ input: UnsafeBufferPointer<Float>, count: Int) {
+		let channels = channels
+		guard let resampler else {
+			staging.append(contentsOf: input.prefix(count * channels))
+			return
+		}
+		var offset = 0
+		while offset < count {
+			let remaining = count - offset
+			let capacity = Int((Double(remaining) * ratio).rounded(.up)) + Int(soxr_delay(resampler).rounded(.up)) + 64
+			let start = staging.count
+			staging.append(contentsOf: repeatElement(0, count: capacity * channels))
+			var inputDone = 0
+			var outputDone = 0
+			staging.withUnsafeMutableBufferPointer { output in
+				_ = soxr_process(resampler, input.baseAddress! + offset * channels, remaining, &inputDone, output.baseAddress! + start, capacity, &outputDone)
+			}
+			staging.removeLast((capacity - outputDone) * channels)
+			offset += inputDone
+			if inputDone == 0 && outputDone == 0 { break }
+		}
+	}
+
+	/// What the resampler still holds once the track has been read whole.
+	private func flush() {
+		guard let resampler else { return }
+		let channels = channels
+		while true {
+			let capacity = max(1024, Int(soxr_delay(resampler).rounded(.up)) + 64)
+			let start = staging.count
+			staging.append(contentsOf: repeatElement(0, count: capacity * channels))
+			var inputDone = 0
+			var outputDone = 0
+			staging.withUnsafeMutableBufferPointer { output in
+				_ = soxr_process(resampler, nil, 0, &inputDone, output.baseAddress! + start, capacity, &outputDone)
+			}
+			staging.removeLast((capacity - outputDone) * channels)
+			if outputDone == 0 { break }
+		}
 	}
 }
 
