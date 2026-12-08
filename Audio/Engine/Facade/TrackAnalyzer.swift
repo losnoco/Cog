@@ -35,20 +35,21 @@ public final class TrackAnalyzer: @unchecked Sendable {
 		self.opener = opener
 	}
 
-	/// Analyzes the whole track. Nil if it could not be read, or the task
-	/// was cancelled.
-	public func analyze(for types: Set<AnalysisType> = TrackAnalyzer.allTypes) async -> TrackAnalysis? {
-		await TrackAnalysisGate.shared.run {
-			await self.run(types)
-		}
+	/// Analyzes the whole track, reporting how much of it has gone to the
+	/// models so far (0 to 1, a few times a second, on the analysis queue).
+	/// Nil if it could not be read, or the task was cancelled. Runs at once:
+	/// `TrackAnalysisCache` keeps analyses to one at a time.
+	public func analyze(for types: Set<AnalysisType> = TrackAnalyzer.allTypes,
+	                    progress: @escaping @Sendable (Double) -> Void = { _ in }) async -> TrackAnalysis? {
+		await run(types, progress: progress)
 	}
 
 	public static let allTypes: Set<AnalysisType> = [.rhythm, .key, .loudness, .pace, .structure, .instrumentActivity]
 
-	private func run(_ types: Set<AnalysisType>) async -> TrackAnalysis? {
+	private func run(_ types: Set<AnalysisType>, progress: @escaping @Sendable (Double) -> Void) async -> TrackAnalysis? {
 		guard !Task.isCancelled, let reader = await TrackAnalysisFeed.queue.run({ self.opener(self.url) }) else { return nil }
 		reader.unknownLengthLimit = Self.unknownLengthLimit
-		let feed = TrackAnalysisFeed(reader: reader)
+		let feed = TrackAnalysisFeed(reader: reader, progress: progress)
 		let session = MusicUnderstandingSession(audioProvider: TrackAnalysisFeed.Buffers(feed: feed))
 		do {
 			let result = try await withTaskCancellationHandler {
@@ -110,9 +111,16 @@ final class TrackAnalysisFeed: @unchecked Sendable {
 	private var frames = 0.0
 	private let lock = NSLock()
 	private var cancelled = false
+	/// The track's length at the blocks' rate, once the first is read; 0 if
+	/// unknown, when the limit on reading stands in for it.
+	private var expectedFrames = 0.0
+	private let progress: @Sendable (Double) -> Void
+	private var lastReport = Date.distantPast
+	private static let reportInterval: TimeInterval = 0.25
 
-	init(reader: TrackReader) {
+	init(reader: TrackReader, progress: @escaping @Sendable (Double) -> Void) {
 		self.reader = reader
+		self.progress = progress
 	}
 
 	func cancel() {
@@ -148,6 +156,9 @@ final class TrackAnalysisFeed: @unchecked Sendable {
 				break
 			}
 			let step = reader.read { block in
+				if expectedFrames == 0 {
+					expectedFrames = block.totalFrames > 0 ? block.totalFrames : reader.unknownLengthLimit * block.rate
+				}
 				buffer = convert(block)
 			}
 			switch step {
@@ -155,8 +166,16 @@ final class TrackAnalysisFeed: @unchecked Sendable {
 			case .reachedEnd, .ended: state = state == .failed ? .failed : .finished
 			}
 		}
-		guard let buffer else { return nil }
+		guard let buffer else {
+			progress(1)
+			return nil
+		}
 		frames += Double(buffer.frameLength)
+		let now = Date()
+		if now.timeIntervalSince(lastReport) >= Self.reportInterval, expectedFrames > 0 {
+			lastReport = now
+			progress(min(1, frames / expectedFrames))
+		}
 		return AVReadOnlyAudioPCMBuffer(unsafeRetaining: buffer)
 	}
 
@@ -210,28 +229,44 @@ final class TrackAnalysisFeed: @unchecked Sendable {
 }
 
 /// Lets one analysis run at a time: each is a whole track of decoding and
-/// inference, and the next waits rather than competing with the first.
+/// inference, and the next waits rather than competing with the first. A
+/// wait is given up when its task is cancelled.
 @available(macOS 27, iOS 27, *)
 actor TrackAnalysisGate {
 	static let shared = TrackAnalysisGate()
 
 	private var busy = false
-	private var waiting: [CheckedContinuation<Void, Never>] = []
+	private var waiting: [(id: UUID, continuation: CheckedContinuation<Bool, Never>)] = []
 
-	func run<T: Sendable>(_ body: @Sendable () async -> T) async -> T {
-		if busy {
-			await withCheckedContinuation { waiting.append($0) }
-		} else {
+	/// True once it is this caller's turn, which ends with `leave()`; false
+	/// if the task was cancelled first.
+	func enter() async -> Bool {
+		guard !Task.isCancelled else { return false }
+		guard busy else {
 			busy = true
+			return true
 		}
-		defer {
-			if waiting.isEmpty {
-				busy = false
-			} else {
-				waiting.removeFirst().resume()
+		let id = UUID()
+		return await withTaskCancellationHandler {
+			await withCheckedContinuation { continuation in
+				waiting.append((id, continuation))
 			}
+		} onCancel: {
+			Task { await self.giveUp(id) }
 		}
-		return await body()
+	}
+
+	func leave() {
+		if waiting.isEmpty {
+			busy = false
+		} else {
+			waiting.removeFirst().continuation.resume(returning: true)
+		}
+	}
+
+	private func giveUp(_ id: UUID) {
+		guard let index = waiting.firstIndex(where: { $0.id == id }) else { return }
+		waiting.remove(at: index).continuation.resume(returning: false)
 	}
 }
 #endif

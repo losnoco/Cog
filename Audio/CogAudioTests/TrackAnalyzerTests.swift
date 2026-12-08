@@ -205,7 +205,10 @@ final class TrackAnalyzerTests: XCTestCase {
 		let analysis = try await XCTUnwrapAsync(await analyze(samples, rate: 44100, channels: 2, types: [.rhythm]))
 		let bpm = try XCTUnwrap(analysis.beatsPerMinute)
 		XCTAssertEqual(bpm, 120, accuracy: 2)
-		XCTAssertGreaterThan(analysis.result.rhythm?.beats.count ?? 0, 50)
+		XCTAssertGreaterThan(analysis.beats.values.count, 50)
+		// Two seconds a beat apart, near enough.
+		let beats = analysis.beats.values
+		XCTAssertEqual(Double(beats[beats.count / 2] - beats[beats.count / 2 - 1]), 0.5, accuracy: 0.03)
 	}
 
 	/// Surround at a high rate is folded to stereo and analyzed as is.
@@ -223,6 +226,7 @@ final class TrackAnalyzerTests: XCTestCase {
 			let key = try XCTUnwrap(analysis.key, "\(channels) channels")
 			XCTAssertEqual(key.tonic, .c, "\(channels) channels")
 			XCTAssertEqual(key.mode, .major, "\(channels) channels")
+			XCTAssertEqual(analysis.keyName, TrackAnalysis.KeyName(letter: "C", accidental: "", isMinor: false))
 		}
 	}
 
@@ -231,12 +235,16 @@ final class TrackAnalyzerTests: XCTestCase {
 		let chords = TestSignal.chords(seconds: 32, rate: 44100, channels: 1)
 		let mono = chords.indices.map { beat[$0 * 2] + chords[$0] }
 		let analysis = try await XCTUnwrapAsync(await analyze(mono, rate: 44100, channels: 1))
-		XCTAssertNotNil(analysis.result.rhythm)
-		XCTAssertNotNil(analysis.result.key)
-		XCTAssertNotNil(analysis.result.loudness)
-		XCTAssertNotNil(analysis.result.pace)
-		XCTAssertNotNil(analysis.result.structure)
-		XCTAssertNotNil(analysis.result.instrumentActivity)
+		XCTAssertNotNil(analysis.beatsPerMinute)
+		XCTAssertFalse(analysis.keys.isEmpty)
+		XCTAssertNotNil(analysis.integratedLoudness)
+		XCTAssertFalse(analysis.shortTermLoudness.values.isEmpty)
+		XCTAssertEqual(analysis.shortTermTimes.values.count, analysis.shortTermLoudness.values.count)
+		XCTAssertFalse(analysis.pace.isEmpty)
+		XCTAssertFalse(analysis.sections.isEmpty)
+		XCTAssertEqual(analysis.activity(of: .drum).count, Int((analysis.duration * TrackAnalysis.activityRate).rounded(.up)))
+		// Nobody sings over a synthesized beat.
+		XCTAssertEqual(analysis.hasVocals, false)
 	}
 
 	/// What is kept on disk reads back the same.
@@ -245,11 +253,69 @@ final class TrackAnalyzerTests: XCTestCase {
 		let analysis = try await XCTUnwrapAsync(await analyze(samples, rate: 44100, channels: 2))
 		let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension("analysis")
 		defer { try? FileManager.default.removeItem(at: file) }
+		// What shows the space analyses take hears of it.
+		let told = expectation(forNotification: TrackAnalysisSettings.keptAnalysesDidChangeNotification, object: nil)
 		TrackAnalysisCache.write(analysis, to: file)
+		await fulfillment(of: [told], timeout: 5)
 		let read = try XCTUnwrap(TrackAnalysisCache.read(file))
 		XCTAssertEqual(read.beatsPerMinute, analysis.beatsPerMinute)
-		XCTAssertEqual(read.result.rhythm?.beats, analysis.result.rhythm?.beats)
+		XCTAssertEqual(read.beats, analysis.beats)
+		XCTAssertEqual(read.keys, analysis.keys)
+		XCTAssertEqual(read.sections, analysis.sections)
+		XCTAssertEqual(read.activity(of: .bass), analysis.activity(of: .bass))
 		XCTAssertEqual(read.duration, analysis.duration)
+	}
+
+	/// Kept small: the framework's own encoding ran to megabytes a track.
+	func testAKeptAnalysisIsSmall() async throws {
+		let samples = TestSignal.beat(seconds: 300, rate: 44100, bpm: 128)
+		let analysis = try await XCTUnwrapAsync(await analyze(samples, rate: 44100, channels: 2))
+		let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension("analysis")
+		defer { try? FileManager.default.removeItem(at: file) }
+		TrackAnalysisCache.write(analysis, to: file)
+		let size = try XCTUnwrap(try file.resourceValues(forKeys: [.fileSizeKey]).fileSize)
+		XCTAssertLessThan(size, 64 * 1024, "five minutes kept in \(size) bytes")
+	}
+
+	/// Looking away from a track mid-analysis does not lose the analysis:
+	/// it runs to the end and is kept.
+	func testAnAnalysisBegunIsKeptWhenItsCallerGoesAway() async throws {
+		let defaults = UserDefaults.standard
+		let before = defaults.object(forKey: TrackAnalysisSettings.enabledKey)
+		defer { defaults.set(before, forKey: TrackAnalysisSettings.enabledKey) }
+		defaults.set(true, forKey: TrackAnalysisSettings.enabledKey)
+
+		let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension("wav")
+		try Data([0]).write(to: file)
+		defer { try? FileManager.default.removeItem(at: file) }
+		let samples = TestSignal.beat(seconds: 60, rate: 44100, bpm: 120)
+		let opened = Counter()
+		let analyzer = TrackAnalyzer(url: file, opener: { url in
+			opened.increment()
+			return TrackReader(url: url, source: nil, decoder: MemoryTrackDecoder(samples: samples, rate: 44100, channels: 2, seekable: false))
+		})
+
+		let started = expectation(description: "progress")
+		started.assertForOverFulfill = false
+		let observer = NotificationCenter.default.addObserver(forName: TrackAnalysisSettings.progressNotification, object: nil, queue: .main) { note in
+			if note.userInfo?[TrackAnalysisSettings.urlKey] as? URL == file { started.fulfill() }
+		}
+		defer { NotificationCenter.default.removeObserver(observer) }
+
+		let caller = Task { await TrackAnalysisCache.shared.analysis(for: file, analyzer: analyzer) }
+		await fulfillment(of: [started], timeout: 30)
+		caller.cancel()
+		_ = await caller.value
+
+		// Kept: asked again, it is not read again.
+		let again = await TrackAnalysisCache.shared.analysis(for: file, analyzer: analyzer)
+		XCTAssertNotNil(again)
+		XCTAssertEqual(opened.value, 1)
+		let kept = try XCTUnwrap(WaveformCache.cacheFile(for: file, identity: WaveformCache.identity(file, file: file),
+		                                                 folder: TrackAnalysisCacheFolder.name, pathExtension: TrackAnalysisCacheFolder.pathExtension))
+		XCTAssertTrue(FileManager.default.fileExists(atPath: kept.path))
+		try? FileManager.default.removeItem(at: kept)
+		TrackAnalysisCache.shared.clearMemory()
 	}
 
 	/// Off, which it is until the person turns it on, nothing is analyzed.
@@ -271,6 +337,22 @@ final class TrackAnalyzerTests: XCTestCase {
 		let analysis = await TrackAnalysisCache.shared.analysis(for: file, analyzer: analyzer)
 		XCTAssertNil(analysis)
 		XCTAssertFalse(opened)
+	}
+}
+
+private final class Counter: @unchecked Sendable {
+	private let lock = NSLock()
+	private var count = 0
+	var value: Int {
+		lock.lock()
+		defer { lock.unlock() }
+		return count
+	}
+
+	func increment() {
+		lock.lock()
+		count += 1
+		lock.unlock()
 	}
 }
 

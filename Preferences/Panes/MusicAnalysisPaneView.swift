@@ -4,9 +4,9 @@ import SwiftUI
 @MainActor private final class MusicAnalysisPrefs: ObservableObject {
     @Published var enabled: Bool {
         didSet {
-            guard enabled != oldValue else { return }
+            // Not again when it follows a change made elsewhere.
+            guard enabled != oldValue, enabled != TrackAnalysisSettings.isEnabled else { return }
             TrackAnalysisSettings.setEnabled(enabled)
-            refreshSize()
         }
     }
     @Published var keptSize = 0
@@ -16,17 +16,28 @@ import SwiftUI
         refreshSize()
     }
 
+    /// Measures off the main thread: the folder can hold an analysis for
+    /// every track in the library.
     func refreshSize() {
-        keptSize = TrackAnalysisSettings.keptSize
+        Task {
+            let size = await Task.detached(priority: .utility) { TrackAnalysisSettings.keptSize }.value
+            keptSize = size
+        }
+    }
+
+    /// Turned on or off elsewhere, as from the Info Inspector.
+    func refreshEnabled() {
+        let now = TrackAnalysisSettings.isEnabled
+        if enabled != now { enabled = now }
     }
 
     func deleteAnalyses() {
         TrackAnalysisSettings.deleteAnalyses()
-        refreshSize()
     }
 }
 
-/// Music Analysis: off until turned on here, and on-device only.
+/// Music Analysis: off until turned on here, and on-device only. Listed
+/// only on macOS 27 and later, which have Music Understanding.
 struct MusicAnalysisPaneView: View {
     @StateObject private var prefs = MusicAnalysisPrefs()
 
@@ -39,6 +50,13 @@ struct MusicAnalysisPaneView: View {
             }
         }
         .onAppear { prefs.refreshSize() }
+        // An analysis kept or deleted while the pane is open.
+        .onReceive(NotificationCenter.default.publisher(for: TrackAnalysisSettings.keptAnalysesDidChangeNotification)) { _ in
+            prefs.refreshSize()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: TrackAnalysisSettings.didChangeNotification)) { _ in
+            prefs.refreshEnabled()
+        }
     }
 
     private var formContent: some View {
@@ -48,7 +66,6 @@ struct MusicAnalysisPaneView: View {
                     NSLocalizedString("Analyze tracks for tempo, key and loudness", comment: "Music Analysis pref toggle"),
                     isOn: $prefs.enabled
                 )
-                .disabled(!TrackAnalysisSettings.isAvailable)
 
                 Text(NSLocalizedString(
                     "Cog can find each track’s tempo, beats, key, loudness, sections and instruments, with the Music Understanding models built into macOS.",
@@ -56,12 +73,6 @@ struct MusicAnalysisPaneView: View {
                 ))
                 .font(.caption)
                 .foregroundColor(.secondary)
-
-                if !TrackAnalysisSettings.isAvailable {
-                    Text(NSLocalizedString("Music Analysis requires macOS 27 or later.", comment: "Music Analysis unavailable on this system"))
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
             }
 
             Section {

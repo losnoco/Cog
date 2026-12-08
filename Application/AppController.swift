@@ -910,6 +910,10 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 		preferencesController.showRubberbandSettings(sender)
 	}
 
+	@IBAction func showMusicAnalysisSettings(_ sender: Any?) {
+		preferencesController.showMusicAnalysisSettings(sender)
+	}
+
 	@objc func selectTrack(_ sender: Any?) {
 		guard let pe = sender as? PlaylistEntry else { return }
 		let row = playlistController.row(for: pe)

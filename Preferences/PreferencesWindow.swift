@@ -53,6 +53,11 @@ import SwiftUI
         makeKeyAndOrderFront(nil)
     }
 
+    @objc func showMusicAnalysisSettings() {
+        model.select(named: "Music Analysis")
+        makeKeyAndOrderFront(nil)
+    }
+
     override func cancelOperation(_ sender: Any?) {
         close()
     }

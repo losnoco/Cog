@@ -6,6 +6,7 @@
 //  macOS app uses, which CogAudio and the plugins read.
 //
 
+import CogAudio
 import SwiftUI
 
 struct SettingsView: View {
@@ -115,6 +116,10 @@ struct SettingsView: View {
 					Text("Lyrics")
 				} footer: {
 					Text("For tracks without lyrics of their own, Cog asks LRCLIB (lrclib.net), sending the title, artist, album and length.")
+				}
+				// Music Understanding came with iOS 27.
+				if TrackAnalysisSettings.isAvailable {
+					MusicAnalysisSection()
 				}
 				if AudioScrobbler.isAvailable {
 					LastFMSection()

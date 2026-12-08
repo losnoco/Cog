@@ -30,6 +30,23 @@ public final class TrackAnalysisSettings: NSObject {
 		isAvailable && UserDefaults.standard.bool(forKey: enabledKey)
 	}
 
+	/// Posted on the main queue as an analysis goes, a few times a second:
+	/// the track's `url`, and how much of it has gone to the models,
+	/// `fraction`, 0 to 1. At 1 the models are still finishing.
+	@objc public static let progressNotification = Notification.Name("CogTrackAnalysisProgress")
+	@objc public static let urlKey = "url"
+	@objc public static let fractionKey = "fraction"
+
+	/// Posted on the main queue when analyses are kept or deleted, for
+	/// whatever shows the space they take.
+	@objc public static let keptAnalysesDidChangeNotification = Notification.Name("CogTrackAnalysesKeptDidChange")
+
+	static func keptAnalysesChanged() {
+		DispatchQueue.main.async {
+			NotificationCenter.default.post(name: keptAnalysesDidChangeNotification, object: nil)
+		}
+	}
+
 	/// Posted on the main queue when analysis is turned on or off.
 	@objc public static let didChangeNotification = Notification.Name("CogTrackAnalysisSettingsDidChange")
 
@@ -48,9 +65,11 @@ public final class TrackAnalysisSettings: NSObject {
 		#endif
 		guard let directory = WaveformCache.cacheDirectory(TrackAnalysisCacheFolder.name) else { return }
 		try? FileManager.default.removeItem(at: directory)
+		keptAnalysesChanged()
 	}
 
-	/// How many bytes the analyses kept on disk take.
+	/// How many bytes the analyses kept on disk take. Reads the folder:
+	/// best called off the main thread.
 	@objc public static var keptSize: Int {
 		guard let directory = WaveformCache.cacheDirectory(TrackAnalysisCacheFolder.name),
 		      let files = FileManager.default.enumerator(at: directory, includingPropertiesForKeys: [.fileSizeKey]) else { return 0 }
@@ -77,10 +96,19 @@ public final class TrackAnalysisCache: @unchecked Sendable {
 	private var memory: [String: TrackAnalysis] = [:]
 	private var recent: [String] = []
 
+	/// Analyses under way, by identity: a second request for the same track
+	/// waits on the first.
+	private var running: [String: Task<TrackAnalysis?, Never>] = [:]
+
 	/// The track's analysis: from memory or disk, else analyzed now and
 	/// kept. Nil if Music Analysis is off, the track is not a local file or
-	/// inside an archive (a stream is neither), it could not be read, or the
-	/// task was cancelled.
+	/// inside an archive (a stream is neither), or it could not be read.
+	///
+	/// Analyses run one at a time. Cancelling the caller gives up a wait for
+	/// its turn; once begun, an analysis runs to the end and is kept, so the
+	/// work done for a track is not lost by looking away from it. The
+	/// caller is then answered when it ends, and should check for its own
+	/// cancellation before using the answer.
 	public func analysis(for url: URL) async -> TrackAnalysis? {
 		await analysis(for: url, analyzer: TrackAnalyzer(url: url))
 	}
@@ -95,12 +123,55 @@ public final class TrackAnalysisCache: @unchecked Sendable {
 			remember(kept, for: identity)
 			return kept
 		}
-		guard let analysis = await analyzer.analyze() else { return nil }
-		// Turned off while it ran: keep nothing.
-		guard TrackAnalysisSettings.isEnabled else { return nil }
-		remember(analysis, for: identity)
-		if let cacheFile { Self.write(analysis, to: cacheFile) }
+		if let task = inFlight(identity) { return await task.value }
+
+		let gate = TrackAnalysisGate.shared
+		guard await gate.enter() else { return nil }
+		guard !Task.isCancelled else {
+			await gate.leave()
+			return nil
+		}
+		// Analyzed while this one waited.
+		if let kept = remembered(identity) {
+			await gate.leave()
+			return kept
+		}
+		if let task = inFlight(identity) {
+			await gate.leave()
+			return await task.value
+		}
+
+		// Unstructured, so that the caller's cancellation does not reach it.
+		let task = Task.detached(priority: .utility) { [self] () -> TrackAnalysis? in
+			let analysis = await analyzer.analyze { fraction in
+				DispatchQueue.main.async {
+					NotificationCenter.default.post(name: TrackAnalysisSettings.progressNotification, object: nil,
+					                                userInfo: [TrackAnalysisSettings.urlKey: url, TrackAnalysisSettings.fractionKey: fraction])
+				}
+			}
+			await gate.leave()
+			// Turned off while it ran: keep nothing.
+			guard let analysis, TrackAnalysisSettings.isEnabled else { return nil }
+			remember(analysis, for: identity)
+			if let cacheFile { Self.write(analysis, to: cacheFile) }
+			return analysis
+		}
+		setInFlight(task, for: identity)
+		let analysis = await task.value
+		setInFlight(nil, for: identity)
 		return analysis
+	}
+
+	private func inFlight(_ identity: String) -> Task<TrackAnalysis?, Never>? {
+		lock.lock()
+		defer { lock.unlock() }
+		return running[identity]
+	}
+
+	private func setInFlight(_ task: Task<TrackAnalysis?, Never>?, for identity: String) {
+		lock.lock()
+		running[identity] = task
+		lock.unlock()
 	}
 
 	/// Forgets what is in memory, as when analysis is turned off.
@@ -153,6 +224,7 @@ public final class TrackAnalysisCache: @unchecked Sendable {
 			let data = try (encoder.encode(analysis) as NSData).compressed(using: .lzfse) as Data
 			try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
 			try data.write(to: file, options: .atomic)
+			TrackAnalysisSettings.keptAnalysesChanged()
 		} catch {
 			NSLog("Could not keep an analysis at %@: %@", file.path, error.localizedDescription)
 		}

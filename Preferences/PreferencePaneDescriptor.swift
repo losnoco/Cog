@@ -1,3 +1,4 @@
+import CogAudio
 import SwiftUI
 
 struct PreferencePaneDescriptor: Identifiable {
@@ -96,7 +97,14 @@ struct PreferencePaneDescriptor: Identifiable {
                 body: AnyView(RemoteControlPaneView())
             ),
         ]
-        return panes.filter { $0.title != "Last.FM" || AudioScrobbler.isAvailable }
+        return panes.filter { pane in
+            switch pane.title {
+            case "Last.FM": return AudioScrobbler.isAvailable
+            // Music Understanding came with macOS 27.
+            case "Music Analysis": return TrackAnalysisSettings.isAvailable
+            default: return true
+            }
+        }
     }
 
     private static func paneIcon(system: String, legacy: String) -> NSImage {

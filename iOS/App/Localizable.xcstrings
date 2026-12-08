@@ -23,6 +23,39 @@
         }
       }
     },
+    "%@ LUFS" : {
+      "comment" : "Integrated loudness",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ LUFS"
+          }
+        }
+      }
+    },
+    "%@ major" : {
+      "comment" : "A major key, as C major",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mayor"
+          }
+        }
+      }
+    },
+    "%@ minor" : {
+      "comment" : "A minor key, as C♯ minor",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ menor"
+          }
+        }
+      }
+    },
     "%@ semitones" : {
       "localizations" : {
         "es" : {
@@ -39,6 +72,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@z"
+          }
+        }
+      }
+    },
+    "%lld BPM" : {
+      "comment" : "Tempo in beats per minute",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld BPM"
           }
         }
       }
@@ -338,6 +382,28 @@
         }
       }
     },
+    "Analyze Tracks" : {
+      "comment" : "Settings, Music Analysis toggle",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analizar pistas"
+          }
+        }
+      }
+    },
+    "Analyzing…" : {
+      "comment" : "Info, Music Analysis in progress",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analizando…"
+          }
+        }
+      }
+    },
     "Apart" : {
       "localizations" : {
         "es" : {
@@ -565,6 +631,17 @@
         }
       }
     },
+    "Cog will find each track’s tempo, key, loudness and vocals. Everything stays on this device: nothing is sent to Apple, to Cog’s developers, or to anyone. You can turn it off in Settings, which deletes the results." : {
+      "comment" : "Info, alert explaining Music Analysis before turning it on",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cog encontrará el tempo, la tonalidad, la sonoridad y las voces de cada pista. Todo se queda en este dispositivo: no se envía nada a Apple, ni a los desarrolladores de Cog, ni a nadie. Puedes desactivarlo en Ajustes, lo que elimina los resultados."
+          }
+        }
+      }
+    },
     "Color" : {
       "localizations" : {
         "es" : {
@@ -770,6 +847,17 @@
         }
       }
     },
+    "Delete Analyses" : {
+      "comment" : "Settings, deletes kept Music Analysis results",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar análisis"
+          }
+        }
+      }
+    },
     "Delete “%@”?" : {
       "comment" : "Deleting a playlist: the alert's title, with its name",
       "localizations" : {
@@ -884,6 +972,17 @@
         }
       }
     },
+    "Everything stays on this device. Your music and what is found in it are never sent anywhere: not to Apple, not to Cog’s developers, not to anyone. Turning analysis off deletes the results." : {
+      "comment" : "Settings, Music Analysis privacy statement",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo se queda en este dispositivo. Tu música y lo que se encuentra en ella nunca se envían a ninguna parte: ni a Apple, ni a los desarrolladores de Cog, ni a nadie. Al desactivar el análisis, se eliminan los resultados."
+          }
+        }
+      }
+    },
     "Fade on Pause and Seek" : {
       "localizations" : {
         "es" : {
@@ -954,12 +1053,45 @@
         }
       }
     },
+    "Find Tempo, Key and Loudness…" : {
+      "comment" : "Info, offers to turn Music Analysis on",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontrar tempo, tonalidad y sonoridad…"
+          }
+        }
+      }
+    },
+    "Finds each track’s tempo, key, loudness and vocals, with the Music Understanding models built into iOS." : {
+      "comment" : "Settings, Music Analysis description",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encuentra el tempo, la tonalidad, la sonoridad y las voces de cada pista, con los modelos de Comprensión musical que trae iOS."
+          }
+        }
+      }
+    },
     "Fine Scrubbing" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Búsqueda precisa"
+          }
+        }
+      }
+    },
+    "Finishing…" : {
+      "comment" : "Info, Music Analysis after the whole track was read",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminando…"
           }
         }
       }
@@ -1380,6 +1512,17 @@
         }
       }
     },
+    "Key" : {
+      "comment" : "Info label, the musical key",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tonalidad"
+          }
+        }
+      }
+    },
     "Laminar" : {
       "localizations" : {
         "es" : {
@@ -1488,6 +1631,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscar letras"
+          }
+        }
+      }
+    },
+    "Loudness" : {
+      "comment" : "Info label",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonoridad"
           }
         }
       }
@@ -1618,6 +1772,17 @@
         }
       }
     },
+    "Music Analysis" : {
+      "comment" : "Settings and Info section title",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Análisis musical"
+          }
+        }
+      }
+    },
     "Music Locations" : {
       "localizations" : {
         "es" : {
@@ -1720,6 +1885,17 @@
         }
       }
     },
+    "No (instrumental)" : {
+      "comment" : "Info, the track has no vocals",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No (instrumental)"
+          }
+        }
+      }
+    },
     "No levels while paused" : {
       "localizations" : {
         "es" : {
@@ -1809,6 +1985,125 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No indicada en el código fuente"
+          }
+        }
+      }
+    },
+    "NoteA" : {
+      "comment" : "The note A",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La"
+          }
+        }
+      }
+    },
+    "NoteB" : {
+      "comment" : "The note B",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "B"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si"
+          }
+        }
+      }
+    },
+    "NoteC" : {
+      "comment" : "The note C",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do"
+          }
+        }
+      }
+    },
+    "NoteD" : {
+      "comment" : "The note D",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Re"
+          }
+        }
+      }
+    },
+    "NoteE" : {
+      "comment" : "The note E",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mi"
+          }
+        }
+      }
+    },
+    "NoteF" : {
+      "comment" : "The note F",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "F"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fa"
+          }
+        }
+      }
+    },
+    "NoteG" : {
+      "comment" : "The note G",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "G"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sol"
           }
         }
       }
@@ -2827,6 +3122,17 @@
         }
       }
     },
+    "This track can’t be analyzed." : {
+      "comment" : "Info, Music Analysis found nothing to analyze, as for a stream",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta pista no se puede analizar."
+          }
+        }
+      }
+    },
     "TimeFirstSeen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2931,6 +3237,28 @@
         }
       }
     },
+    "Turn On" : {
+      "comment" : "Info, alert button that turns Music Analysis on",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activar"
+          }
+        }
+      }
+    },
+    "Turn On Music Analysis?" : {
+      "comment" : "Info, alert title",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Activar el análisis musical?"
+          }
+        }
+      }
+    },
     "Unqueue" : {
       "localizations" : {
         "es" : {
@@ -2947,6 +3275,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usar los SoundFonts integrados"
+          }
+        }
+      }
+    },
+    "Vocals" : {
+      "comment" : "Info label",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voces"
           }
         }
       }

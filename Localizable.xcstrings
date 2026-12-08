@@ -26,6 +26,17 @@
         }
       }
     },
+    "%.1f LUFS" : {
+      "comment" : "Integrated loudness",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.1f LUFS"
+          }
+        }
+      }
+    },
     "%.1f s" : {
       "comment" : "A duration in seconds, with one decimal",
       "localizations" : {
@@ -44,6 +55,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%.1f VU"
+          }
+        }
+      }
+    },
+    "%@ major" : {
+      "comment" : "A major key, as C major",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mayor"
+          }
+        }
+      }
+    },
+    "%@ minor" : {
+      "comment" : "A minor key, as C♯ minor",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ menor"
           }
         }
       }
@@ -391,6 +424,17 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%d BPM" : {
+      "comment" : "Tempo in beats per minute",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d BPM"
           }
         }
       }
@@ -775,6 +819,17 @@
         }
       }
     },
+    "Analysis runs on this Mac, one track at a time. It goes on if you select another track, and is kept." : {
+      "comment" : "Info Inspector, tooltip while a track is analyzed",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El análisis se hace en este Mac, de a una pista. Sigue aunque selecciones otra pista, y se guarda."
+          }
+        }
+      }
+    },
     "Analyze tracks for tempo, key and loudness" : {
       "comment" : "Music Analysis pref toggle",
       "localizations" : {
@@ -782,6 +837,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analizar el tempo, la tonalidad y la sonoridad de las pistas"
+          }
+        }
+      }
+    },
+    "Analyzing…" : {
+      "comment" : "Info Inspector, Music Analysis in progress",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analizando…"
           }
         }
       }
@@ -3026,6 +3092,17 @@
         }
       }
     },
+    "Find each track’s tempo, key and loudness. Analysis runs on this Mac; nothing is sent anywhere." : {
+      "comment" : "Info Inspector, tooltip of Turn On Music Analysis",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encuentra el tempo, la tonalidad y la sonoridad de cada pista. El análisis se hace en este Mac; no se envía nada a ninguna parte."
+          }
+        }
+      }
+    },
     "Find your token on ListenBrainz" : {
       "comment" : "ListenBrainz settings link",
       "localizations" : {
@@ -3045,6 +3122,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mejor calidad"
+          }
+        }
+      }
+    },
+    "Finishing…" : {
+      "comment" : "Info Inspector, Music Analysis after the whole track was read",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminando…"
           }
         }
       }
@@ -3133,6 +3221,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Formantes:"
+          }
+        }
+      }
+    },
+    "Found by Music Analysis, on this Mac." : {
+      "comment" : "Info Inspector, tooltip on Music Analysis rows",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontrado por el análisis musical, en este Mac."
           }
         }
       }
@@ -3646,6 +3745,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Análisis guardados: %@"
+          }
+        }
+      }
+    },
+    "Key:" : {
+      "comment" : "Info Inspector label, the musical key",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tonalidad:"
+          }
+        }
+      }
+    },
+    "Loudness:" : {
+      "comment" : "Info Inspector label",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonoridad:"
           }
         }
       }
@@ -4390,17 +4511,6 @@
         }
       }
     },
-    "Music Analysis requires macOS 27 or later." : {
-      "comment" : "Music Analysis unavailable on this system",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El análisis musical requiere macOS 27 o posterior."
-          }
-        }
-      }
-    },
     "Name" : {
       "comment" : "Tag editor: a free-form tag's name",
       "localizations" : {
@@ -4517,6 +4627,17 @@
         }
       }
     },
+    "No (instrumental)" : {
+      "comment" : "Info Inspector, the track has no vocals",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No (instrumental)"
+          }
+        }
+      }
+    },
     "No active audio output." : {
       "comment" : "No active audio output tooltip",
       "localizations" : {
@@ -4598,6 +4719,17 @@
         }
       }
     },
+    "Not available for this track" : {
+      "comment" : "Info Inspector, Music Analysis found nothing, as for a stream",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No disponible para esta pista"
+          }
+        }
+      }
+    },
     "Not clipped" : {
       "localizations" : {
         "es" : {
@@ -4616,6 +4748,125 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No indicada en el código fuente"
+          }
+        }
+      }
+    },
+    "NoteA" : {
+      "comment" : "The note A",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La"
+          }
+        }
+      }
+    },
+    "NoteB" : {
+      "comment" : "The note B",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "B"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si"
+          }
+        }
+      }
+    },
+    "NoteC" : {
+      "comment" : "The note C",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do"
+          }
+        }
+      }
+    },
+    "NoteD" : {
+      "comment" : "The note D",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Re"
+          }
+        }
+      }
+    },
+    "NoteE" : {
+      "comment" : "The note E",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mi"
+          }
+        }
+      }
+    },
+    "NoteF" : {
+      "comment" : "The note F",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "F"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fa"
+          }
+        }
+      }
+    },
+    "NoteG" : {
+      "comment" : "The note G",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "G"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sol"
           }
         }
       }
@@ -6911,6 +7162,28 @@
       "isCommentAutoGenerated" : true,
       "shouldTranslate" : false
     },
+    "Tempo & Key:" : {
+      "comment" : "Info Inspector, label of the Music Analysis row",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo y tonalidad:"
+          }
+        }
+      }
+    },
+    "Tempo:" : {
+      "comment" : "Info Inspector label",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo:"
+          }
+        }
+      }
+    },
     "Tracks are analyzed inside Cog, on this Mac, by models that come with macOS. Your music and what is found in it are never sent anywhere: not to Apple, not to Cog’s developers, not to anyone." : {
       "comment" : "Music Analysis privacy statement",
       "localizations" : {
@@ -6918,6 +7191,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las pistas se analizan dentro de Cog, en este Mac, con modelos que vienen con macOS. Tu música y lo que se encuentra en ella nunca se envían a ninguna parte: ni a Apple, ni a los desarrolladores de Cog, ni a nadie."
+          }
+        }
+      }
+    },
+    "Turn On Music Analysis…" : {
+      "comment" : "Info Inspector, opens the Music Analysis preferences",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activar análisis musical…"
+          }
+        }
+      }
+    },
+    "Vocals:" : {
+      "comment" : "Info Inspector label",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voces:"
           }
         }
       }
@@ -8502,6 +8797,17 @@
       "comment" : "MIDI flavor name for the Yamaha XG synthesizer.",
       "isCommentAutoGenerated" : true,
       "shouldTranslate" : false
+    },
+    "Yes" : {
+      "comment" : "Info Inspector, the track has vocals",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sí"
+          }
+        }
+      }
     },
     "Zero Order Hold" : {
       "comment" : "Option in the \"Resampling:\" picker for zero order hold resampling.",

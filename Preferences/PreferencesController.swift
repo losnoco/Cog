@@ -37,4 +37,10 @@ class PreferencesController: NSObject {
 
 		window?.showRubberbandSettings()
 	}
+
+	@IBAction func showMusicAnalysisSettings(_ sender: Any?) {
+		initWindow()
+
+		window?.showMusicAnalysisSettings()
+	}
 }

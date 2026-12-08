@@ -102,6 +102,7 @@ struct InfoView: View {
 				row("ReplayGain", gainCorrection, detail: gainInfo)
 				row("Play Count", playCount.count, detail: playCount.info)
 			}
+			InfoAnalysisSection(url: entry.url, rows: rows)
 			if !showsRawTags, let comment = entry.comment, !comment.isEmpty {
 				Section("Comment") {
 					Text(comment)
