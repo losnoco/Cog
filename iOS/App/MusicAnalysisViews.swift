@@ -173,28 +173,13 @@ private struct AnalysisSummary {
 			tempo = String(localized: "\(Int(bpm.rounded())) BPM", comment: "Tempo in beats per minute")
 		}
 		if let name = analysis.keyName {
-			let note = Self.noteName(name.letter) + name.accidental
-			key = name.isMinor ? String(localized: "\(note) minor", comment: "A minor key, as C♯ minor")
-				: String(localized: "\(note) major", comment: "A major key, as C major")
+			key = MusicalKeyText.string(name)
 		}
 		if let lufs = analysis.integratedLoudness, lufs.isFinite {
 			loudness = String(localized: "\(lufs.formatted(.number.precision(.fractionLength(1)))) LUFS", comment: "Integrated loudness")
 		}
 		if let hasVocals = analysis.hasVocals {
 			vocals = hasVocals ? String(localized: "Yes") : String(localized: "No (instrumental)", comment: "Info, the track has no vocals")
-		}
-	}
-
-	private static func noteName(_ letter: String) -> String {
-		switch letter {
-		case "A": return String(localized: "NoteA", comment: "The note A")
-		case "B": return String(localized: "NoteB", comment: "The note B")
-		case "C": return String(localized: "NoteC", comment: "The note C")
-		case "D": return String(localized: "NoteD", comment: "The note D")
-		case "E": return String(localized: "NoteE", comment: "The note E")
-		case "F": return String(localized: "NoteF", comment: "The note F")
-		case "G": return String(localized: "NoteG", comment: "The note G")
-		default: return letter
 		}
 	}
 }

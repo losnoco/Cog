@@ -4,6 +4,7 @@
 //
 
 import AVKit
+import CogAudio
 import CogPlaylist
 import SwiftUI
 
@@ -169,7 +170,7 @@ struct NowPlayingView: View {
 				.ignoresSafeArea(.container, edges: !isEmbedded && verticalSizeClass == .compact ? .vertical : [])
 			// Beside the playlist, the equalizer, speed and lyrics open in the
 			// room below, rather than in sheets over everything.
-			if cardsFit && (ui.showsEqualizer || ui.showsSpeed || ui.showsLyrics || ui.showsInfo) {
+			if cardsFit && (ui.showsEqualizer || ui.showsSpeed || ui.showsLyrics || ui.showsTrackMap || ui.showsInfo) {
 				panels
 					.transition(.move(edge: .bottom).combined(with: .opacity))
 			}
@@ -177,6 +178,7 @@ struct NowPlayingView: View {
 		.animation(.controls, value: ui.showsEqualizer)
 		.animation(.controls, value: ui.showsSpeed)
 		.animation(.controls, value: ui.showsLyrics)
+		.animation(.controls, value: ui.showsTrackMap)
 		.animation(.controls, value: ui.showsInfo)
 		.onChange(of: showsControls) { _, shows in
 			withAnimation(.controls) { controlsShown = shows }
@@ -217,6 +219,12 @@ struct NowPlayingView: View {
 		.sheet(isPresented: sheet($ui.showsLyrics)) {
 			if let entry = model.currentEntry {
 				LyricsView(entry: entry)
+					.albumSheet()
+			}
+		}
+		.sheet(isPresented: sheet($ui.showsTrackMap)) {
+			if let entry = model.currentEntry {
+				TrackMapSheet(entry: entry)
 					.albumSheet()
 			}
 		}
@@ -500,6 +508,7 @@ struct PlaybackPanels: View {
 	@EnvironmentObject private var ui: AppUI
 	@EnvironmentObject private var equalizer: Equalizer
 	@EnvironmentObject private var player: Player
+	@State private var trackMapFullScreen = false
 
 	var body: some View {
 		HStack(alignment: .top, spacing: 16) {
@@ -535,6 +544,18 @@ struct PlaybackPanels: View {
 				} content: {
 					LyricsText(entry: entry, playback: player.lyricsPlayback)
 				}
+			}
+			if ui.showsTrackMap, let entry = model.currentEntry {
+				panel("Track Map", close: { ui.showsTrackMap = false }) {
+					EmptyView()
+				} trailing: {
+					TrackMapFullScreenButton(isPresented: $trackMapFullScreen)
+						.labelStyle(.iconOnly)
+				} content: {
+					TrackMapPanel(entry: entry)
+						.padding([.horizontal, .bottom], 12)
+				}
+				.trackMapFullScreen(isPresented: $trackMapFullScreen, entry: entry)
 			}
 			if ui.showsInfo, let entry = model.currentEntry {
 				panel("Info", close: { ui.showsInfo = false }) {
@@ -713,6 +734,10 @@ struct NowPlayingControls: View {
 			Button { ui.showsSpeed.toggle() } label: {
 				Label("Speed", systemImage: "gauge.with.needle")
 				Text(speedChanged ? "On" : "Off")
+			}
+			if TrackAnalysisSettings.isAvailable {
+				Button("Track Map", systemImage: "rectangle.split.3x1") { ui.showsTrackMap.toggle() }
+					.disabled(model.currentEntry == nil)
 			}
 			Picker(selection: visualizer) {
 				Text("Off").tag(VisualizerStyle?.none)

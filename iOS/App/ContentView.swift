@@ -175,6 +175,12 @@ struct ContentView: View {
 							.albumSheet()
 					}
 				}
+				.sheet(isPresented: overPlaylist($ui.showsTrackMap)) {
+					if let entry = model.currentEntry {
+						TrackMapSheet(entry: entry)
+							.albumSheet()
+					}
+				}
 		}
 		.sheet(isPresented: $ui.showsNowPlaying) {
 			NowPlayingView()
@@ -211,6 +217,13 @@ private struct PaneSheets: ViewModifier {
 			.sheet(isPresented: shows($ui.showsLyrics)) {
 				if let entry = model.currentEntry {
 					LyricsView(entry: entry)
+						.paneSheet(width: paneWidth)
+						.albumSheet()
+				}
+			}
+			.sheet(isPresented: shows($ui.showsTrackMap)) {
+				if let entry = model.currentEntry {
+					TrackMapSheet(entry: entry)
 						.paneSheet(width: paneWidth)
 						.albumSheet()
 				}

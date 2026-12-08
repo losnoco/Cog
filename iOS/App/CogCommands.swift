@@ -6,6 +6,7 @@
 //  one for the same thing.
 //
 
+import CogAudio
 import CogPlaylist
 import CoreData
 import SwiftUI
@@ -18,6 +19,9 @@ final class AppUI: ObservableObject {
 	@Published var showsEqualizer = false
 	@Published var showsSpeed = false
 	@Published var showsLyrics = false
+	/// The playing track's sections, instruments and loudness, from Music
+	/// Analysis (iOS 27).
+	@Published var showsTrackMap = false
 	/// The details of what plays, as the macOS Info Inspector has them.
 	@Published var showsInfo = false
 	@Published var showsSettings = false
@@ -128,6 +132,10 @@ struct CogCommands: Commands {
 			Toggle("Lyrics", isOn: $ui.showsLyrics)
 				.keyboardShortcut("l", modifiers: [.command, .shift])
 				.disabled(nothingPlays)
+			if TrackAnalysisSettings.isAvailable {
+				Toggle("Track Map", isOn: $ui.showsTrackMap)
+					.disabled(nothingPlays)
+			}
 			Toggle("Equalizer", isOn: $ui.showsEqualizer)
 				.keyboardShortcut("e", modifiers: [.command, .option])
 			Toggle("Speed", isOn: $ui.showsSpeed)

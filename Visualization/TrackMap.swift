@@ -5,7 +5,8 @@
 //  What the Track Map draws of a track's analysis: its sections, bars and
 //  beats, key changes, where each instrument is heard and how loud it is,
 //  as plain values in seconds. Made once per track, from an analysis that
-//  only macOS 27 has, so that the drawing needs no availability checks.
+//  only macOS 27 and iOS 27 have, so that the drawing needs no availability
+//  checks. Shared with iOS.
 //
 
 import CogAudio
@@ -59,7 +60,7 @@ struct TrackMap {
 #if canImport(MusicUnderstanding)
 import MusicUnderstanding
 
-@available(macOS 27, *)
+@available(macOS 27, iOS 27, *)
 extension TrackMap {
 	init(_ analysis: TrackAnalysis) {
 		duration = analysis.duration
@@ -94,17 +95,27 @@ extension TrackMap {
 }
 #endif
 
-/// Loads a track's analysis for what shows it, with the sandbox access a
-/// track that is not playing needs.
-enum TrackAnalysisLoader {
+/// A key's name, as "C♯ minor", or "Do♯ menor" in Spanish.
+enum MusicalKeyText {
 	#if canImport(MusicUnderstanding)
-	@available(macOS 27, *)
-	@MainActor static func load(_ url: URL) async -> TrackAnalysis? {
-		// A track picked in the playlist may not be the one playing, whose
-		// folder is open already.
-		let access = url.isFileURL ? SandboxBroker.shared().beginFolderAccess(url) : nil
-		defer { if let access { SandboxBroker.shared().endFolderAccess(access) } }
-		return await TrackAnalysisCache.shared.analysis(for: url)
+	@available(macOS 27, iOS 27, *)
+	static func string(_ name: TrackAnalysis.KeyName) -> String {
+		let note = noteName(name.letter) + name.accidental
+		let format = name.isMinor ? NSLocalizedString("%@ minor", comment: "A minor key, as C♯ minor") : NSLocalizedString("%@ major", comment: "A major key, as C major")
+		return String(format: format, note)
 	}
 	#endif
+
+	private static func noteName(_ letter: String) -> String {
+		switch letter {
+		case "A": return NSLocalizedString("NoteA", comment: "The note A")
+		case "B": return NSLocalizedString("NoteB", comment: "The note B")
+		case "C": return NSLocalizedString("NoteC", comment: "The note C")
+		case "D": return NSLocalizedString("NoteD", comment: "The note D")
+		case "E": return NSLocalizedString("NoteE", comment: "The note E")
+		case "F": return NSLocalizedString("NoteF", comment: "The note F")
+		case "G": return NSLocalizedString("NoteG", comment: "The note G")
+		default: return letter
+		}
+	}
 }

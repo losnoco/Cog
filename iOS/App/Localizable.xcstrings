@@ -479,6 +479,17 @@
         }
       }
     },
+    "Bass" : {
+      "comment" : "Track Map lane",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajo"
+          }
+        }
+      }
+    },
     "Bitrate" : {
       "localizations" : {
         "es" : {
@@ -575,6 +586,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Limpiar la playlist?"
+          }
+        }
+      }
+    },
+    "Click to play from there; click a section to play it from its start. Pinch to zoom." : {
+      "comment" : "Track Map tooltip (macOS; shared code)",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic para reproducir desde ahí; haz clic en una sección para reproducirla desde su inicio. Pellizca para acercar o alejar."
           }
         }
       }
@@ -932,6 +954,17 @@
         }
       }
     },
+    "Drums" : {
+      "comment" : "Track Map lane",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batería"
+          }
+        }
+      }
+    },
     "Encoding" : {
       "localizations" : {
         "es" : {
@@ -1122,6 +1155,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Formantes"
+          }
+        }
+      }
+    },
+    "Full Screen" : {
+      "comment" : "Track Map: opens it full screen",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pantalla completa"
           }
         }
       }
@@ -2168,6 +2212,17 @@
         }
       }
     },
+    "Other" : {
+      "comment" : "Track Map lane: instruments other than vocals, drums and bass",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otros"
+          }
+        }
+      }
+    },
     "Password" : {
       "localizations" : {
         "es" : {
@@ -3102,6 +3157,17 @@
         }
       }
     },
+    "The Track Map shows the playing track’s sections, instruments and loudness. Analysis runs on this device; nothing is sent anywhere." : {
+      "comment" : "Track Map, while Music Analysis is off",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El mapa de la pista muestra las secciones, los instrumentos y la sonoridad de la pista que suena. El análisis se hace en este dispositivo; no se envía nada a ninguna parte."
+          }
+        }
+      }
+    },
     "The track's loudness, drawn as the seek bar." : {
       "localizations" : {
         "es" : {
@@ -3207,6 +3273,17 @@
         }
       }
     },
+    "Track Map" : {
+      "comment" : "Track Map: menu item, card and sheet title",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa de la pista"
+          }
+        }
+      }
+    },
     "Track, Preventing Clipping" : {
       "localizations" : {
         "es" : {
@@ -3255,6 +3332,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Activar el análisis musical?"
+          }
+        }
+      }
+    },
+    "Turn On Music Analysis…" : {
+      "comment" : "Track Map, while Music Analysis is off",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activar análisis musical…"
           }
         }
       }
@@ -3478,6 +3566,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu token está en listenbrainz.org, en Settings."
+          }
+        }
+      }
+    },
+    "Zoom In" : {
+      "comment" : "Track Map context menu",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acercar"
+          }
+        }
+      }
+    },
+    "Zoom Out" : {
+      "comment" : "Track Map context menu",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alejar"
+          }
+        }
+      }
+    },
+    "Zoom to Fit" : {
+      "comment" : "Track Map context menu: show the whole track",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustar a la ventana"
           }
         }
       }

@@ -27,6 +27,7 @@
 		111434C7DEF0C478FA060F38 /* libOpenMPT.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 70A08385D3EBB2682A30F39D /* libOpenMPT.framework */; };
 		129B6DBF784AE9B7CBAAFC68 /* nuked_sc55.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 6CDAD83EBE73EAC5C970B33D /* nuked_sc55.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		1308F6D95900A128A5837309 /* TagLibMetadataWriter.m in Sources */ = {isa = PBXBuildFile; fileRef = 24016156BE6366200B66E312 /* TagLibMetadataWriter.m */; };
+		15D6F62B6B2C91F5EDA930F6 /* TrackMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8CEDDF4B5FE7635CE8330E6 /* TrackMap.swift */; };
 		17947ACE230E8190A13147B4 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2967EF39D3B5BF923884AA /* KeychainHelper.swift */; };
 		1D99E569D5823824E3174261 /* WavPackDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AFC917CC1606526D22CA422 /* WavPackDecoder.swift */; };
 		1DA926CE01F50FA3EFAE7069 /* mGBA.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 085FA552679C58FA488A1620 /* mGBA.framework */; };
@@ -109,6 +110,7 @@
 		7C82A49C28A0093FD6211DB7 /* MIDIMetadataReader.mm in Sources */ = {isa = PBXBuildFile; fileRef = BAADE44FB06C94DBA8C19582 /* MIDIMetadataReader.mm */; };
 		7CCB8542AD3F474F278F1350 /* libvgmstream.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 2CC1DD960BDED5C8A23AEBAA /* libvgmstream.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		7D0164DE06B3C025F283DB66 /* AUPlayer.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1ECDE68D2C7E946E6B4E0261 /* AUPlayer.mm */; };
+		7D21F152718D6C68A098693A /* TrackMapCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9ED09F68B3A4585D0EA7989 /* TrackMapCanvas.swift */; };
 		7DF5E13BB77B5170033EE1A3 /* MIDIPluginState.m in Sources */ = {isa = PBXBuildFile; fileRef = 070B415F99EE4EA9EA376102 /* MIDIPluginState.m */; };
 		7E391CC17A754ACFE2583697 /* HVLContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F36CCACDA935814598C8DE /* HVLContainer.swift */; };
 		7EE6E9993178FBA38004B1F2 /* fx99.pxt in Resources */ = {isa = PBXBuildFile; fileRef = E11147CC88CD6813C95112FF /* fx99.pxt */; };
@@ -792,6 +794,7 @@
 		B40964ADDC2FF86BDB936267 /* fx98.pxt */ = {isa = PBXFileReference; lastKnownFileType = file; name = fx98.pxt; path = ../Plugins/Organya/fx98.pxt; sourceTree = SOURCE_ROOT; };
 		B666CD9F251D5201F3B8093E /* roms.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; fileEncoding = "4"; name = roms.cpp; path = ../Plugins/sidplay/roms.cpp; sourceTree = SOURCE_ROOT; };
 		B833D161B2B95DFA3FC8DBFD /* resampler.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; fileEncoding = "4"; name = resampler.c; path = ../Plugins/MIDI/MIDI/resampler.c; sourceTree = SOURCE_ROOT; };
+		B9ED09F68B3A4585D0EA7989 /* TrackMapCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TrackMapCanvas.swift; path = ../Visualization/TrackMapCanvas.swift; sourceTree = SOURCE_ROOT; };
 		BA2BF1FDEF092A338DE5ECE7 /* CogPluginsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = "0"; path = CogPluginsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BA59E2A752A1601EDB9602EC /* cuesheet.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; fileEncoding = "4"; name = cuesheet.m; path = ../Plugins/Flac/cuesheet.m; sourceTree = SOURCE_ROOT; };
 		BAADE44FB06C94DBA8C19582 /* MIDIMetadataReader.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; fileEncoding = "4"; name = MIDIMetadataReader.mm; path = ../Plugins/MIDI/MIDI/MIDIMetadataReader.mm; sourceTree = SOURCE_ROOT; };
@@ -839,6 +842,7 @@
 		E62738BDCD2BE7A796454D8B /* fx96.pxt */ = {isa = PBXFileReference; lastKnownFileType = file; name = fx96.pxt; path = ../Plugins/Organya/fx96.pxt; sourceTree = SOURCE_ROOT; };
 		E645023FA3DDE611F15C07E7 /* libfdk-aac.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = "libfdk-aac.xcframework"; path = "../ThirdParty/fdk-aac/ios/libfdk-aac.xcframework"; sourceTree = SOURCE_ROOT; };
 		E78516014F8B59511921B7B1 /* libogg.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libogg.xcframework; path = ../ThirdParty/ogg/ios/libogg.xcframework; sourceTree = SOURCE_ROOT; };
+		E8CEDDF4B5FE7635CE8330E6 /* TrackMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TrackMap.swift; path = ../Visualization/TrackMap.swift; sourceTree = SOURCE_ROOT; };
 		E9261831209C36A4CB9BEA60 /* tg300b.sflist.json */ = {isa = PBXFileReference; lastKnownFileType = file; name = tg300b.sflist.json; path = ../tg300b.sflist.json; sourceTree = SOURCE_ROOT; };
 		E9D24E85F78B3B6AF8AC5000 /* TagWriterTests.swift */ = {isa = PBXFileReference; fileEncoding = "4"; lastKnownFileType = sourcecode.swift; path = CogPluginsTests/TagWriterTests.swift; sourceTree = "<group>"; };
 		E9DCAB0D9B45843111913A4D /* opl3class.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; fileEncoding = "4"; name = opl3class.cpp; path = ../Plugins/MIDI/MIDI/fmopl3lib/opl3class.cpp; sourceTree = SOURCE_ROOT; };
@@ -1417,6 +1421,8 @@
 				D0370650B61067CFC89A424D /* SpectrumView.swift */,
 				A296A233F25B5BC7CB708962 /* WaveformView.swift */,
 				41E6832858CBCBE4960E6F31 /* VUMeterView.swift */,
+				E8CEDDF4B5FE7635CE8330E6 /* TrackMap.swift */,
+				B9ED09F68B3A4585D0EA7989 /* TrackMapCanvas.swift */,
 				DFADF619D205FB77124E6CD4 /* OutputMeter.swift */,
 				01E9C4583F2DA66D6A2D382D /* SignalMeters.swift */,
 				944CD3EC27C2CEAECF2A77A5 /* AudioScrobbler.swift */,
@@ -2181,6 +2187,8 @@
 				44F439990135AAE534EBCEC5 /* SpectrumView.swift in Sources */,
 				31D0E047A6A92AFAB47913BA /* WaveformView.swift in Sources */,
 				015FFDDEC0B1AA6F22CD8E97 /* VUMeterView.swift in Sources */,
+				15D6F62B6B2C91F5EDA930F6 /* TrackMap.swift in Sources */,
+				7D21F152718D6C68A098693A /* TrackMapCanvas.swift in Sources */,
 				B755C34E207534B200C0FED7 /* OutputMeter.swift in Sources */,
 				A774B6601FAAC51CC84E75FF /* SignalMeters.swift in Sources */,
 				B5E7CD172C728F63F23D45E5 /* AudioScrobbler.swift in Sources */,

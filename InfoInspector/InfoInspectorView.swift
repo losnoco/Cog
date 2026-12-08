@@ -289,31 +289,6 @@ private struct AnalysisSummary {
 	#endif
 }
 
-/// A key's name, as "C♯ minor", or "Do♯ menor" in Spanish.
-enum MusicalKeyText {
-	#if canImport(MusicUnderstanding)
-	@available(macOS 27, *)
-	static func string(_ name: TrackAnalysis.KeyName) -> String {
-		let note = noteName(name.letter) + name.accidental
-		let format = name.isMinor ? NSLocalizedString("%@ minor", comment: "A minor key, as C♯ minor") : NSLocalizedString("%@ major", comment: "A major key, as C major")
-		return String(format: format, note)
-	}
-	#endif
-
-	private static func noteName(_ letter: String) -> String {
-		switch letter {
-		case "A": return NSLocalizedString("NoteA", comment: "The note A")
-		case "B": return NSLocalizedString("NoteB", comment: "The note B")
-		case "C": return NSLocalizedString("NoteC", comment: "The note C")
-		case "D": return NSLocalizedString("NoteD", comment: "The note D")
-		case "E": return NSLocalizedString("NoteE", comment: "The note E")
-		case "F": return NSLocalizedString("NoteF", comment: "The note F")
-		case "G": return NSLocalizedString("NoteG", comment: "The note G")
-		default: return letter
-		}
-	}
-}
-
 private struct InfoRow: View {
 	let label: Text
 	let value: String
