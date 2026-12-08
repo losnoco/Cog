@@ -597,7 +597,11 @@ add('PBXShellScriptBuildPhase', secrets_phase, 'Generate Swift secrets file', {
 version_phase = uid('phase', 'Cog', 'Version the app from git')
 add('PBXShellScriptBuildPhase', version_phase, 'Version the app from git', {
 	'isa': 'PBXShellScriptBuildPhase', 'alwaysOutOfDate': '1', 'buildActionMask': '2147483647', 'files': [],
-	'inputFileListPaths': [], 'inputPaths': ['$(SRCROOT)/genversion.sh'], 'name': 'Version the app from git',
+	# The built Info.plist is an input so that Xcode runs this after writing
+	# it: unordered, the plist was sometimes written after, and the app was
+	# version 1.
+	'inputFileListPaths': [], 'inputPaths': ['$(SRCROOT)/genversion.sh', '$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)'],
+	'name': 'Version the app from git',
 	'outputFileListPaths': [], 'outputPaths': [], 'runOnlyForDeploymentPostprocessing': '0', 'shellPath': '/bin/sh',
 	# After the Info.plist is written, every build, as HEAD moves.
 	'shellScript': '"${SCRIPT_INPUT_FILE_0}"\n', 'showEnvVarsInLog': '0'})

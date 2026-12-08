@@ -28,8 +28,10 @@ fi
 # As `git describe` spells it for the macOS app: "3785-gc3fb35c96".
 GIT_RELEASE_VERSION="${GIT_RELEASE_NUMBER}-g$(git -C "$repo" rev-parse --short HEAD)"
 
-# Local time, in the one spelling PlistBuddy reads as a date.
-BUILD_TIME=$(date '+%a %b %d %H:%M:%S %Y')
+# Local time, in the one spelling PlistBuddy reads as a date: in English
+# whatever the locale, which would name the day and month in its own
+# language ("mar. dic 08"), which PlistBuddy does not read.
+BUILD_TIME=$(LC_ALL=C date '+%a %b %d %H:%M:%S %Y')
 
 echo "RELEASE_VERSION: $GIT_RELEASE_VERSION"
 

@@ -2155,6 +2155,7 @@
 			);
 			inputPaths = (
 				"$(SRCROOT)/genversion.sh",
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
 			);
 			name = "Version the app from git";
 			outputFileListPaths = (
