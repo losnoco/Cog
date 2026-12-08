@@ -5119,6 +5119,23 @@
         }
       }
     },
+    "Tmp-Me-Itm.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Track Map\"; ObjectID = \"Tmp-Me-Itm\";",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track Map"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa de la pista"
+          }
+        }
+      }
+    },
     "UAk-Gc-lT4.title" : {
       "comment" : "Class = \"NSMenuItem\"; title = \"Filter Playlist\"; ObjectID = \"UAk-Gc-lT4\";",
       "extractionState" : "extracted_with_value",

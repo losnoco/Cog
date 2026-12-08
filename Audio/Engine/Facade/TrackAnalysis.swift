@@ -141,10 +141,20 @@ public struct TrackAnalysis: Codable, Sendable {
 		public let isMinor: Bool
 	}
 
+	/// The key that holds for most of the track, spelled.
 	public var keyName: KeyName? {
-		guard let key else { return nil }
+		key.map { Self.spell($0.tonic, $0.mode) }
+	}
+
+	/// One span's key, spelled.
+	public func keyName(of span: KeySpan) -> KeyName? {
+		guard let tonic = KeyResult.Tonic(rawValue: span.tonic), let mode = KeyResult.Mode(rawValue: span.mode) else { return nil }
+		return Self.spell(tonic, mode)
+	}
+
+	private static func spell(_ tonic: KeyResult.Tonic, _ mode: KeyResult.Mode) -> KeyName {
 		let spelling: (String, String)
-		switch key.tonic {
+		switch tonic {
 		case .aFlat: spelling = ("A", "♭")
 		case .a: spelling = ("A", "")
 		case .aSharp: spelling = ("A", "♯")
@@ -163,7 +173,7 @@ public struct TrackAnalysis: Codable, Sendable {
 		case .g: spelling = ("G", "")
 		case .gSharp: spelling = ("G", "♯")
 		}
-		return KeyName(letter: spelling.0, accidental: spelling.1, isMinor: key.mode == .minor)
+		return KeyName(letter: spelling.0, accidental: spelling.1, isMinor: mode == .minor)
 	}
 
 	/// Where the instrument is heard.

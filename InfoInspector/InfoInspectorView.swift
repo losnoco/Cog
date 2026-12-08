@@ -262,12 +262,7 @@ private struct AnalysisSummary {
 	/// a stream.
 	@MainActor static func load(_ url: URL) async -> AnalysisSummary? {
 		#if canImport(MusicUnderstanding)
-		guard #available(macOS 27, *) else { return nil }
-		// A track picked in the playlist may not be the one playing, whose
-		// folder is open already.
-		let access = url.isFileURL ? SandboxBroker.shared().beginFolderAccess(url) : nil
-		defer { if let access { SandboxBroker.shared().endFolderAccess(access) } }
-		guard let analysis = await TrackAnalysisCache.shared.analysis(for: url) else { return nil }
+		guard #available(macOS 27, *), let analysis = await TrackAnalysisLoader.load(url) else { return nil }
 		return AnalysisSummary(analysis)
 		#else
 		return nil

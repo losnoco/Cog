@@ -26,6 +26,8 @@
 		0A5F598830969DDB009EB363 /* CogQuickLook.appex in CopyFiles */ = {isa = PBXBuildFile; fileRef = 0A5F597A30969DDA009EB363 /* CogQuickLook.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		0A5F59A430969DDB009EB363 /* CogAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 17F561330C3BD4DC0019975C /* CogAudio.framework */; };
 		0A64CD343097FD8E00719211 /* WaveformWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A64CD333097FD8E00719211 /* WaveformWindowController.swift */; };
+		32B01958E50F16873A255459 /* TrackMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1050E4A3D6F8BD09900516 /* TrackMap.swift */; };
+		31A22A8DEB4D88D21534E34D /* TrackMapWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F973F77B7195B436E4A25B3 /* TrackMapWindowController.swift */; };
 		0A64CD363097FD8E00719211 /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A64CD353097FD8E00719211 /* WaveformView.swift */; };
 		0A67EED0306E3AC100DADC34 /* ListenBrainzAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A67EECF306E3AC100DADC34 /* ListenBrainzAPI.swift */; };
 		0A67EED7306E3AF400DADC34 /* ListenBrainzScrobbler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A67EED6306E3AF400DADC34 /* ListenBrainzScrobbler.swift */; };
@@ -972,6 +974,8 @@
 		0A5F59A030969DDB009EB363 /* CogQuickLook.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CogQuickLook.entitlements; sourceTree = "<group>"; };
 		0A5F59A130969DDB009EB363 /* CogQuickLook-Direct.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "CogQuickLook-Direct.entitlements"; sourceTree = "<group>"; };
 		0A64CD333097FD8E00719211 /* WaveformWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WaveformWindowController.swift; path = Visualization/WaveformWindowController.swift; sourceTree = "<group>"; };
+		BB1050E4A3D6F8BD09900516 /* TrackMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TrackMap.swift; path = Visualization/TrackMap.swift; sourceTree = "<group>"; };
+		7F973F77B7195B436E4A25B3 /* TrackMapWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TrackMapWindowController.swift; path = Visualization/TrackMapWindowController.swift; sourceTree = "<group>"; };
 		0A64CD353097FD8E00719211 /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WaveformView.swift; path = Visualization/WaveformView.swift; sourceTree = "<group>"; };
 		0A67EECF306E3AC100DADC34 /* ListenBrainzAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenBrainzAPI.swift; sourceTree = "<group>"; };
 		0A67EED6306E3AF400DADC34 /* ListenBrainzScrobbler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenBrainzScrobbler.swift; sourceTree = "<group>"; };
@@ -2119,6 +2123,8 @@
 				0A6E7139308A829A00E2ADA7 /* VUMeterView.swift */,
 				0A6E7141308A82B300E2ADA7 /* VUMeterWindowController.swift */,
 				0A64CD333097FD8E00719211 /* WaveformWindowController.swift */,
+				BB1050E4A3D6F8BD09900516 /* TrackMap.swift */,
+				7F973F77B7195B436E4A25B3 /* TrackMapWindowController.swift */,
 				0A64CD353097FD8E00719211 /* WaveformView.swift */,
 			);
 			name = Visualization;
@@ -3270,6 +3276,8 @@
 				835F00D10000000000000024 /* SecondsFormatter.swift in Sources */,
 				1784560F0F631E24007E8021 /* FileTreeViewController.swift in Sources */,
 				0A64CD343097FD8E00719211 /* WaveformWindowController.swift in Sources */,
+				32B01958E50F16873A255459 /* TrackMap.swift in Sources */,
+				31A22A8DEB4D88D21534E34D /* TrackMapWindowController.swift in Sources */,
 				0A64CD363097FD8E00719211 /* WaveformView.swift in Sources */,
 				0A67EED9306E3B2800DADC34 /* ListenBrainzPaneView.swift in Sources */,
 				27F993AA44A797752A3E3637 /* MusicAnalysisPaneView.swift in Sources */,
