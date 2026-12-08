@@ -33,7 +33,7 @@ public final class WaveformCache {
 			update(waveform)
 			return nil
 		}
-		let scanner = WaveformScanner(url: url, cacheFile: Self.cacheFile(for: file, identity: identity))
+		let scanner = WaveformScanner(url: url, cacheFile: Self.cacheFile(for: file, identity: identity, folder: "Waveforms", pathExtension: "waveform"))
 		scanner.start(progress: update) { [weak self] waveform in
 			guard let waveform else { return failed() }
 			self?.remember(waveform, for: identity)
@@ -84,25 +84,29 @@ public final class WaveformCache {
 	/// As `PlaylistLoader.identity` has it: the resolved path, and the
 	/// fragment naming a cue sheet or subsong track. A track inside an
 	/// archive adds its whole URL, which names the file within.
-	private static func identity(_ url: URL, file: URL) -> String {
+	static func identity(_ url: URL, file: URL) -> String {
 		let path = file.standardizedFileURL.resolvingSymlinksInPath().path
 		return url.isFileURL ? path + "#" + (url.fragment ?? "") : path + "\n" + url.absoluteString
 	}
 
-	private static let directory: URL? = {
-		guard let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first else { return nil }
-		return caches.appendingPathComponent(Bundle.main.bundleIdentifier ?? "org.cogx.cog", isDirectory: true)
-			.appendingPathComponent("Waveforms", isDirectory: true)
-	}()
-
-	private static func cacheFile(for file: URL, identity: String) -> URL? {
-		guard let directory,
+	/// Where something measured of a track is kept under Caches, in
+	/// `folder`: named for the track and the file's size and date, so an
+	/// edited file is measured again. Nil if the file cannot be looked at.
+	static func cacheFile(for file: URL, identity: String, folder: String, pathExtension: String) -> URL? {
+		guard let directory = cacheDirectory(folder),
 		      let attributes = try? FileManager.default.attributesOfItem(atPath: file.path),
 		      let size = attributes[.size] as? NSNumber,
 		      let modified = attributes[.modificationDate] as? Date else { return nil }
 		let key = "\(identity)\n\(size)\n\(modified.timeIntervalSinceReferenceDate)"
 		let hash = SHA256.hash(data: Data(key.utf8)).map { String(format: "%02x", $0) }.joined()
-		return directory.appendingPathComponent(hash).appendingPathExtension("waveform")
+		return directory.appendingPathComponent(hash).appendingPathExtension(pathExtension)
+	}
+
+	/// The app's folder of that name under Caches.
+	static func cacheDirectory(_ folder: String) -> URL? {
+		guard let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first else { return nil }
+		return caches.appendingPathComponent(Bundle.main.bundleIdentifier ?? "org.cogx.cog", isDirectory: true)
+			.appendingPathComponent(folder, isDirectory: true)
 	}
 
 	static func read(_ file: URL) -> Waveform? {

@@ -24,18 +24,22 @@ public final class WaveformScanner {
 	/// A track whose length is unknown is measured in blocks this long, and
 	/// shrunk to the waveform's buckets at the end.
 	private static let unknownLengthBlock = 1024
-	/// And is read for no longer than this, as a looping format can play
-	/// forever.
-	private static let unknownLengthLimit: Double = 4 * 60 * 60
 
 	public let url: URL
 	/// Where a complete scan is kept, and read back instead of scanning.
 	private let cacheFile: URL?
 	private let cancelled = CancellationFlag()
+	private let opener: TrackReader.Opener
 
-	public init(url: URL, cacheFile: URL? = nil) {
+	public convenience init(url: URL, cacheFile: URL? = nil) {
+		self.init(url: url, cacheFile: cacheFile, opener: TrackReader.open)
+	}
+
+	/// Reads the track through `opener` rather than the plugins.
+	init(url: URL, cacheFile: URL? = nil, opener: @escaping TrackReader.Opener) {
 		self.url = url
 		self.cacheFile = cacheFile
+		self.opener = opener
 	}
 
 	/// Scans on the waveform queue. `progress` and then `completion` are
@@ -67,51 +71,23 @@ public final class WaveformScanner {
 
 	// MARK: - Decoding
 
-	/// A decoder open on the track, with the source it reads.
-	private struct Opened {
-		let source: CogSource
-		let decoder: CogDecoder
-	}
-
-	private func open() -> Opened? {
-		var opened: Opened?
-		_ = Self.call(url) {
-			guard let source = AudioSource.audioSource(for: url), source.open(url) else { return }
-			if let decoder = AudioDecoder.audioDecoder(for: source), decoder.open(source) {
-				opened = Opened(source: source, decoder: decoder)
-			}
-		}
-		return opened
-	}
-
-	private func close(_ opened: Opened) {
-		_ = Self.call(url) { opened.decoder.close() }
-		withExtendedLifetime(opened.source) {}
-	}
-
 	/// The whole track, read in segments at once where the decoder can seek
 	/// to them (each segment by a decoder of its own), else from start to
 	/// end. A synthesized format renders what comes before wherever it seeks
 	/// to, so it is read from start to end.
 	private func scan(progress: @escaping (Waveform) -> Void) -> Waveform? {
-		guard WaveformCache.localFile(url) != nil, let first = open() else { return nil }
+		guard WaveformCache.localFile(url) != nil, let first = opener(url) else { return nil }
 
-		var properties: [AnyHashable: Any] = [:]
-		_ = Self.call(url) { properties = first.decoder.properties() ?? [:] }
-		let track = Track(rate: (properties["sampleRate"] as? NSNumber)?.doubleValue ?? 0,
-		                  totalFrames: (properties["totalFrames"] as? NSNumber)?.intValue ?? 0,
-		                  lossless: (properties["encoding"] as? String) == "lossless")
-		let seekable = (properties["seekable"] as? NSNumber)?.boolValue ?? false
-		let synthesized = (properties["encoding"] as? String) == "synthesized"
+		let track = first.properties
 		let longEnough = track.rate > 0 && Double(track.totalFrames) >= track.rate * Self.shortestSplitSeconds
-		let segments = seekable && !synthesized && longEnough ? min(max(ProcessInfo.processInfo.activeProcessorCount, 1), Self.maximumSegments) : 1
+		let segments = track.seekable && !track.synthesized && longEnough ? min(max(ProcessInfo.processInfo.activeProcessorCount, 1), Self.maximumSegments) : 1
 
 		let accumulator = Accumulator(progressive: track.totalFrames >= Waveform.bucketCount)
 		let reporter = ProgressReporter(accumulator: accumulator, interval: Self.progressInterval, report: progress)
 
 		guard segments > 1 else {
-			read(first, track: track, from: 0, to: nil, into: accumulator, reporter: reporter)
-			close(first)
+			read(first, into: accumulator, reporter: reporter)
+			first.close()
 			return cancelled.isSet ? nil : accumulator.finalWaveform()
 		}
 
@@ -119,154 +95,79 @@ public final class WaveformScanner {
 		DispatchQueue.concurrentPerform(iterations: segments) { segment in
 			let start = track.totalFrames * segment / segments
 			let end = segment == segments - 1 ? nil : track.totalFrames * (segment + 1) / segments
-			guard let opened = segment == 0 ? first : open() else { return failed.set() }
-			defer { close(opened) }
-			var reached = 0
+			guard let reader = segment == 0 ? first : opener(url) else { return failed.set() }
+			defer { reader.close() }
 			if start > 0 {
-				_ = Self.call(url) { reached = opened.decoder.seek(start) }
+				let reached = reader.seek(to: start)
 				// Short of the start would only overlap the segment before;
 				// past it, or failed, would leave a gap.
 				guard reached >= 0, reached <= start + Int(track.rate) / 10 else { return failed.set() }
 			}
+			reader.limit(to: end)
 			// A segment that runs out before the next one begins finds the
 			// track shorter than the decoder said, as a file cut short of the
 			// length in its header is: the segments after it seek into
 			// nothing, so it is read from start to end instead.
-			if !read(opened, track: track, from: reached, to: end, into: accumulator, reporter: reporter), end != nil {
+			if !read(reader, into: accumulator, reporter: reporter), end != nil {
 				failed.set()
 			}
 		}
 		guard !cancelled.isSet else { return nil }
 		if failed.isSet {
 			// A segment could not be read: start to end instead.
-			guard let opened = open() else { return nil }
+			guard let reader = opener(url) else { return nil }
 			accumulator.reset()
-			read(opened, track: track, from: 0, to: nil, into: accumulator, reporter: reporter)
-			close(opened)
+			read(reader, into: accumulator, reporter: reporter)
+			reader.close()
 			guard !cancelled.isSet else { return nil }
 		}
 		return accumulator.finalWaveform()
 	}
 
-	/// After one converted block: next block, no frames left, or the segment's end reached.
-	private enum BlockStep {
-		case next, stop, done
-	}
-
-	/// What the decoder said of the track.
-	private struct Track {
-		let rate: Double
-		let totalFrames: Int
-		let lossless: Bool
-	}
-
-	/// Decodes from frame `start` (as the decoder counts them) until frame
-	/// `end`, or the end of the track, folding each block to mono into the
-	/// accumulator. False if the decoder ran out first.
+	/// Reads until the reader's end, or the end of the track, folding each
+	/// block to mono into the accumulator. False if the decoder ran out
+	/// first.
 	@discardableResult
-	private func read(_ opened: Opened, track: Track, from start: Int, to end: Int?, into accumulator: Accumulator, reporter: ProgressReporter) -> Bool {
-		let decoder = opened.decoder
-		let converter = ChunkList()
+	private func read(_ reader: TrackReader, into accumulator: Accumulator, reporter: ProgressReporter) -> Bool {
 		var downmix: DownmixProcessor?
-		var downmixFormat: AudioStreamBasicDescription?
+		var downmixFormat: (rate: Double, channels: Int)?
 		var mono: [Float] = []
-		// In frames at the rate the blocks come out at: DSD comes out
-		// decimated, so the decoder's frames are scaled to it.
-		var position = 0.0
 		var framesPerBucket = 0.0
-		var stop = Double.infinity
 
 		while !cancelled.isSet {
-			var chunk: AudioChunk?
-			guard Self.call(url, { chunk = autoreleasepool { decoder.readAudio() } }), let chunk, chunk.frameCount() > 0 else {
-				return false
-			}
-			chunk.lossless = track.lossless
-			converter.add(chunk)
-			while !converter.isEmpty(), !cancelled.isSet {
-				// The block's temporaries (the float chunk, its data) go per block: drained only per readAudio, a
-				// decoder that hands over small chunks piled up the whole track here (hundreds of MB)
-				let step = autoreleasepool { () -> BlockStep in
-					let floats = converter.removeSamples(asFloat32: 4096)
-					let frames = floats.frameCount()
-					guard frames > 0 else { return .stop }
-					let format = floats.format
-					let channels = Int(format.mChannelsPerFrame)
-					let data = floats.removeSamples(frames)
-
-					if framesPerBucket == 0 {
-						let rate = format.mSampleRate
-						let scale = track.rate > 0 ? rate / track.rate : 1
-						position = Double(start) * scale
-						if track.totalFrames > 0 {
-							let total = Double(track.totalFrames) * scale
-							framesPerBucket = accumulator.isProgressive ? total / Double(Waveform.bucketCount) : Double(Self.unknownLengthBlock)
-							stop = end.map { Double($0) * scale } ?? total * 1.01 + rate
-						} else {
-							framesPerBucket = Double(Self.unknownLengthBlock)
-							stop = Self.unknownLengthLimit * rate
-						}
-					}
-
-					if mono.count < frames {
-						mono = [Float](repeating: 0, count: frames)
-					}
-					if channels > 1 {
-						if downmix == nil || downmixFormat.map({ !Self.sameFormat($0, format) }) ?? true {
-							let config = floats.channelConfig != 0 ? floats.channelConfig : AudioChunk.guessChannelConfig(UInt32(channels))
-							downmix = DownmixProcessor(inputFormat: Self.floatFormat(rate: format.mSampleRate, channels: channels), inputConfig: config,
-							                           andOutputFormat: Self.floatFormat(rate: format.mSampleRate, channels: 1), outputConfig: UInt32(AudioChannelFrontCenter))
-							downmixFormat = format
-						}
-						data.withUnsafeBytes { input in
-							mono.withUnsafeMutableBufferPointer { output in
-								downmix?.process(input.baseAddress!, frameCount: frames, output: output.baseAddress!)
-							}
-						}
-					} else {
-						data.withUnsafeBytes { input in
-							mono.withUnsafeMutableBytes { output in
-								output.copyMemory(from: UnsafeRawBufferPointer(rebasing: input.prefix(frames * MemoryLayout<Float>.size)))
-							}
-						}
-					}
-
-					// Not past the segment's end, which the next segment reads.
-					let counted = min(frames, max(0, Int((stop - position).rounded(.up))))
-					mono.withUnsafeBufferPointer { accumulator.add(UnsafeBufferPointer(rebasing: $0.prefix(counted)), at: Int(position), framesPerBucket: framesPerBucket) }
-					position += Double(frames)
-					reporter.tick()
-					if position >= stop { return .done }
-					return .next
+			let step = reader.read { block in
+				if framesPerBucket == 0 {
+					framesPerBucket = accumulator.isProgressive ? block.totalFrames / Double(Waveform.bucketCount) : Double(Self.unknownLengthBlock)
 				}
-				if step == .stop { break }
-				if step == .done { return true }
+				let frames = block.frames
+				if mono.count < frames {
+					mono = [Float](repeating: 0, count: frames)
+				}
+				if block.channels > 1 {
+					if downmix == nil || downmixFormat.map({ $0.rate != block.rate || $0.channels != block.channels }) ?? true {
+						downmix = DownmixProcessor(inputFormat: TrackReader.floatFormat(rate: block.rate, channels: block.channels), inputConfig: block.channelConfig,
+						                           andOutputFormat: TrackReader.floatFormat(rate: block.rate, channels: 1), outputConfig: UInt32(AudioChannelFrontCenter))
+						downmixFormat = (block.rate, block.channels)
+					}
+					mono.withUnsafeMutableBufferPointer { output in
+						downmix?.process(block.samples.baseAddress!, frameCount: frames, output: output.baseAddress!)
+					}
+				} else {
+					mono.withUnsafeMutableBufferPointer { output in
+						_ = output.initialize(from: block.samples)
+					}
+				}
+				// Not past the segment's end, which the next segment reads.
+				mono.withUnsafeBufferPointer { accumulator.add(UnsafeBufferPointer(rebasing: $0.prefix(block.counted)), at: Int(block.position), framesPerBucket: framesPerBucket) }
+				reporter.tick()
+			}
+			switch step {
+			case .block: continue
+			case .reachedEnd: return true
+			case .ended: return false
 			}
 		}
 		return false
-	}
-
-	/// Runs a call into the plugins, which may raise an Objective-C
-	/// exception; false if one did.
-	private static func call(_ url: URL, _ body: () -> Void) -> Bool {
-		if let exception = CogCatchException(body) {
-			NSLog("A plugin raised %@ scanning %@: %@", exception.name.rawValue, url.absoluteString, exception.reason ?? "")
-			return false
-		}
-		return true
-	}
-
-	private static func sameFormat(_ a: AudioStreamBasicDescription, _ b: AudioStreamBasicDescription) -> Bool {
-		a.mSampleRate == b.mSampleRate && a.mChannelsPerFrame == b.mChannelsPerFrame
-	}
-
-	private static func floatFormat(rate: Double, channels: Int) -> AudioStreamBasicDescription {
-		let bytesPerFrame = UInt32(MemoryLayout<Float>.size * channels)
-		return AudioStreamBasicDescription(mSampleRate: rate, mFormatID: kAudioFormatLinearPCM,
-		                                   mFormatFlags: kAudioFormatFlagsNativeFloatPacked,
-		                                   mBytesPerPacket: bytesPerFrame, mFramesPerPacket: 1,
-		                                   mBytesPerFrame: bytesPerFrame, mChannelsPerFrame: UInt32(channels),
-		                                   mBitsPerChannel: 32, mReserved: 0)
 	}
 }
 

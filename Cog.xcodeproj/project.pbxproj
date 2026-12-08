@@ -30,6 +30,7 @@
 		0A67EED0306E3AC100DADC34 /* ListenBrainzAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A67EECF306E3AC100DADC34 /* ListenBrainzAPI.swift */; };
 		0A67EED7306E3AF400DADC34 /* ListenBrainzScrobbler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A67EED6306E3AF400DADC34 /* ListenBrainzScrobbler.swift */; };
 		0A67EED9306E3B2800DADC34 /* ListenBrainzPaneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A67EED8306E3B2800DADC34 /* ListenBrainzPaneView.swift */; };
+		27F993AA44A797752A3E3637 /* MusicAnalysisPaneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A6D89A1D385097F82FDB12 /* MusicAnalysisPaneView.swift */; };
 		0A6E6C6F308A81BA00E2ADA7 /* OutputMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6E6C6E308A81BA00E2ADA7 /* OutputMeter.swift */; };
 		0A6E713A308A829A00E2ADA7 /* VUMeterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6E7139308A829A00E2ADA7 /* VUMeterView.swift */; };
 		0A6E7142308A82B300E2ADA7 /* VUMeterWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6E7141308A82B300E2ADA7 /* VUMeterWindowController.swift */; };
@@ -975,6 +976,7 @@
 		0A67EECF306E3AC100DADC34 /* ListenBrainzAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenBrainzAPI.swift; sourceTree = "<group>"; };
 		0A67EED6306E3AF400DADC34 /* ListenBrainzScrobbler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenBrainzScrobbler.swift; sourceTree = "<group>"; };
 		0A67EED8306E3B2800DADC34 /* ListenBrainzPaneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenBrainzPaneView.swift; sourceTree = "<group>"; };
+		23A6D89A1D385097F82FDB12 /* MusicAnalysisPaneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicAnalysisPaneView.swift; sourceTree = "<group>"; };
 		0A6E6C6E308A81BA00E2ADA7 /* OutputMeter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputMeter.swift; sourceTree = "<group>"; };
 		0A6E7139308A829A00E2ADA7 /* VUMeterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VUMeterView.swift; path = Visualization/VUMeterView.swift; sourceTree = "<group>"; };
 		0A6E7141308A82B300E2ADA7 /* VUMeterWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VUMeterWindowController.swift; path = Visualization/VUMeterWindowController.swift; sourceTree = "<group>"; };
@@ -1856,6 +1858,7 @@
 				CEC0CAFE000000000000F204 /* RemoteControlPaneView.swift */,
 				CEC0CAFE000000000000F205 /* RemoteControlPaneAvailableView.swift */,
 				0A67EED8306E3B2800DADC34 /* ListenBrainzPaneView.swift */,
+				23A6D89A1D385097F82FDB12 /* MusicAnalysisPaneView.swift */,
 			);
 			name = Panes;
 			path = Preferences/Panes;
@@ -3269,6 +3272,7 @@
 				0A64CD343097FD8E00719211 /* WaveformWindowController.swift in Sources */,
 				0A64CD363097FD8E00719211 /* WaveformView.swift in Sources */,
 				0A67EED9306E3B2800DADC34 /* ListenBrainzPaneView.swift in Sources */,
+				27F993AA44A797752A3E3637 /* MusicAnalysisPaneView.swift in Sources */,
 				83E998722F7131140017AE33 /* TotalTimeTransformer.swift in Sources */,
 				835A8FD327957310005B3C39 /* json.c in Sources */,
 				B3D1D6060E7B49E78D1310B8 /* PreferencesModel.swift in Sources */,

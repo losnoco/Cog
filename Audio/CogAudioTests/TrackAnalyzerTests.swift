@@ -1,0 +1,281 @@
+//
+//  TrackAnalyzerTests.swift
+//  CogAudioTests
+//
+//  The track reader that the waveform scanner and the analyzer share, and
+//  Music Understanding run over tracks decoded the way Cog decodes them.
+//
+
+@testable import CogAudio
+import XCTest
+#if canImport(MusicUnderstanding)
+import MusicUnderstanding
+#endif
+
+/// A whole track in memory, interleaved float, handed over in uneven
+/// chunks as plugins do.
+final class MemoryTrackDecoder: NSObject, CogDecoder {
+	let samples: [Float]
+	let rate: Double
+	let channels: Int
+	let seekable: Bool
+	private var position = 0
+
+	init(samples: [Float], rate: Double, channels: Int, seekable: Bool) {
+		self.samples = samples
+		self.rate = rate
+		self.channels = channels
+		self.seekable = seekable
+	}
+
+	var frameCount: Int { samples.count / channels }
+
+	static func mimeTypes() -> [Any]! { [] }
+	static func fileTypes() -> [Any]! { [] }
+	static func fileTypeAssociations() -> [Any]! { [] }
+	static func priority() -> Float { 1 }
+
+	func properties() -> [AnyHashable: Any]! {
+		["sampleRate": rate, "channels": channels, "bitsPerSample": 32, "floatingPoint": true, "encoding": "lossless",
+		 "totalFrames": frameCount, "seekable": seekable]
+	}
+
+	func metadata() -> [AnyHashable: Any]! { [:] }
+
+	func readAudio() -> AudioChunk! {
+		let chunk = AudioChunk()
+		guard position < frameCount else { return chunk }
+		let count = min(1777, frameCount - position)
+		let bytesPerFrame = UInt32(4 * channels)
+		chunk.format = AudioStreamBasicDescription(mSampleRate: rate, mFormatID: kAudioFormatLinearPCM, mFormatFlags: kAudioFormatFlagsNativeFloatPacked,
+		                                           mBytesPerPacket: bytesPerFrame, mFramesPerPacket: 1, mBytesPerFrame: bytesPerFrame,
+		                                           mChannelsPerFrame: UInt32(channels), mBitsPerChannel: 32, mReserved: 0)
+		samples.withUnsafeBufferPointer { chunk.assignSamples($0.baseAddress! + position * channels, frameCount: count) }
+		position += count
+		return chunk
+	}
+
+	func open(_ source: CogSource!) -> Bool { true }
+	func seek(_ frame: Int) -> Int {
+		guard seekable else { return -1 }
+		position = min(frame, frameCount)
+		return position
+	}
+	func close() {}
+}
+
+enum TestSignal {
+	/// A sine on every channel, at `amplitude` (peak, linear).
+	static func sine(seconds: Double, rate: Double, channels: Int, frequency: Double, amplitude: Float) -> [Float] {
+		let frames = Int(seconds * rate)
+		var samples = [Float](repeating: 0, count: frames * channels)
+		for frame in 0..<frames {
+			let value = amplitude * Float(sin(2 * Double.pi * frequency * Double(frame) / rate))
+			for channel in 0..<channels {
+				samples[frame * channels + channel] = value
+			}
+		}
+		return samples
+	}
+
+	/// I–IV–V–I in C major, two seconds a chord, over and over: something
+	/// with a key, which a beat alone has not.
+	static func chords(seconds: Double, rate: Double, channels: Int) -> [Float] {
+		let progression: [[Double]] = [[261.63, 329.63, 392.00, 130.81], [349.23, 440.00, 523.25, 174.61],
+		                               [392.00, 493.88, 587.33, 98.00], [261.63, 329.63, 392.00, 130.81]]
+		let frames = Int(seconds * rate)
+		var samples = [Float](repeating: 0, count: frames * channels)
+		for frame in 0..<frames {
+			let t = Double(frame) / rate
+			let chord = progression[Int(t / 2) % progression.count]
+			let inChord = t.truncatingRemainder(dividingBy: 2)
+			let envelope = min(1, inChord * 50) * exp(-inChord * 0.8)
+			var value = 0.0
+			for frequency in chord {
+				value += sin(2 * .pi * frequency * t) + 0.3 * sin(4 * .pi * frequency * t)
+			}
+			let sample = Float(0.12 * envelope * value)
+			for channel in 0..<channels {
+				samples[frame * channels + channel] = sample
+			}
+		}
+		return samples
+	}
+
+	/// A kick-like thump on every beat and a hat between, over a bass note:
+	/// a plain beat at `bpm`, accented every four.
+	static func beat(seconds: Double, rate: Double, bpm: Double) -> [Float] {
+		let frames = Int(seconds * rate)
+		var samples = [Float](repeating: 0, count: frames * 2)
+		let beat = 60 / bpm * rate
+		for frame in 0..<frames {
+			let t = Double(frame) / rate
+			let inBeat = Double(frame).truncatingRemainder(dividingBy: beat)
+			let beatIndex = Int(Double(frame) / beat)
+			let accent: Double = beatIndex % 4 == 0 ? 1 : 0.7
+			let kickTime = inBeat / rate
+			let kick = accent * exp(-kickTime * 30) * sin(2 * .pi * (50 + 100 * exp(-kickTime * 40)) * kickTime)
+			let hatTime = (inBeat - beat / 2) / rate
+			let hat = hatTime >= 0 ? 0.15 * exp(-hatTime * 200) * (Double.random(in: -1...1)) : 0
+			let bass = 0.1 * sin(2 * .pi * 55 * t)
+			let value = Float(0.6 * kick + hat + bass)
+			samples[frame * 2] = value
+			samples[frame * 2 + 1] = value
+		}
+		return samples
+	}
+}
+
+final class TrackReaderTests: XCTestCase {
+	/// The scanner reads a seekable track in segments at once and an
+	/// unseekable one from start to end: both must come out the same.
+	func testASegmentedScanMatchesAWholeOne() throws {
+		var samples = TestSignal.sine(seconds: 60, rate: 44100, channels: 2, frequency: 440, amplitude: 1)
+		for frame in 0..<(samples.count / 2) {
+			let ramp = Float(frame) / Float(samples.count / 2)
+			samples[frame * 2] *= ramp
+			samples[frame * 2 + 1] *= ramp
+		}
+		let url = URL(fileURLWithPath: "/tmp/memory.wav")
+		func scan(seekable: Bool) throws -> Waveform {
+			let scanner = WaveformScanner(url: url, opener: { url in
+				TrackReader(url: url, source: nil, decoder: MemoryTrackDecoder(samples: samples, rate: 44100, channels: 2, seekable: seekable))
+			})
+			let done = expectation(description: "scanned")
+			var result: Waveform?
+			scanner.start(progress: { _ in }) { waveform in
+				result = waveform
+				done.fulfill()
+			}
+			wait(for: [done], timeout: 30)
+			return try XCTUnwrap(result)
+		}
+		let segmented = try scan(seekable: true)
+		let whole = try scan(seekable: false)
+		XCTAssertEqual(segmented.scanned, whole.scanned)
+		for i in 0..<Waveform.bucketCount {
+			XCTAssertEqual(segmented.maximum[i], whole.maximum[i], accuracy: 1e-4, "bucket \(i)")
+			XCTAssertEqual(segmented.rms[i], whole.rms[i], accuracy: 1e-4, "bucket \(i)")
+		}
+		// The ramp rises across the track.
+		XCTAssertLessThan(whole.maximum[10], whole.maximum[Waveform.bucketCount - 10])
+	}
+
+	func testTheReaderStopsAtItsLimit() {
+		let samples = TestSignal.sine(seconds: 2, rate: 48000, channels: 2, frequency: 440, amplitude: 0.5)
+		let reader = TrackReader(url: URL(fileURLWithPath: "/tmp/memory.wav"), source: nil,
+		                         decoder: MemoryTrackDecoder(samples: samples, rate: 48000, channels: 2, seekable: true))
+		XCTAssertEqual(reader.seek(to: 24000), 24000)
+		reader.limit(to: 36000)
+		var counted = 0
+		var step = TrackReader.Step.block
+		while step == .block {
+			step = reader.read { counted += $0.counted }
+		}
+		XCTAssertEqual(step, .reachedEnd)
+		XCTAssertEqual(counted, 12000)
+	}
+}
+
+#if canImport(MusicUnderstanding)
+@available(macOS 27, iOS 27, *)
+final class TrackAnalyzerTests: XCTestCase {
+	private func analyze(_ samples: [Float], rate: Double, channels: Int, types: Set<AnalysisType> = TrackAnalyzer.allTypes) async -> TrackAnalysis? {
+		let analyzer = TrackAnalyzer(url: URL(fileURLWithPath: "/tmp/memory.wav"), opener: { url in
+			TrackReader(url: url, source: nil, decoder: MemoryTrackDecoder(samples: samples, rate: rate, channels: channels, seekable: false))
+		})
+		return await analyzer.analyze(for: types)
+	}
+
+	/// A 1 kHz sine at −20 dBFS on both channels measures −20 LUFS by
+	/// BS.1770 (−23 per channel, +3 for two): the samples reach the session
+	/// at the right scale, rate and channel count.
+	func testLoudnessOfAKnownSine() async throws {
+		let amplitude = Float(pow(10, -20.0 / 20))
+		let samples = TestSignal.sine(seconds: 20, rate: 48000, channels: 2, frequency: 1000, amplitude: amplitude)
+		let analysis = try await XCTUnwrapAsync(await analyze(samples, rate: 48000, channels: 2, types: [.loudness]))
+		let loudness = try XCTUnwrap(analysis.integratedLoudness)
+		XCTAssertEqual(loudness, -20, accuracy: 0.5)
+		XCTAssertEqual(try XCTUnwrap(analysis.replayGain), 2, accuracy: 0.5)
+		XCTAssertEqual(analysis.duration, 20, accuracy: 0.01)
+	}
+
+	func testTempoOfAPlainBeat() async throws {
+		let samples = TestSignal.beat(seconds: 30, rate: 44100, bpm: 120)
+		let analysis = try await XCTUnwrapAsync(await analyze(samples, rate: 44100, channels: 2, types: [.rhythm]))
+		let bpm = try XCTUnwrap(analysis.beatsPerMinute)
+		XCTAssertEqual(bpm, 120, accuracy: 2)
+		XCTAssertGreaterThan(analysis.result.rhythm?.beats.count ?? 0, 50)
+	}
+
+	/// Surround at a high rate is folded to stereo and analyzed as is.
+	func testSurroundAtAHighRate() async throws {
+		let samples = TestSignal.sine(seconds: 10, rate: 96000, channels: 6, frequency: 1000, amplitude: 0.1)
+		let analysis = await analyze(samples, rate: 96000, channels: 6)
+		XCTAssertNotNil(analysis)
+		XCTAssertEqual(analysis?.duration ?? 0, 10, accuracy: 0.01)
+	}
+
+	func testTheKeyOfAProgression() async throws {
+		for channels in [1, 2] {
+			let samples = TestSignal.chords(seconds: 32, rate: 44100, channels: channels)
+			let analysis = try await XCTUnwrapAsync(await analyze(samples, rate: 44100, channels: channels, types: [.key]))
+			let key = try XCTUnwrap(analysis.key, "\(channels) channels")
+			XCTAssertEqual(key.tonic, .c, "\(channels) channels")
+			XCTAssertEqual(key.mode, .major, "\(channels) channels")
+		}
+	}
+
+	func testAllAnalysesOfAMonoTrack() async throws {
+		let beat = TestSignal.beat(seconds: 32, rate: 44100, bpm: 100)
+		let chords = TestSignal.chords(seconds: 32, rate: 44100, channels: 1)
+		let mono = chords.indices.map { beat[$0 * 2] + chords[$0] }
+		let analysis = try await XCTUnwrapAsync(await analyze(mono, rate: 44100, channels: 1))
+		XCTAssertNotNil(analysis.result.rhythm)
+		XCTAssertNotNil(analysis.result.key)
+		XCTAssertNotNil(analysis.result.loudness)
+		XCTAssertNotNil(analysis.result.pace)
+		XCTAssertNotNil(analysis.result.structure)
+		XCTAssertNotNil(analysis.result.instrumentActivity)
+	}
+
+	/// What is kept on disk reads back the same.
+	func testAnAnalysisSurvivesTheDisk() async throws {
+		let samples = TestSignal.beat(seconds: 20, rate: 44100, bpm: 120)
+		let analysis = try await XCTUnwrapAsync(await analyze(samples, rate: 44100, channels: 2))
+		let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension("analysis")
+		defer { try? FileManager.default.removeItem(at: file) }
+		TrackAnalysisCache.write(analysis, to: file)
+		let read = try XCTUnwrap(TrackAnalysisCache.read(file))
+		XCTAssertEqual(read.beatsPerMinute, analysis.beatsPerMinute)
+		XCTAssertEqual(read.result.rhythm?.beats, analysis.result.rhythm?.beats)
+		XCTAssertEqual(read.duration, analysis.duration)
+	}
+
+	/// Off, which it is until the person turns it on, nothing is analyzed.
+	func testNothingIsAnalyzedUnlessTurnedOn() async throws {
+		let defaults = UserDefaults.standard
+		let before = defaults.object(forKey: TrackAnalysisSettings.enabledKey)
+		defer { defaults.set(before, forKey: TrackAnalysisSettings.enabledKey) }
+		defaults.removeObject(forKey: TrackAnalysisSettings.enabledKey)
+		XCTAssertFalse(TrackAnalysisSettings.isEnabled)
+
+		let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension("wav")
+		try Data([0]).write(to: file)
+		defer { try? FileManager.default.removeItem(at: file) }
+		var opened = false
+		let analyzer = TrackAnalyzer(url: file, opener: { url in
+			opened = true
+			return TrackReader(url: url, source: nil, decoder: MemoryTrackDecoder(samples: [0, 0], rate: 44100, channels: 2, seekable: false))
+		})
+		let analysis = await TrackAnalysisCache.shared.analysis(for: file, analyzer: analyzer)
+		XCTAssertNil(analysis)
+		XCTAssertFalse(opened)
+	}
+}
+
+private func XCTUnwrapAsync<T>(_ value: @autoclosure () async throws -> T?, file: StaticString = #filePath, line: UInt = #line) async throws -> T {
+	let value = try await value()
+	return try XCTUnwrap(value, file: file, line: line)
+}
+#endif

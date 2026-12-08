@@ -58,6 +58,12 @@ struct PreferencePaneDescriptor: Identifiable {
                 body: AnyView(VisualizationsPaneView())
             ),
             PreferencePaneDescriptor(
+                title: "Music Analysis",
+                localizedTitle: NSLocalizedString("Music Analysis", comment: "Preference pane title"),
+                icon: paneIcon(system: "waveform.badge.magnifyingglass", legacy: "general"),
+                body: AnyView(MusicAnalysisPaneView())
+            ),
+            PreferencePaneDescriptor(
                 title: "Synthesis",
                 localizedTitle: NSLocalizedString("Synthesis", comment: "Preference pane title"),
                 icon: paneIcon(system: "pianokeys", legacy: "midi"),
