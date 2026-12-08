@@ -5,7 +5,9 @@
 //  The position slider's cell: while the waveform seek bar is on, it draws
 //  the playing track's waveform as the bar, the played part in the accent
 //  colour, with a slim playhead for the knob; a flat line while there is
-//  none (stopped, or not scanned yet). Otherwise it draws the stock slider.
+//  none (stopped, or not scanned yet). With Music Analysis on, the track's
+//  sections shade the bar behind it, in the Track Map's colors. Otherwise
+//  it draws the stock slider.
 //  It keeps no state (cells get copied); the slider redraws it when the
 //  waveform or a setting changes.
 //
@@ -49,6 +51,7 @@ final class WaveformSliderCell: TrackingCell {
 		let area = waveformArea(bar: rect)
 		let (peak, rms) = waveform.paths(in: area, columns: Int(area.width), logScale: defaults.bool(forKey: WaveformController.logScaleKey),
 		                                 rectified: defaults.bool(forKey: WaveformController.rectifiedKey), flipped: flipped)
+		drawSections(in: area, context: context)
 		let playhead = playheadX(in: area)
 		let accent = isEnabled ? NSColor.controlAccentColor : NSColor.secondaryLabelColor
 		let parts: [(clip: NSRect, peak: NSColor, rms: NSColor)] = [
@@ -65,6 +68,23 @@ final class WaveformSliderCell: TrackingCell {
 			context.setFillColor(part.rms.cgColor)
 			context.fillPath()
 			context.restoreGState()
+		}
+	}
+
+	/// A soft band per section, with a hairline between them so that two
+	/// of like color still read as two.
+	private func drawSections(in area: NSRect, context: CGContext) {
+		let sections = WaveformController.shared.sections
+		let span = maxValue - minValue
+		guard !sections.isEmpty, span > 0 else { return }
+		let alpha: CGFloat = isEnabled ? 0.2 : 0.1
+		for (index, section) in sections.enumerated() {
+			let from = area.minX + CGFloat(max(0, min(1, (section.start - minValue) / span))) * area.width
+			let to = area.minX + CGFloat(max(0, min(1, (section.end - minValue) / span))) * area.width
+			guard to - from > 1 else { continue }
+			let rgb = TrackMap.sectionRGB[index % TrackMap.sectionRGB.count]
+			context.setFillColor(NSColor(red: rgb.red, green: rgb.green, blue: rgb.blue, alpha: alpha).cgColor)
+			context.fill(NSRect(x: from + 0.5, y: area.minY, width: to - from - 1, height: area.height))
 		}
 	}
 

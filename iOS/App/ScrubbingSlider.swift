@@ -12,7 +12,8 @@
 //  stock slider does. VoiceOver gets a stock Slider in its place.
 //
 //  Given a waveform, it draws that as the track, the played part in the
-//  tint, with a slim playhead for the thumb.
+//  tint, with a slim playhead for the thumb; given the track's sections
+//  too, it shades them behind it, in the macOS Track Map's colors.
 //
 
 import CogAudio
@@ -26,6 +27,8 @@ struct ScrubbingSlider: View {
 	var tint: Color?
 	/// Drawn as the track in place of the stock one; nil for the stock one.
 	var waveform: Waveform?
+	/// Shaded behind the waveform, in the range's units.
+	var sections: [WaveformSection] = []
 	var logScale = true
 	var rectified = false
 	var onEditingChanged: (Bool) -> Void = { _ in }
@@ -33,7 +36,8 @@ struct ScrubbingSlider: View {
 	@State private var speed: ScrubSpeed?
 
 	var body: some View {
-		SliderRepresentable(value: $value, range: range, tint: tint, waveform: waveform.map { WaveformStyle(waveform: $0, logScale: logScale, rectified: rectified) },
+		SliderRepresentable(value: $value, range: range, tint: tint,
+		                    waveform: waveform.map { WaveformStyle(waveform: $0, logScale: logScale, rectified: rectified, sections: sections, range: range) },
 		                    onEditingChanged: onEditingChanged) { speed = $0 }
 			.frame(height: waveform == nil ? 32 : 44)
 			.accessibilityRepresentation {
@@ -120,11 +124,20 @@ private struct SliderRepresentable: UIViewRepresentable {
 	}
 }
 
+/// A section of the track, as Music Analysis found it.
+struct WaveformSection: Equatable {
+	var start: Double
+	var end: Double
+}
+
 /// A waveform and how to draw it.
 struct WaveformStyle: Equatable {
 	var waveform: Waveform
 	var logScale: Bool
 	var rectified: Bool
+	var sections: [WaveformSection] = []
+	/// What the sections' times run over.
+	var range: ClosedRange<Double> = 0...1
 }
 
 final class ScrubbingSliderView: UIView {
@@ -286,6 +299,7 @@ private final class WaveformTrackView: UIView {
 		let area = CGRect(x: span.lowerBound, y: bounds.minY, width: span.upperBound - span.lowerBound, height: bounds.height)
 		guard area.width > 0 else { return }
 		let (peak, rms) = style.waveform.paths(in: area, columns: Int(area.width), logScale: style.logScale, rectified: style.rectified, flipped: true)
+		drawSections(style, in: area, context: context)
 		let x = min(max(playhead, area.minX), area.maxX)
 		let parts: [(clip: CGRect, peak: UIColor, rms: UIColor)] = [
 			(CGRect(x: area.minX, y: area.minY, width: x - area.minX, height: area.height), tint.withAlphaComponent(0.5), tint),
@@ -304,5 +318,27 @@ private final class WaveformTrackView: UIView {
 		}
 		UIColor.label.setFill()
 		UIRectFill(CGRect(x: x - 1, y: area.minY, width: 2, height: area.height))
+	}
+
+	/// The colors sections take, in turn, as the macOS Track Map has them
+	/// (Visualization/TrackMap.swift): change both together.
+	private static let sectionRGB: [(red: CGFloat, green: CGFloat, blue: CGFloat)] = [
+		(0.36, 0.55, 0.95), (0.93, 0.55, 0.27), (0.45, 0.78, 0.47),
+		(0.80, 0.45, 0.85), (0.95, 0.78, 0.30), (0.35, 0.78, 0.82),
+	]
+
+	/// A soft band per section, with a hairline between them so that two
+	/// of like color still read as two.
+	private func drawSections(_ style: WaveformStyle, in area: CGRect, context: CGContext) {
+		let span = style.range.upperBound - style.range.lowerBound
+		guard !style.sections.isEmpty, span > 0 else { return }
+		for (index, section) in style.sections.enumerated() {
+			let from = area.minX + CGFloat(max(0, min(1, (section.start - style.range.lowerBound) / span))) * area.width
+			let to = area.minX + CGFloat(max(0, min(1, (section.end - style.range.lowerBound) / span))) * area.width
+			guard to - from > 1 else { continue }
+			let rgb = Self.sectionRGB[index % Self.sectionRGB.count]
+			context.setFillColor(UIColor(red: rgb.red, green: rgb.green, blue: rgb.blue, alpha: 0.22).cgColor)
+			context.fill(CGRect(x: from + 0.5, y: area.minY, width: to - from - 1, height: area.height))
+		}
 	}
 }

@@ -19,6 +19,11 @@ final class WaveformModel: ObservableObject {
 
 	/// The track's waveform so far; nil when off, stopped or unreadable.
 	@Published private(set) var waveform: Waveform?
+	/// The track's sections, in seconds, for the seek bar to shade; empty
+	/// until analyzed, or with Music Analysis off.
+	@Published private(set) var sections: [WaveformSection] = []
+	private var sectionsLoad: Task<Void, Never>?
+	private var analysisObserver: NSObjectProtocol?
 
 	private var url: URL?
 	/// The track's scan read nothing, so it is scanned again when it next
@@ -41,6 +46,9 @@ final class WaveformModel: ObservableObject {
 				self.load(self.url)
 			}
 		}
+		analysisObserver = NotificationCenter.default.addObserver(forName: TrackAnalysisSettings.didChangeNotification, object: nil, queue: .main) { [weak self] _ in
+			MainActor.assumeIsolated { self?.loadSections() }
+		}
 	}
 
 	/// The track that began playing, or nil when playback stops.
@@ -55,6 +63,7 @@ final class WaveformModel: ObservableObject {
 		url = newURL
 		scanFailed = false
 		waveform = nil
+		loadSections()
 		guard Self.isEnabled, let newURL else { return }
 		scanner = WaveformCache.shared.load(newURL, update: { [weak self] waveform in
 			guard let self, self.url == newURL else { return }
@@ -63,5 +72,22 @@ final class WaveformModel: ObservableObject {
 			guard let self, self.url == newURL else { return }
 			self.scanFailed = true
 		})
+	}
+
+	/// The playing track's sections, for the waveform seek bar to shade:
+	/// analyzed now if they are not kept yet, as Music Analysis is on.
+	private func loadSections() {
+		sectionsLoad?.cancel()
+		sectionsLoad = nil
+		if !sections.isEmpty {
+			sections = []
+		}
+		guard Self.isEnabled, TrackAnalysisSettings.isEnabled, let url else { return }
+		guard #available(iOS 27, *) else { return }
+		sectionsLoad = Task { [weak self] in
+			let analysis = await TrackAnalysisCache.shared.analysis(for: url)
+			guard let self, !Task.isCancelled, self.url == url, let analysis else { return }
+			self.sections = analysis.sections.map { WaveformSection(start: $0.start, end: $0.end) }
+		}
 	}
 }

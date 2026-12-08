@@ -865,7 +865,7 @@ private struct ProgressBar: View {
 		VStack(spacing: 4) {
 			ScrubbingSlider(value: Binding(get: { scrubbing ?? clock.position }, set: { scrubbing = $0 }),
 			                range: 0...max(length, 1), tint: tint, waveform: showWaveform ? waveform.waveform : nil,
-			                logScale: logScale, rectified: rectified) { editing in
+			                sections: waveform.sections, logScale: logScale, rectified: rectified) { editing in
 				if !editing, let target = scrubbing {
 					player.seek(to: target)
 					scrubbing = nil

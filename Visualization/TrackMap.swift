@@ -42,6 +42,14 @@ struct TrackMap {
 	let loudness: [Float]
 	let integratedLoudness: Float?
 
+	/// The colors sections take, in turn: the Track Map's blocks and the
+	/// waveform seek bar's shading. iOS's seek bar has the same, in
+	/// iOS/App/ScrubbingSlider.swift.
+	static let sectionRGB: [(red: Double, green: Double, blue: Double)] = [
+		(0.36, 0.55, 0.95), (0.93, 0.55, 0.27), (0.45, 0.78, 0.47),
+		(0.80, 0.45, 0.85), (0.95, 0.78, 0.30), (0.35, 0.78, 0.82),
+	]
+
 	/// The section the time falls in.
 	func section(at time: Double) -> (start: Double, end: Double)? {
 		sections.first { time >= $0.start && time < $0.end }

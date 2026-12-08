@@ -4,6 +4,7 @@
 //
 //  The playing track's waveform, for the seek bars to draw: loaded from the
 //  cache or scanned as each track begins, while the waveform seek bar is on.
+//  With Music Analysis on, its sections too, which the bar shades.
 //
 
 import CogAudio
@@ -24,6 +25,14 @@ import Foundation
 		didSet { NotificationCenter.default.post(name: Self.didChangeNotification, object: self) }
 	}
 
+	/// The track's sections, in seconds; empty until analyzed, or with
+	/// Music Analysis off.
+	private(set) var sections: [(start: Double, end: Double)] = [] {
+		didSet { NotificationCenter.default.post(name: Self.didChangeNotification, object: self) }
+	}
+
+	private var sectionsLoad: Task<Void, Never>?
+
 	private var url: URL?
 	/// The track's scan read nothing, so it is scanned again when it next
 	/// begins, rather than staying blank.
@@ -39,6 +48,11 @@ import Foundation
 		center.addObserver(self, selector: #selector(playbackDidBegin(_:)), name: .CogPlaybackDidBeginNotificiation, object: nil)
 		center.addObserver(self, selector: #selector(playbackDidStop(_:)), name: .CogPlaybackDidStopNotificiation, object: nil)
 		UserDefaults.standard.addObserver(self, forKeyPath: Self.enabledKey, options: [], context: nil)
+		center.addObserver(self, selector: #selector(analysisSettingsDidChange(_:)), name: TrackAnalysisSettings.didChangeNotification, object: nil)
+	}
+
+	@objc private func analysisSettingsDidChange(_ notification: Notification) {
+		loadSections()
 	}
 
 	nonisolated override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey: Any]?, context: UnsafeMutableRawPointer?) {
@@ -74,6 +88,7 @@ import Foundation
 		if waveform != nil {
 			waveform = nil
 		}
+		loadSections()
 		guard isEnabled, let newURL else { return }
 		scanner = WaveformCache.shared.load(newURL, update: { [weak self] waveform in
 			guard let self, self.url == newURL else { return }
@@ -82,5 +97,25 @@ import Foundation
 			guard let self, self.url == newURL else { return }
 			self.scanFailed = true
 		})
+	}
+
+	/// The playing track's sections, for the waveform seek bar to shade:
+	/// analyzed now if they are not kept yet, as Music Analysis is on.
+	private func loadSections() {
+		sectionsLoad?.cancel()
+		sectionsLoad = nil
+		if !sections.isEmpty {
+			sections = []
+		}
+		guard isEnabled, TrackAnalysisSettings.isEnabled, let url else { return }
+		#if canImport(MusicUnderstanding)
+		if #available(macOS 27, *) {
+			sectionsLoad = Task { [weak self] in
+				let analysis = await TrackAnalysisLoader.load(url)
+				guard let self, !Task.isCancelled, self.url == url, let analysis else { return }
+				self.sections = analysis.sections.map { ($0.start, $0.end) }
+			}
+		}
+		#endif
 	}
 }
