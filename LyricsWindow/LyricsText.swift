@@ -2,9 +2,9 @@
 //  LyricsText.swift
 //  Cog
 //
-//  An entry's lyrics: its own, those of a .lrc file beside it, or LRCLIB's
-//  when the lookup is on, following playback where they are timed. The
-//  macOS lyrics window and iOS's Now Playing share it.
+//  An entry's lyrics: its own, those of a .lrc or .txt file beside it, or
+//  LRCLIB's when the lookup is on, following playback where they are timed.
+//  The macOS lyrics window and iOS's Now Playing share it.
 //
 
 import CogPlaylist
@@ -39,7 +39,7 @@ struct LyricsText: View {
 	/// or off, asks again.
 	private struct Question: Hashable {
 		var own: String?
-		var file: URL?
+		var files: [URL]
 		var title: String?
 		var artist: String?
 		var album: String?
@@ -48,7 +48,7 @@ struct LyricsText: View {
 	}
 
 	private var question: Question {
-		Question(own: entry.unsyncedlyrics, file: Self.lrcFile(of: entry), title: entry.rawTitle, artist: entry.artist,
+		Question(own: entry.unsyncedlyrics, files: Self.lyricsFiles(of: entry), title: entry.rawTitle, artist: entry.artist,
 		         album: entry.album, duration: entry.length.doubleValue, lookupEnabled: lookupEnabled)
 	}
 
@@ -95,20 +95,24 @@ struct LyricsText: View {
 		.padding(8)
 	}
 
+	/// Timed lyrics come first, wherever they are; then a file beside the
+	/// track, which someone put there for it, ahead of the tag; then LRCLIB.
 	private func load(_ asked: Question) async {
 		let own = asked.own ?? ""
 		if SyncedLyrics(own) != nil {
 			show(own)
 			return
 		}
-		if let file = asked.file, let lrc = await Self.read(file), !lrc.isEmpty {
+		var files: [String] = []
+		for file in asked.files {
+			if let text = await LyricsFile.read(file), !LyricsFile.isBlank(text) {
+				files.append(text)
+			}
 			guard !Task.isCancelled else { return }
-			show(lrc)
-			return
 		}
-		guard !Task.isCancelled else { return }
-		if !own.isEmpty {
-			show(own)
+		if let lyrics = files.first(where: { SyncedLyrics($0) != nil })
+			?? (files + [own]).first(where: { !LyricsFile.isBlank($0) }) {
+			show(lyrics)
 			return
 		}
 		let shown = LyricsLookup.shared.displayText(title: asked.title, artist: asked.artist, album: asked.album,
@@ -124,22 +128,46 @@ struct LyricsText: View {
 		text = SyncedLyrics.plainText(from: lyrics)
 	}
 
-	/// Where a .lrc file would be: beside the file, under its name. A track
-	/// of a cue sheet or archive has none of its own.
-	private static func lrcFile(of entry: PlaylistEntry) -> URL? {
-		guard let url = entry.url, url.isFileURL, url.fragment == nil else { return nil }
-		return url.deletingPathExtension().appendingPathExtension("lrc")
+	/// Where lyrics files would be: beside the file, under its name, as .lrc
+	/// and then as .txt. A track of a cue sheet or archive has none of its own.
+	private static func lyricsFiles(of entry: PlaylistEntry) -> [URL] {
+		guard let url = entry.url, url.isFileURL, url.fragment == nil else { return [] }
+		let base = url.deletingPathExtension()
+		return ["lrc", "txt"].map { base.appendingPathExtension($0) }
 	}
+}
 
-	private static func read(_ file: URL) async -> String? {
+/// Reading a lyrics file beside a track.
+enum LyricsFile {
+	/// Larger than any lyrics; a file this big beside a track is something else.
+	private static let maxFileSize = 1 << 20
+
+	static func read(_ file: URL) async -> String? {
 		await Task.detached(priority: .userInitiated) {
 			#if os(macOS)
 			let broker = SandboxBroker.shared()
 			let access = broker.beginFolderAccess(file)
 			defer { broker.endFolderAccess(access) }
 			#endif
-			return try? String(contentsOf: file, encoding: .utf8)
+			guard let data = try? Data(contentsOf: file), data.count <= maxFileSize else { return nil }
+			return decode(data)
 		}.value
+	}
+
+	/// UTF-8 where it is, else whatever Foundation makes of it: a text file
+	/// of lyrics is as likely to be UTF-16 or a legacy encoding.
+	static func decode(_ data: Data) -> String? {
+		if let text = String(data: data, encoding: .utf8) {
+			return text.hasPrefix("\u{FEFF}") ? String(text.dropFirst()) : text
+		}
+		var converted: NSString?
+		let encoding = NSString.stringEncoding(for: data, encodingOptions: nil, convertedString: &converted,
+		                                       usedLossyConversion: nil)
+		return encoding == 0 ? nil : converted as String?
+	}
+
+	static func isBlank(_ text: String) -> Bool {
+		text.allSatisfy(\.isWhitespace)
 	}
 }
 
