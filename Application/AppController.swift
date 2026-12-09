@@ -199,7 +199,13 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 		// Wrap the xib-defined window content in an NSSplitViewController so the
 		// file tree becomes a native sidebar split view item.
 		do {
-			let savedFrame = mainWindow.frame
+			// Loading the nib grows the window past its saved frame by the
+			// title bar and toolbar, so the frame is restored from the
+			// defaults afterwards, not from the window. Nothing is saved in
+			// between, so the resizes along the way don't overwrite it.
+			let currentFrame = mainWindow.frame
+			let autosaveName = mainWindow.frameAutosaveName
+			mainWindow.setFrameAutosaveName("")
 			let playlistRoot = mainWindow.contentView!
 			mainWindow.contentView = NSView()
 
@@ -212,7 +218,11 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 			mainSplitViewController.setup(sidebarViewController: fileTreeViewController, contentViewController: MainActor.assumeIsolated { PaneManager.shared.dockViewController(withCenter: contentViewController) })
 			mainWindow.styleMask.insert(.fullSizeContentView)
 			mainWindow.contentViewController = mainSplitViewController
-			mainWindow.setFrame(savedFrame, display: false)
+			// Setting contentViewController resizes the window.
+			if !mainWindow.setFrameUsingName(autosaveName) {
+				mainWindow.setFrame(currentFrame, display: false)
+			}
+			mainWindow.setFrameAutosaveName(autosaveName)
 		}
 
 		(totalTimeField.cell as? NSCell)?.backgroundStyle = .raised
