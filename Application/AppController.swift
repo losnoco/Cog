@@ -9,7 +9,6 @@
 import Cocoa
 import CogAudio
 import MASShortcut
-import Sentry
 import UniformTypeIdentifiers
 
 #if COG_SPARKLE
@@ -359,36 +358,9 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 			let enabled = UserDefaults.standard.bool(forKey: "sentryConsented")
 			if enabled != consentLastEnabled {
 				if enabled {
-					SentrySDK.start { options in
-						options.dsn = "https://8d513c80b8d4859ee7681f30c1afba67@o4511625069658112.ingest.us.sentry.io/4512494178861056"
-						options.debug = true
-						options.enableAppHangTracking = false
-						options.enableMetricKit = true
-						options.enableLogs = true
-						options.configureProfiling = { profiling in
-							profiling.sessionSampleRate = 1.0
-							profiling.lifecycle = .trace
-						}
-						options.onLastRunStatusDetermined = { status, event in
-							if status == .didCrash, let event {
-								nonisolated(unsafe) let eventId = event.eventId
-								DispatchQueue.main.async {
-									let fbcon = FeedbackController()
-									fbcon.completionHandler = { sent in
-										if sent {
-											let feedback = SentryFeedback(message: fbcon.comments ?? "", name: fbcon.name ?? "", email: fbcon.email ?? "", source: .custom, associatedEventId: eventId, attachments: nil)
-											SentrySDK.capture(feedback: feedback)
-										}
-									}
-									fbcon.showWindow(nil)
-								}
-							}
-						}
-					}
+					Telemetry.start()
 				} else {
-					if SentrySDK.isEnabled {
-						SentrySDK.close()
-					}
+					Telemetry.stop()
 				}
 				consentLastEnabled = enabled
 			}

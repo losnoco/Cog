@@ -14,9 +14,10 @@ import AppKit
 // For instance, for the first option to get this treatment, we want time stretching to stay enabled
 // for existing installations, but disable itself by default on new installs, to spare processing.
 
-// Bump when the Sentry endpoint changes, so that users who consented to the
-// old one are asked again. Users who declined are never re-asked.
-let sentryConsentVersionCurrent = 2
+// Bump when the Sentry endpoint, or what is sent to it, changes, so that users
+// who consented to the old terms are asked again. Users who declined are never
+// re-asked. 3: performance traces, profiles, logs and metrics.
+let sentryConsentVersionCurrent = 3
 
 // Withdraw consent given to an older endpoint, so the prompt is shown again
 // and nothing is sent to the new one until it is answered. Idempotent, and

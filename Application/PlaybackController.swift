@@ -730,6 +730,7 @@ class PlaybackController: NSObject, @preconcurrency AudioPlayerDelegate, @unchec
 
 		if let pe {
 			NotificationCenter.default.post(name: Notification.Name("CogPlaybackDidBeginNotificiation"), object: pe)
+			Telemetry.trackStarted(pe)
 		}
 
 		let duration = (pe?.length as? NSNumber)?.doubleValue ?? 0
@@ -828,6 +829,9 @@ class PlaybackController: NSObject, @preconcurrency AudioPlayerDelegate, @unchec
 	func audioPlayer(_ player: AudioPlayer, setError status: NSNumber, toTrack userInfo: Any?) {
 		let pe = userInfo as? PlaylistEntry
 		pe?.error = status.boolValue
+		if status.boolValue, let pe {
+			Telemetry.trackFailed(pe)
+		}
 	}
 
 	@objc func playlistDidChange(_ p: PlaylistController) {

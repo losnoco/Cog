@@ -6791,13 +6791,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Would you like to allow Sentry to submit crash reports? You may turn this off again in Preferences. We won't ask you again."
+            "value" : "Would you like to send crash reports and performance data (traces, profiles, logs and metrics) to Sentry? File names, folder paths and the addresses of your streams are removed before anything is sent. You may turn this off again in Preferences. We won't ask you again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Te gustaría permitir que Sentry envíe informes de fallos? Puedes volver a desactivarlo en Preferencias. No te volveremos a preguntar."
+            "value" : "¿Te gustaría enviar a Sentry informes de fallos y datos de rendimiento (trazas, perfiles, registros y métricas)? Los nombres de archivo, las rutas de carpetas y las direcciones de tus transmisiones se eliminan antes de enviar nada. Puedes volver a desactivarlo en Preferencias. No te volveremos a preguntar."
           }
         }
       }
@@ -6807,13 +6807,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sentry crash collection"
+            "value" : "Crash reports and usage data"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Colección de fallos de Sentry"
+            "value" : "Informes de fallos y datos de uso"
           }
         }
       }
