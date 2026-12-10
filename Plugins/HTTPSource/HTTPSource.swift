@@ -9,10 +9,21 @@
 
 import CogAudio
 import Foundation
+import os
 import Security
+
+private let httpLog = Logger(subsystem: "org.cogx.cog", category: "HTTPSource")
 
 private let MAX_METADATA = 4096
 private let TIMEOUT: TimeInterval = 10 // in seconds
+
+// Reconnects: the first is immediate, later ones wait twice as long each time,
+// up to the maximum. A connection that delivers RETRY_RESET_BYTES counts as a
+// success and starts the count again.
+private let RETRY_MAX_ATTEMPTS = 8
+private let RETRY_DELAY_INITIAL: TimeInterval = 0.5
+private let RETRY_DELAY_MAX: TimeInterval = 8
+private let RETRY_RESET_BYTES = 64 * 1024
 
 private let HTTP_STREAMING_BUFFER_SIZE_DEFAULT = 0x40000
 private let HTTP_STREAMING_BUFFER_SIZE_MIN = 0x10000
@@ -92,6 +103,9 @@ class HTTPSource: NSObject, CogHTTPSource, URLSessionDelegate, URLSessionDataDel
 	private var gotmetadata = false // got some metadata
 	private var continuousStream = false // stream-style source; reconnect clean socket closes instead of EOF
 	private var retryOverlapMatched = false // retry stream aligned against the snapshot
+	private var retryAttempts = 0 // reconnects since the last connection that delivered data
+	private var retryNotBefore: Date? // when the scheduled reconnect may start
+	private var bytesSinceConnect = 0
 
 	override init() {
 		super.init()
@@ -734,6 +748,19 @@ class HTTPSource: NSObject, CogHTTPSource, URLSessionDelegate, URLSessionDataDel
 	}
 
 	private func scheduleRetryLocked() {
+		if status == .aborted {
+			return
+		}
+		retryAttempts += 1
+		if retryAttempts > RETRY_MAX_ATTEMPTS {
+			httpLog.error("Giving up after \(RETRY_MAX_ATTEMPTS, privacy: .public) reconnects")
+			status = .aborted
+			dataTask?.cancel()
+			return
+		}
+		let delay = retryAttempts == 1 ? 0 : min(RETRY_DELAY_INITIAL * pow(2, Double(retryAttempts - 2)), RETRY_DELAY_MAX)
+		retryNotBefore = Date().addingTimeInterval(delay)
+
 		if continuousStream || length < 0 {
 			if retryOverlapSize > 0 {
 				retryOverlapRollbackCandidatesLocked()
@@ -783,10 +810,17 @@ class HTTPSource: NSObject, CogHTTPSource, URLSessionDelegate, URLSessionDataDel
 			// Run the thread loop to handle seeks and retries
 			while true {
 				mutex.lock()
-				if status == .seek || status == .retry {
+				if status == .retry, let retryNotBefore, Date() < retryNotBefore {
+					// Backing off before the next reconnect
+				} else if status == .seek || status == .retry {
 					let retrying = status == .retry
 					skipbytes = 0
 					status = .initial
+					retryNotBefore = nil
+					bytesSinceConnect = 0
+					if !retrying {
+						retryAttempts = 0
+					}
 
 					if let dataTask {
 						dataTask.cancel()
@@ -868,6 +902,15 @@ class HTTPSource: NSObject, CogHTTPSource, URLSessionDelegate, URLSessionDataDel
 			completionHandler(.allow)
 			return
 		}
+
+		// An error response's body is not the stream. Cancelling fails the open,
+		// or schedules a reconnect if the stream was already playing.
+		if httpResponse.statusCode >= 300 {
+			httpLog.error("HTTP status \(httpResponse.statusCode, privacy: .public)")
+			mutex.unlock()
+			completionHandler(.cancel)
+			return
+		}
 		let headers = httpResponse.allHeaderFields
 
 		// Check for ICY response
@@ -911,6 +954,12 @@ class HTTPSource: NSObject, CogHTTPSource, URLSessionDelegate, URLSessionDataDel
 	func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
 		mutex.lock()
 		let stale = (dataTask != self.dataTask || needAbort)
+		if !stale {
+			bytesSinceConnect += data.count
+			if bytesSinceConnect >= RETRY_RESET_BYTES {
+				retryAttempts = 0
+			}
+		}
 		mutex.unlock()
 
 		if stale {
@@ -1057,6 +1106,9 @@ class HTTPSource: NSObject, CogHTTPSource, URLSessionDelegate, URLSessionDataDel
 		gotsomeheader = false
 		continuousStream = false
 		retryOverlapClear()
+		retryAttempts = 0
+		retryNotBefore = nil
+		bytesSinceConnect = 0
 
 		Thread.detachNewThreadSelector(#selector(urlSessionThreadEntry(_:)), toTarget: self, with: nil)
 
