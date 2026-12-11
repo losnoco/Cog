@@ -302,23 +302,35 @@ static void *playlistControllerContext = &playlistControllerContext;
 	}
 }
 
+// Runs on the view context's queue. Core Data raises an exception, rather than
+// returning an error, for an optimistic-locking failure the merge policy can't
+// resolve, such as a row deleted from the store under the context (COG-K).
+// Losing this save is better than crashing, often at quit; the report says
+// which objects conflicted.
+- (void)saveViewContext {
+	NSManagedObjectContext *moc = self.persistentContainer.viewContext;
+	NSError *error = nil;
+	@try {
+		[moc save:&error];
+	} @catch(NSException *exception) {
+		ALog(@"Exception committing playlist storage: %@: %@\n%@", exception.name, exception.reason, [PlaylistSaveTelemetry conflictSummaryFor:exception.userInfo]);
+		[PlaylistSaveTelemetry reportSaveException:exception];
+		return;
+	}
+	if(error) {
+		ALog(@"Error committing playlist storage: %@", [error localizedDescription]);
+	}
+}
+
 - (void)commitPersistentStore {
 	[self.persistentContainer.viewContext performBlockAndWait:^{
-		NSError *error = nil;
-		[self.persistentContainer.viewContext save:&error];
-		if(error) {
-			ALog(@"Error committing playlist storage: %@", [error localizedDescription]);
-		}
+		[self saveViewContext];
 	}];
 }
 
 - (void)commitPersistentStoreAsync {
 	[self.persistentContainer.viewContext performBlock:^{
-		NSError *error = nil;
-		[self.persistentContainer.viewContext save:&error];
-		if(error) {
-			ALog(@"Error committing playlist storage: %@", [error localizedDescription]);
-		}
+		[self saveViewContext];
 	}];
 }
 

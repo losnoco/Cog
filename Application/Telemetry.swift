@@ -6,6 +6,7 @@
 //  everything Sentry sends.
 //
 
+import CoreData
 import Foundation
 @preconcurrency import Sentry
 
@@ -290,5 +291,77 @@ enum TelemetryScrubber {
 				}
 			}
 		}
+	}
+}
+
+// MARK: - Playlist storage
+
+/// Reports a playlist save that Core Data refused by raising an exception.
+///
+/// Only entity names, attribute names and version numbers are sent, never the
+/// values: those are the user's file names, titles and paths.
+@objcMembers
+final class PlaylistSaveTelemetry: NSObject {
+	/// One line per conflict, without any attribute values.
+	static func conflictSummary(for userInfo: [AnyHashable: Any]?) -> String {
+		conflicts(in: userInfo).map { conflict in
+			conflict.map { "\($0.key)=\($0.value)" }.sorted().joined(separator: " ")
+		}.joined(separator: "\n")
+	}
+
+	static func reportSaveException(_ exception: NSException) {
+		guard SentrySDK.isEnabled else { return }
+		let conflicts = conflicts(in: exception.userInfo)
+		let event = Event(level: .error)
+		event.message = SentryMessage(formatted: "Playlist save raised \(exception.name.rawValue)")
+		event.fingerprint = ["playlist-save-exception", exception.name.rawValue]
+		event.tags = ["playlist.save": "exception"]
+		event.extra = [
+			"exception.name": exception.name.rawValue,
+			"conflict.count": conflicts.count,
+			"conflicts": conflicts,
+		]
+		SentrySDK.capture(event: event)
+	}
+
+	private static func conflicts(in userInfo: [AnyHashable: Any]?) -> [[String: String]] {
+		guard let list = userInfo?["conflictList"] as? [Any] else { return [] }
+		return list.map { item -> [String: String] in
+			if let conflict = item as? NSMergeConflict {
+				return describe(conflict)
+			}
+			if let conflict = item as? NSConstraintConflict {
+				return [
+					"kind": "constraint",
+					"entity": conflict.databaseObject?.entity.name ?? conflict.conflictingObjects.first?.entity.name ?? "?",
+					"constraint": conflict.constraint.sorted().joined(separator: ","),
+					"objects": String(conflict.conflictingObjects.count),
+				]
+			}
+			return ["kind": String(describing: type(of: item))]
+		}
+	}
+
+	private static func describe(_ conflict: NSMergeConflict) -> [String: String] {
+		let object = conflict.sourceObject
+		var out: [String: String] = [
+			"kind": "merge",
+			"entity": object.entity.name ?? "?",
+			"oldVersion": String(conflict.oldVersionNumber),
+			"newVersion": String(conflict.newVersionNumber),
+			// A missing persisted snapshot means the row is gone from the store.
+			"deletedInStore": String(conflict.persistedSnapshot == nil),
+			"deletedInContext": String(object.isDeleted),
+			"inserted": String(object.isInserted),
+			"changedKeys": object.changedValues().keys.sorted().joined(separator: ","),
+		]
+		if let persisted = conflict.persistedSnapshot, let cached = conflict.cachedSnapshot ?? conflict.objectSnapshot {
+			let keys = Set(persisted.keys).union(cached.keys)
+			let differing = keys.filter { key in
+				!((persisted[key] as? NSObject)?.isEqual(cached[key]) ?? (cached[key] == nil))
+			}
+			out["storeChangedKeys"] = differing.sorted().joined(separator: ",")
+		}
+		return out
 	}
 }
