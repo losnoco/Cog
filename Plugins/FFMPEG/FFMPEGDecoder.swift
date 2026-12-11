@@ -642,8 +642,9 @@ class FFMPEGDecoder: NSObject, CogDecoder {
 	}
 
 	private func updateID3Metadata() {
-		guard let lastReadPacket else { return }
-		let tag = Data(bytes: lastReadPacket.pointee.data, count: Int(lastReadPacket.pointee.size))
+		// After a failed av_read_frame the packet is blank: no data, and stream 0
+		guard let lastReadPacket, let data = lastReadPacket.pointee.data, lastReadPacket.pointee.size > 0 else { return }
+		let tag = Data(bytes: data, count: Int(lastReadPacket.pointee.size))
 		if let tagReader = NSClassFromString("TagLibID3v2Reader") as? NSObject.Type,
 		   tagReader.responds(to: Selector(("metadataForTag:"))) {
 			let newID3 = tagReader.perform(Selector(("metadataForTag:")), with: tag)?.takeUnretainedValue() as? NSDictionary ?? [:]
@@ -656,8 +657,9 @@ class FFMPEGDecoder: NSObject, CogDecoder {
 	}
 
 	private func updateArtwork() {
-		guard let lastReadPacket else { return }
-		let newAlbumArt = Data(bytes: lastReadPacket.pointee.data, count: Int(lastReadPacket.pointee.size))
+		// After a failed av_read_frame the packet is blank: no data, and stream 0
+		guard let lastReadPacket, let data = lastReadPacket.pointee.data, lastReadPacket.pointee.size > 0 else { return }
+		let newAlbumArt = Data(bytes: data, count: Int(lastReadPacket.pointee.size))
 		if newAlbumArt != albumArt {
 			albumArt = newAlbumArt
 			if !seekable {
