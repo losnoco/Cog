@@ -53,7 +53,7 @@ class PlaybackController: NSObject, @preconcurrency AudioPlayerDelegate, @unchec
 	@objc let audioPlayer = AudioPlayer()
 
 	@objc dynamic var playbackStatus: CogStatus = .stopped
-	@objc var progressOverall: Progress?
+	@objc dynamic var progressOverall: Progress?
 	@objc var progressJob: Progress?
 	@objc var progressMetadata: Progress?
 

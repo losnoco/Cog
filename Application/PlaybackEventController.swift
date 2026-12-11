@@ -47,7 +47,7 @@ final class PlaybackEventController: NSObject, UNUserNotificationCenterDelegate,
 		initDefaults()
 
 		let center = UNUserNotificationCenter.current()
-		center.requestAuthorization(options: .alert) { [self] granted, _ in
+		center.requestAuthorization(options: [.alert, .badge]) { [self] granted, _ in
 			didGainUN = granted
 
 			if granted {
