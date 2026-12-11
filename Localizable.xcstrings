@@ -1046,7 +1046,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Números en la vista simple:"
+            "value" : "Números en la playlist simple:"
           }
         }
       }
@@ -7003,7 +7003,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostrar carátulas en la vista simple"
+            "value" : "Mostrar carátulas en la playlist simple"
           }
         }
       }
@@ -8610,7 +8610,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usar la vista simple de la lista de reproducción"
+            "value" : "Usar la playlist simple"
           }
         }
       }
