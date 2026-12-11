@@ -1465,6 +1465,28 @@
         }
       }
     },
+    "Numbers" : {
+      "comment" : "Playlist menu: what number each row shows before its title",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Números"
+          }
+        }
+      }
+    },
+    "Position" : {
+      "comment" : "Playlist menu: number rows by their place in the playlist",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posición"
+          }
+        }
+      }
+    },
     "https://" : {
       "localizations" : {
         "es" : {

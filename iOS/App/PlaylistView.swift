@@ -13,6 +13,7 @@ struct PlaylistView: View {
 	@EnvironmentObject private var locations: MusicLocations
 	@EnvironmentObject private var ui: AppUI
 	@AppStorage("showsPlaylistArt") private var showsArt = true
+	@AppStorage(TrackNumbering.key) private var numbering = TrackNumbering.off
 	@State private var addingCount = 0
 	@State private var confirmsClear = false
 	@State private var query = ""
@@ -44,13 +45,15 @@ struct PlaylistView: View {
 	}
 
 	var body: some View {
+		let positionDigits = max(2, String(model.entries.count).count)
+		let multiDiscAlbums = numbering == .track ? TrackNumbering.multiDiscAlbums(in: model.entries) : []
 		ScrollViewReader { proxy in
 			List {
 				ForEach(shown, id: \.objectID) { entry in
 					Button {
 						player.play(entry)
 					} label: {
-						EntryRow(entry: entry)
+						EntryRow(entry: entry, numbering: numbering, positionDigits: positionDigits, multiDiscAlbums: multiDiscAlbums)
 					}
 					.listRowBackground(ui.added.contains(entry.objectID) ? Color.accentColor.opacity(0.2) : nil)
 					.contextMenu {
@@ -163,6 +166,12 @@ struct PlaylistView: View {
 						Button("File Name") { model.sort { $0.filename.localizedStandardCompare($1.filename) == .orderedAscending } }
 					}
 					Toggle("Album Art", systemImage: "photo", isOn: $showsArt)
+					Picker("Numbers", systemImage: "number", selection: $numbering) {
+						Text("Off").tag(TrackNumbering.off)
+						Text("Position").tag(TrackNumbering.position)
+						Text("Track").tag(TrackNumbering.track)
+					}
+					.pickerStyle(.menu)
 					Button("Add from Cog's Folder", systemImage: "folder") { addMusicFolder() }
 					Button("Add URL", systemImage: "link") { ui.addsURL = true }
 					Button("Reload Tags", systemImage: "arrow.clockwise") {
@@ -250,8 +259,36 @@ struct PlaylistView: View {
 	}
 }
 
+/// What number the playlist's rows show before the title.
+enum TrackNumbering: String {
+	static let key = "playlistNumbering"
+
+	/// None.
+	case off
+	/// The row's place in the playlist: "01.", "02.", and so on.
+	case position
+	/// The track tag, after the disc tag on an album with more than one
+	/// disc: "01", or "1.01" then "2.01".
+	case track
+
+	/// An album as the track numbering groups them: album artist (or
+	/// artist) and album.
+	static func albumKey(of entry: PlaylistEntry) -> String {
+		(entry.albumartist ?? entry.artist ?? "") + "\u{1F}" + (entry.album ?? "")
+	}
+
+	/// The albums of `entries` that have a track on a disc after the first.
+	static func multiDiscAlbums(in entries: [PlaylistEntry]) -> Set<String> {
+		Set(entries.filter { $0.disc > 1 }.map(albumKey))
+	}
+}
+
 private struct EntryRow: View {
 	@ObservedObject var entry: PlaylistEntry
+	let numbering: TrackNumbering
+	/// How many digits a position has, so every row's lines up.
+	let positionDigits: Int
+	let multiDiscAlbums: Set<String>
 	@EnvironmentObject private var player: Player
 	@AppStorage("showsPlaylistArt") private var showsArt = true
 
@@ -261,6 +298,11 @@ private struct EntryRow: View {
 				.frame(width: 18)
 			if showsArt {
 				ArtworkView(entry: entry, size: 40, cornerRadius: 4)
+			}
+			if let number {
+				Text(number)
+					.monospacedDigit()
+					.foregroundStyle(.secondary)
 			}
 			VStack(alignment: .leading, spacing: 2) {
 				Text(entry.title)
@@ -281,6 +323,22 @@ private struct EntryRow: View {
 			}
 		}
 		.contentShape(Rectangle())
+	}
+
+	private var number: String? {
+		switch numbering {
+		case .off:
+			return nil
+		case .position:
+			let position = String(entry.index + 1)
+			return String(repeating: "0", count: max(0, positionDigits - position.count)) + position + "."
+		case .track:
+			guard entry.track > 0 else { return nil }
+			if entry.disc > 0, multiDiscAlbums.contains(TrackNumbering.albumKey(of: entry)) {
+				return String(format: "%d.%02d", entry.disc, entry.track)
+			}
+			return String(format: "%02d", entry.track)
+		}
 	}
 
 	private var subtitle: String? {
