@@ -693,6 +693,7 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 		d["boldPlayingTrack"] = true
 		d["playlistSimpleLayout"] = false
 		d["playlistSimpleLayoutArt"] = true
+		d["playlistSimpleLayoutNumbering"] = "off"
 		d["suspendOutputOnPause"] = true
 		d["enableFading"] = true
 		d["exclusiveIntegerOutput"] = false

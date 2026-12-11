@@ -1029,6 +1029,50 @@
         }
       }
     },
+    "None" : {
+      "comment" : "Playlist preferences: the simple layout's rows show no number",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguno"
+          }
+        }
+      }
+    },
+    "Numbers in the simple layout:" : {
+      "comment" : "A picker in the Playlist preferences: what number the simple playlist layout's rows show before the title",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Números en la vista simple:"
+          }
+        }
+      }
+    },
+    "Position in the playlist" : {
+      "comment" : "Playlist preferences: number the simple layout's rows by their place in the playlist",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posición en la playlist"
+          }
+        }
+      }
+    },
+    "Track number" : {
+      "comment" : "Playlist preferences: number the simple layout's rows by the track tag, with the disc on albums of more than one disc",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Número de pista"
+          }
+        }
+      }
+    },
     "bands flat" : {
       "comment" : "Signal Inspector: no equalizer band is moved",
       "localizations" : {

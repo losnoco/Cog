@@ -254,3 +254,49 @@ private final class KeyObserver: NSObject {
 		if let keyPath { onChange(keyPath) }
 	}
 }
+
+/// The number a playlist row shows before its title.
+final class PlaylistEntryNumberingTests: XCTestCase {
+	private var store: PlaylistStore!
+
+	override func setUpWithError() throws {
+		store = try PlaylistStore(inMemory: true)
+	}
+
+	private func makeEntry(index: Int64 = 0, album: String = "Album", disc: String? = nil, track: String? = nil) -> PlaylistEntry {
+		let entry = PlaylistEntry(context: store.viewContext)
+		var tags: [String: [String]] = ["album": [album], "artist": ["Artist"]]
+		if let disc { tags["discnumber"] = [disc] }
+		if let track { tags["tracknumber"] = [track] }
+		entry.metadataBlob = tags as NSDictionary
+		entry.index = index
+		return entry
+	}
+
+	func testOffShowsNothing() {
+		XCTAssertNil(makeEntry(track: "3").numberText("off", positionDigits: 2, multiDiscAlbums: []))
+		XCTAssertNil(makeEntry(track: "3").numberText("bogus", positionDigits: 2, multiDiscAlbums: []))
+	}
+
+	func testPositionIsPaddedToTheDigitsGiven() {
+		XCTAssertEqual(makeEntry(index: 0).numberText("position", positionDigits: 2, multiDiscAlbums: []), "01.")
+		XCTAssertEqual(makeEntry(index: 6).numberText("position", positionDigits: 3, multiDiscAlbums: []), "007.")
+		XCTAssertEqual(makeEntry(index: 149).numberText("position", positionDigits: 3, multiDiscAlbums: []), "150.")
+		XCTAssertEqual(PlaylistEntry.positionDigits(forCount: 9), 2)
+		XCTAssertEqual(PlaylistEntry.positionDigits(forCount: 100), 3)
+	}
+
+	func testTrackShowsTheDiscOnlyOnAlbumsOfMoreThanOneDisc() {
+		let single = makeEntry(album: "One", disc: "1", track: "5")
+		let first = makeEntry(album: "Two", disc: "1", track: "5")
+		let second = makeEntry(album: "Two", disc: "2", track: "1")
+		let albums = PlaylistEntry.multiDiscAlbums(in: [single, first, second])
+		XCTAssertEqual(single.numberText("track", positionDigits: 2, multiDiscAlbums: albums), "05")
+		XCTAssertEqual(first.numberText("track", positionDigits: 2, multiDiscAlbums: albums), "1.05")
+		XCTAssertEqual(second.numberText("track", positionDigits: 2, multiDiscAlbums: albums), "2.01")
+	}
+
+	func testTrackWithoutATrackTagShowsNothing() {
+		XCTAssertNil(makeEntry().numberText("track", positionDigits: 2, multiDiscAlbums: []))
+	}
+}

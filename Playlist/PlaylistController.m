@@ -33,6 +33,9 @@ NSNotificationName const CogPlaylistEntryMetadataLoadedNotification = @"CogPlayl
 // validateMenuItem: belongs to NSMenuItemValidation now; without saying so,
 // it matches the deprecated informal declaration on NSObject.
 @interface PlaylistController () <NSMenuItemValidation> {
+	// The albums with more than one disc, for the simple layout's track
+	// numbers; nil until a row needs them.
+	NSSet<NSString *> *multiDiscAlbums;
 	// The last sort, by header or by the Sort By menu, which a second
 	// choice of the same key reverses.
 	NSString *lastSortKey;
@@ -189,6 +192,7 @@ static void *playlistControllerContext = &playlistControllerContext;
 	[[NSUserDefaultsController sharedUserDefaultsController] addObserver:self forKeyPath:@"values.boldPlayingTrack" options:NSKeyValueObservingOptionNew context:playlistControllerContext];
 	[[NSUserDefaultsController sharedUserDefaultsController] addObserver:self forKeyPath:@"values.playlistSimpleLayout" options:NSKeyValueObservingOptionNew context:playlistControllerContext];
 	[[NSUserDefaultsController sharedUserDefaultsController] addObserver:self forKeyPath:@"values.playlistSimpleLayoutArt" options:NSKeyValueObservingOptionNew context:playlistControllerContext];
+	[[NSUserDefaultsController sharedUserDefaultsController] addObserver:self forKeyPath:@"values.playlistSimpleLayoutNumbering" options:NSKeyValueObservingOptionNew context:playlistControllerContext];
 
 	observersRegistered = YES;
 
@@ -217,6 +221,7 @@ static void *playlistControllerContext = &playlistControllerContext;
 		[[NSUserDefaultsController sharedUserDefaultsController] removeObserver:self forKeyPath:@"values.boldPlayingTrack" context:playlistControllerContext];
 		[[NSUserDefaultsController sharedUserDefaultsController] removeObserver:self forKeyPath:@"values.playlistSimpleLayout" context:playlistControllerContext];
 		[[NSUserDefaultsController sharedUserDefaultsController] removeObserver:self forKeyPath:@"values.playlistSimpleLayoutArt" context:playlistControllerContext];
+		[[NSUserDefaultsController sharedUserDefaultsController] removeObserver:self forKeyPath:@"values.playlistSimpleLayoutNumbering" context:playlistControllerContext];
 	}
 }
 
@@ -245,7 +250,8 @@ static void *playlistControllerContext = &playlistControllerContext;
 			if(currentEntry) [self reloadRowsForEntries:@[currentEntry]];
 		} else if([keyPath isEqualToString:@"values.playlistSimpleLayout"]) {
 			[self updateLayout];
-		} else if([keyPath isEqualToString:@"values.playlistSimpleLayoutArt"]) {
+		} else if([keyPath isEqualToString:@"values.playlistSimpleLayoutArt"] ||
+		          [keyPath isEqualToString:@"values.playlistSimpleLayoutNumbering"]) {
 			if([self isMemberOfClass:[PlaylistController class]] && [self isSimpleLayout]) [self.tableView reloadData];
 		} else if([keyPath isEqualToString:@"progressOverall"] ||
 		          [keyPath isEqualToString:@"progressMetadata"]) {
@@ -520,6 +526,8 @@ static void *playlistControllerContext = &playlistControllerContext;
 }
 
 - (void)updateTotalTime {
+	[self updateMultiDiscAlbums];
+
 	double tt = 0;
 	ldiv_t hoursAndMinutes;
 	ldiv_t daysAndHours;
@@ -778,6 +786,17 @@ static void *playlistControllerContext = &playlistControllerContext;
 	return view;
 }
 
+/// Finds the albums with more than one disc again, after the entries or
+/// their tags change, and redraws the rows if they are not the same: a
+/// second disc's tags can arrive after the first disc's rows are drawn.
+- (void)updateMultiDiscAlbums {
+	if(!multiDiscAlbums) return;
+	NSSet<NSString *> *albums = [PlaylistEntry multiDiscAlbumsIn:[self content]];
+	if([albums isEqualToSet:multiDiscAlbums]) return;
+	multiDiscAlbums = albums;
+	if([self isMemberOfClass:[PlaylistController class]] && [self isSimpleLayout]) [self.tableView reloadData];
+}
+
 /// The row of the simple layout, as the iOS app shows an entry.
 - (NSView *)simpleViewForEntry:(PlaylistEntry *)pe tableView:(NSTableView *)tableView fontSize:(float)fontSize {
 	SimplePlaylistCellView *view = [tableView makeViewWithIdentifier:SimplePlaylistCellView.identifier owner:nil];
@@ -786,6 +805,13 @@ static void *playlistControllerContext = &playlistControllerContext;
 
 	NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
 	BOOL showsArt = [defaults boolForKey:@"playlistSimpleLayoutArt"];
+	NSString *numbering = [defaults stringForKey:@"playlistSimpleLayoutNumbering"] ?: @"off";
+	if([numbering isEqualToString:@"track"] && !multiDiscAlbums) {
+		multiDiscAlbums = [PlaylistEntry multiDiscAlbumsIn:[self content]];
+	}
+	NSString *number = [pe numberText:numbering
+	                   positionDigits:[PlaylistEntry positionDigitsForCount:[[self content] count]]
+	                  multiDiscAlbums:multiDiscAlbums ?: [NSSet set]];
 
 	NSMutableArray<NSString *> *parts = [NSMutableArray new];
 	if([pe.artist length]) [parts addObject:pe.artist];
@@ -800,6 +826,7 @@ static void *playlistControllerContext = &playlistControllerContext;
 	                      art:showsArt ? pe.albumArt : nil
 	                   artKey:pe.artHash
 	                 showsArt:showsArt
+	                   number:number
 	                    title:title
 	                 subtitle:subtitle
 	                   length:pe.lengthText

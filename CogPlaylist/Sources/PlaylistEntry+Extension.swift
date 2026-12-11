@@ -367,3 +367,53 @@ extension PlaylistEntry {
 		return Float(pow(10.0, Double(Self.calculateSoundcheck(soundcheck)) / 20.0))
 	}
 }
+
+// MARK: - Row numbers
+
+/// What number a playlist row shows before the title: none, its place in the
+/// playlist ("01.", "02."), or its track tag, after the disc tag on an album
+/// with more than one disc ("01", or "1.01" then "2.01"). The raw values are
+/// what the setting stores, on both platforms.
+public enum PlaylistNumbering: String {
+	case off
+	case position
+	case track
+}
+
+extension PlaylistEntry {
+	/// An album as the track numbering groups them: album artist (or
+	/// artist) and album.
+	private var numberingAlbumKey: String {
+		(albumartist ?? artist ?? "") + "\u{1F}" + (album ?? "")
+	}
+
+	/// The albums of `entries` with a track on a disc after the first, for
+	/// `numberText(_:positionDigits:multiDiscAlbums:)`.
+	@objc public static func multiDiscAlbums(in entries: [PlaylistEntry]) -> Set<String> {
+		Set(entries.filter { $0.disc > 1 }.map(\.numberingAlbumKey))
+	}
+
+	/// How many digits a position takes in a playlist of `count`, at least
+	/// two, so every row's lines up.
+	@objc public static func positionDigits(forCount count: Int) -> Int {
+		max(2, String(count).count)
+	}
+
+	/// The row's number for `numbering` (a `PlaylistNumbering` raw value),
+	/// or nil when it shows none.
+	@objc public func numberText(_ numbering: String, positionDigits: Int, multiDiscAlbums: Set<String>) -> String? {
+		switch PlaylistNumbering(rawValue: numbering) ?? .off {
+		case .off:
+			return nil
+		case .position:
+			let position = String(index + 1)
+			return String(repeating: "0", count: max(0, positionDigits - position.count)) + position + "."
+		case .track:
+			guard track > 0 else { return nil }
+			if disc > 0, multiDiscAlbums.contains(numberingAlbumKey) {
+				return String(format: "%d.%02d", disc, track)
+			}
+			return String(format: "%02d", track)
+		}
+	}
+}

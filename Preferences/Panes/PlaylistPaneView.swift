@@ -39,6 +39,9 @@ private final class PlaylistPrefs: ObservableObject {
     @Published var playlistSimpleLayoutArt: Bool {
         didSet { guard isActive else { return }; UserDefaults.standard.set(playlistSimpleLayoutArt, forKey: "playlistSimpleLayoutArt") }
     }
+    @Published var playlistSimpleLayoutNumbering: String {
+        didSet { guard isActive else { return }; UserDefaults.standard.set(playlistSimpleLayoutNumbering, forKey: "playlistSimpleLayoutNumbering") }
+    }
     @Published var tagEditorChapterRows: String {
         didSet { guard isActive else { return }; UserDefaults.standard.set(tagEditorChapterRows, forKey: "tagEditorChapterRows") }
     }
@@ -59,6 +62,7 @@ private final class PlaylistPrefs: ObservableObject {
         boldPlayingTrack = d.bool(forKey: "boldPlayingTrack")
         playlistSimpleLayout = d.bool(forKey: "playlistSimpleLayout")
         playlistSimpleLayoutArt = d.bool(forKey: "playlistSimpleLayoutArt")
+        playlistSimpleLayoutNumbering = d.string(forKey: "playlistSimpleLayoutNumbering") ?? "off"
         tagEditorChapterRows = d.string(forKey: "tagEditorChapterRows") ?? "ask"
     }
 }
@@ -122,6 +126,12 @@ struct PlaylistPaneView: View {
             Toggle("Use the simple playlist layout", isOn: $prefs.playlistSimpleLayout)
             Toggle("Show album art in the simple layout", isOn: $prefs.playlistSimpleLayoutArt)
                 .disabled(!prefs.playlistSimpleLayout)
+            Picker("Numbers in the simple layout:", selection: $prefs.playlistSimpleLayoutNumbering) {
+                Text("None").tag("off")
+                Text("Position in the playlist").tag("position")
+                Text("Track number").tag("track")
+            }
+            .disabled(!prefs.playlistSimpleLayout)
 
             Section {
                 Picker("Playlist rows:", selection: $prefs.tagEditorChapterRows) {

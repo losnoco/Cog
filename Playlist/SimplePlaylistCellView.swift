@@ -3,7 +3,8 @@
 //  Cog
 //
 //  The playlist's row in its simple layout, as the iOS app has it: the
-//  status, album art, the title over "artist — album", and the length.
+//  status, album art, a number if one is chosen, the title over
+//  "artist — album", and the length.
 //  PlaylistController fills it in; it knows nothing of entries.
 //
 
@@ -18,6 +19,7 @@ final class SimplePlaylistCellView: NSTableCellView {
 
 	private let statusView = NSImageView()
 	private let artView = NSImageView()
+	private let numberField = NSTextField(labelWithString: "")
 	private let titleField = NSTextField(labelWithString: "")
 	private let subtitleField = NSTextField(labelWithString: "")
 	private let lengthField = NSTextField(labelWithString: "")
@@ -52,6 +54,9 @@ final class SimplePlaylistCellView: NSTableCellView {
 			field.cell?.truncatesLastVisibleLine = true
 		}
 		subtitleField.textColor = .secondaryLabelColor
+		numberField.textColor = .secondaryLabelColor
+		numberField.setContentCompressionResistancePriority(.required, for: .horizontal)
+		numberField.setContentHuggingPriority(.required, for: .horizontal)
 		lengthField.textColor = .secondaryLabelColor
 		lengthField.alignment = .right
 
@@ -66,7 +71,7 @@ final class SimplePlaylistCellView: NSTableCellView {
 		text.spacing = Self.lineSpacing
 		text.setHuggingPriority(.defaultLow, for: .horizontal)
 
-		let row = NSStackView(views: [statusView, artView, text, lengthField])
+		let row = NSStackView(views: [statusView, artView, numberField, text, lengthField])
 		row.orientation = .horizontal
 		row.alignment = .centerY
 		row.spacing = 8
@@ -120,12 +125,13 @@ final class SimplePlaylistCellView: NSTableCellView {
 
 	/// - Parameters:
 	///   - artKey: what identifies `art` (its hash), to keep it drawn small.
+	///   - number: the row's position or track number, or nil for none.
 	///   - current: the playing track, whose status shows in the accent color.
 	///   - bold: the playing track, when it is set to stand out.
 	///   - dimmed: an entry that failed to play.
 	@objc func configure(status: NSImage?, statusToolTip: String?,
 	                     art: NSImage?, artKey: String?, showsArt: Bool,
-	                     title: String, subtitle: String?,
+	                     number: String?, title: String, subtitle: String?,
 	                     length: String, lengthToolTip: String?,
 	                     fontSize: CGFloat, current: Bool, bold: Bool, dimmed: Bool) {
 		let side = Self.artSide(fontSize: fontSize)
@@ -152,6 +158,10 @@ final class SimplePlaylistCellView: NSTableCellView {
 		} else {
 			artView.image = nil
 		}
+
+		numberField.font = Self.titleFont(fontSize, bold: false)
+		numberField.stringValue = number ?? ""
+		numberField.isHidden = number == nil
 
 		titleField.font = Self.titleFont(fontSize, bold: bold)
 		titleField.stringValue = title
