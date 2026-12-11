@@ -1577,6 +1577,17 @@
         }
       }
     },
+    "Lanes" : {
+      "comment" : "Track Map context menu and settings: the instrument lanes to show",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carriles"
+          }
+        }
+      }
+    },
     "Last.fm" : {
       "localizations" : {
         "es" : {

@@ -28,17 +28,25 @@ struct TrackMapLayout {
 
 	let size: CGSize
 	let laneCount: Int
+	let hasLoudness: Bool
+
+	init(size: CGSize, map: TrackMap) {
+		self.size = size
+		laneCount = map.lanes.count
+		hasLoudness = !map.loudness.isEmpty
+	}
 
 	var keys: CGRect { CGRect(x: 0, y: 0, width: size.width, height: Self.keyHeight) }
 	var sections: CGRect { CGRect(x: 0, y: keys.maxY, width: size.width, height: Self.sectionHeight) }
-	/// Lanes and loudness share what is left, three to two.
+	/// Lanes and loudness share what is left, three to two; either has it
+	/// all without the other.
 	private var rest: CGRect {
 		let top = sections.maxY + Self.gap
 		return CGRect(x: 0, y: top, width: size.width, height: max(0, size.height - top))
 	}
 
 	var lanes: CGRect {
-		CGRect(x: 0, y: rest.minY, width: size.width, height: laneCount > 0 ? rest.height * 0.6 : 0)
+		CGRect(x: 0, y: rest.minY, width: size.width, height: laneCount > 0 ? rest.height * (hasLoudness ? 0.6 : 1) : 0)
 	}
 
 	func lane(_ index: Int) -> CGRect {
@@ -47,7 +55,8 @@ struct TrackMapLayout {
 	}
 
 	var loudness: CGRect {
-		CGRect(x: 0, y: lanes.maxY + Self.gap, width: size.width, height: max(0, size.height - lanes.maxY - Self.gap))
+		guard hasLoudness else { return CGRect(x: 0, y: lanes.maxY, width: size.width, height: 0) }
+		return CGRect(x: 0, y: lanes.maxY + Self.gap, width: size.width, height: max(0, size.height - lanes.maxY - Self.gap))
 	}
 }
 
@@ -79,14 +88,48 @@ struct TrackMapCanvas: View {
 	let isPlaying: Bool
 	/// Whether the map can be seen: hidden, nothing moves.
 	let isActive: Bool
+
+	@AppStorage(TrackMapSettings.hiddenLanesKey) private var hiddenLanes = ""
+	@AppStorage(TrackMapSettings.showsLoudnessKey) private var showsLoudness = true
+
 	var body: some View {
 		GeometryReader { proxy in
 			let rows = TrackMapRows.rowsFitting(proxy.size)
+			let laneShown = map.hidingLanes(TrackMapSettings.hidden(in: hiddenLanes))
+			let shown = showsLoudness ? laneShown : laneShown.hidingLoudness()
+			let menu = TrackMapShowMenu(kinds: map.lanes.map(\.kind), hasLoudness: !map.loudness.isEmpty)
 			if proxy.size.height > proxy.size.width * 0.8, rows >= 2 {
-				TrackMapRows(map: map, playback: playback, isPlaying: isPlaying, isActive: isActive, visibleRows: rows)
+				TrackMapRows(map: shown, showMenu: menu, playback: playback, isPlaying: isPlaying, isActive: isActive, visibleRows: rows)
 			} else {
-				TrackMapStrip(map: map, playback: playback, isPlaying: isPlaying, isActive: isActive)
+				TrackMapStrip(map: shown, showMenu: menu, playback: playback, isPlaying: isPlaying, isActive: isActive)
 			}
+		}
+	}
+}
+
+/// The macOS context menu's choice of instrument lanes, for the lanes the
+/// track has, and of the loudness. See ``TrackMapSettings``.
+private struct TrackMapShowMenu: View {
+	let kinds: [TrackMap.Lane.Kind]
+	let hasLoudness: Bool
+
+	@AppStorage(TrackMapSettings.hiddenLanesKey) private var hiddenLanes = ""
+	@AppStorage(TrackMapSettings.showsLoudnessKey) private var showsLoudness = true
+
+	var body: some View {
+		if !kinds.isEmpty {
+			Menu("Lanes") {
+				ForEach(kinds, id: \.self) { kind in
+					Toggle(TrackMapDrawing.name(kind), isOn: Binding {
+						!TrackMapSettings.hidden(in: hiddenLanes).contains(kind)
+					} set: {
+						hiddenLanes = TrackMapSettings.setting(kind, shown: $0, in: hiddenLanes)
+					})
+				}
+			}
+		}
+		if hasLoudness {
+			Toggle("Loudness", isOn: $showsLoudness)
 		}
 	}
 }
@@ -95,6 +138,8 @@ struct TrackMapCanvas: View {
 @available(macOS 15, iOS 18, *)
 private struct TrackMapStrip: View {
 	let map: TrackMap
+	/// What can be shown or hidden, for the context menu.
+	let showMenu: TrackMapShowMenu
 	let playback: TrackMapPlayback
 	let isPlaying: Bool
 	/// Whether the map can be seen: hidden, nothing moves.
@@ -128,12 +173,12 @@ private struct TrackMapStrip: View {
 	var body: some View {
 		GeometryReader { proxy in
 			let width = proxy.size.width
-			let layout = TrackMapLayout(size: proxy.size, laneCount: map.lanes.count)
+			let layout = TrackMapLayout(size: proxy.size, map: map)
 			let window = window(width: width)
 			ZStack(alignment: .topLeading) {
 				// Only what is in view is drawn, again as it scrolls or zooms.
 				Canvas { context, size in
-					TrackMapDrawing(map: map, layout: TrackMapLayout(size: size, laneCount: map.lanes.count), window: window).draw(in: &context)
+					TrackMapDrawing(map: map, layout: TrackMapLayout(size: size, map: map), window: window).draw(in: &context)
 				}
 				Playhead(window: window, playback: playback, isPlaying: isPlaying, isActive: isActive, height: proxy.size.height)
 				laneLabels(layout)
@@ -178,6 +223,9 @@ private struct TrackMapStrip: View {
 					}
 				}
 			}
+			// On iOS, what it shows is chosen from a toolbar button, around
+			// the map: TrackMapShowButton.
+			#if os(macOS)
 			.contextMenu {
 				Button("Zoom In") { zoom(by: 2, around: playback.position(), width: width) }
 					.disabled(zoom >= maximumZoom)
@@ -185,7 +233,10 @@ private struct TrackMapStrip: View {
 					.disabled(zoom <= 1)
 				Button("Zoom to Fit") { zoom(to: 1, keeping: 0, at: 0, width: width) }
 					.disabled(zoom <= 1)
+				Divider()
+				showMenu
 			}
+			#endif
 			.help(Text("Click to play from there; click a section to play it from its start. Pinch to zoom."))
 			// Zoomed in, the map turns the page as the playhead leaves it.
 			.onReceive(Timer.publish(every: 0.2, on: .main, in: .common).autoconnect()) { _ in
@@ -348,12 +399,14 @@ private struct TrackMapLaneLabels: View {
 }
 
 /// The map wrapped into rows, each a stretch of the track, read top to
-/// bottom; zoomed in from the context menu, each row holds less and the
-/// rows scroll. Not pinched: with the track moving from row to row as the
+/// bottom; zoomed in from the context menu, on macOS, each row holds less
+/// and the rows scroll. Not pinched: with the track moving from row to row as the
 /// fingers spread, it was dizzying to follow.
 @available(macOS 15, iOS 18, *)
 private struct TrackMapRows: View {
 	let map: TrackMap
+	/// What can be shown or hidden, for the context menu.
+	let showMenu: TrackMapShowMenu
 	let playback: TrackMapPlayback
 	let isPlaying: Bool
 	let isActive: Bool
@@ -406,14 +459,14 @@ private struct TrackMapRows: View {
 		GeometryReader { proxy in
 			let width = proxy.size.width
 			let rowHeight = proxy.size.height / CGFloat(visibleRows)
-			let layout = TrackMapLayout(size: CGSize(width: width, height: rowHeight - Self.rowGap), laneCount: map.lanes.count)
+			let layout = TrackMapLayout(size: CGSize(width: width, height: rowHeight - Self.rowGap), map: map)
 			ScrollView(.vertical) {
 				LazyVStack(spacing: 0) {
 					ForEach(0..<rowCount, id: \.self) { row in
 						let window = TrackMapWindow(duration: map.duration, start: Double(row) * rowSpan, span: rowSpan)
 						ZStack(alignment: .topLeading) {
 							Canvas { context, size in
-								TrackMapDrawing(map: map, layout: TrackMapLayout(size: size, laneCount: map.lanes.count), window: window).draw(in: &context)
+								TrackMapDrawing(map: map, layout: TrackMapLayout(size: size, map: map), window: window).draw(in: &context)
 							}
 							Playhead(window: window, playback: playback, isPlaying: isPlaying, isActive: isActive, height: layout.size.height)
 							if row == 0 {
@@ -445,6 +498,9 @@ private struct TrackMapRows: View {
 					lastScrolled = Date()
 				}
 			}
+			// On iOS, what it shows is chosen from a toolbar button, around
+			// the map: TrackMapShowButton.
+			#if os(macOS)
 			.contextMenu {
 				Button("Zoom In") { zoom(to: zoom * 2, keeping: playback.position(), at: rowHeight, rowHeight: rowHeight, height: proxy.size.height) }
 					.disabled(zoom >= maximumZoom)
@@ -452,7 +508,10 @@ private struct TrackMapRows: View {
 					.disabled(zoom <= 1)
 				Button("Zoom to Fit") { zoom(to: 1, keeping: 0, at: 0, rowHeight: rowHeight, height: proxy.size.height) }
 					.disabled(zoom <= 1)
+				Divider()
+				showMenu
 			}
+			#endif
 			.onReceive(Timer.publish(every: 0.2, on: .main, in: .common).autoconnect()) { _ in
 				follow(rowHeight: rowHeight, height: proxy.size.height)
 			}

@@ -31,10 +31,37 @@ struct TrackMapSheet: View {
 					ToolbarItem(placement: .confirmationAction) {
 						Button("Done") { dismiss() }
 					}
+					ToolbarItem(placement: .primaryAction) {
+						TrackMapShowButton()
+					}
 				}
 		}
 		.presentationDetents([.medium, .large])
 		.trackMapFullScreen(isPresented: $fullScreen, entry: entry)
+	}
+}
+
+/// Chooses what the map shows: the instrument lanes and the loudness, as
+/// the Mac's context menu does. See ``TrackMapSettings``.
+struct TrackMapShowButton: View {
+	@AppStorage(TrackMapSettings.hiddenLanesKey) private var hiddenLanes = ""
+	@AppStorage(TrackMapSettings.showsLoudnessKey) private var showsLoudness = true
+
+	var body: some View {
+		Menu("Show", systemImage: "eye") {
+			Section("Lanes") {
+				ForEach(TrackMap.Lane.Kind.allCases, id: \.self) { kind in
+					Toggle(TrackMapDrawing.name(kind), isOn: Binding {
+						!TrackMapSettings.hidden(in: hiddenLanes).contains(kind)
+					} set: {
+						hiddenLanes = TrackMapSettings.setting(kind, shown: $0, in: hiddenLanes)
+					})
+				}
+			}
+			Toggle("Loudness", isOn: $showsLoudness)
+		}
+		.menuActionDismissBehavior(.disabled)
+		.disabled(!TrackAnalysisSettings.isEnabled)
 	}
 }
 
@@ -57,30 +84,30 @@ extension View {
 	}
 }
 
-/// The map over the whole screen, a bar with the track's title and a close
-/// button above it.
+/// The map over the whole screen, under a navigation bar with the track's
+/// title, whose toolbar holds the Show and Close buttons; the system puts
+/// them where its toolbars go, as the iPhone Duo's strip along the trailing
+/// edge when held on its side.
 private struct TrackMapFullScreen: View {
 	@ObservedObject var entry: PlaylistEntry
 	@Environment(\.dismiss) private var dismiss
 
 	var body: some View {
-		VStack(spacing: 8) {
-			HStack {
-				Text(entry.title ?? "")
-					.font(.headline)
-					.lineLimit(1)
-				Spacer()
-				Button("Close", systemImage: "xmark") { dismiss() }
-					.labelStyle(.iconOnly)
-					.buttonStyle(.bordered)
-					.buttonBorderShape(.circle)
-			}
-			.padding(.horizontal)
+		NavigationStack {
 			TrackMapPanel(entry: entry)
 				.padding([.horizontal, .bottom], 8)
+				.background(Color.black.ignoresSafeArea())
+				.navigationTitle(entry.title ?? "")
+				.navigationBarTitleDisplayMode(.inline)
+				.toolbar {
+					ToolbarItem(placement: .primaryAction) {
+						TrackMapShowButton()
+					}
+					ToolbarItem(placement: .cancellationAction) {
+						Button("Close", systemImage: "xmark") { dismiss() }
+					}
+				}
 		}
-		.padding(.top, 8)
-		.background(Color.black.ignoresSafeArea())
 		.environment(\.colorScheme, .dark)
 	}
 }
@@ -190,5 +217,27 @@ struct TrackMapPanel: View {
 		return TrackMapPlayback(position: { player.audioPlayer.amountPlayed() },
 		                        seek: { player.seek(to: $0) },
 		                        canSeek: { entry.seekable })
+	}
+}
+
+/// Settings: what the Track Map shows, as its Show button chooses too.
+/// See ``TrackMapSettings``.
+struct TrackMapSettingsSection: View {
+	@AppStorage(TrackMapSettings.hiddenLanesKey) private var hiddenLanes = ""
+	@AppStorage(TrackMapSettings.showsLoudnessKey) private var showsLoudness = true
+
+	var body: some View {
+		Section {
+			ForEach(TrackMap.Lane.Kind.allCases, id: \.self) { kind in
+				Toggle(TrackMapDrawing.name(kind), isOn: Binding {
+					!TrackMapSettings.hidden(in: hiddenLanes).contains(kind)
+				} set: {
+					hiddenLanes = TrackMapSettings.setting(kind, shown: $0, in: hiddenLanes)
+				})
+			}
+			Toggle("Loudness", isOn: $showsLoudness)
+		} header: {
+			Text("Track Map")
+		}
 	}
 }

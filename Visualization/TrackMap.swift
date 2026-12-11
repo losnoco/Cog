@@ -37,11 +37,11 @@ struct TrackMap {
 	let bars: [Double]
 	let beats: [Double]
 	let keyChanges: [KeyChange]
-	let lanes: [Lane]
-	let loudnessTimes: [Float]
+	private(set) var lanes: [Lane]
+	private(set) var loudnessTimes: [Float]
 	/// Short-term, in LUFS.
-	let loudness: [Float]
-	let integratedLoudness: Float?
+	private(set) var loudness: [Float]
+	private(set) var integratedLoudness: Float?
 
 	/// The colors sections take, in turn: the Track Map's blocks and the
 	/// waveform seek bar's shading. iOS's seek bar has the same, in
@@ -51,9 +51,56 @@ struct TrackMap {
 		(0.80, 0.45, 0.85), (0.95, 0.78, 0.30), (0.35, 0.78, 0.82),
 	]
 
+	/// The map without the lanes of the kinds given.
+	func hidingLanes(_ hidden: Set<Lane.Kind>) -> TrackMap {
+		guard !hidden.isEmpty else { return self }
+		var map = self
+		map.lanes = lanes.filter { !hidden.contains($0.kind) }
+		return map
+	}
+
+	/// The map without its loudness curve.
+	func hidingLoudness() -> TrackMap {
+		var map = self
+		map.loudnessTimes = []
+		map.loudness = []
+		map.integratedLoudness = nil
+		return map
+	}
+
 	/// The section the time falls in.
 	func section(at time: Double) -> (start: Double, end: Double)? {
 		sections.first { time >= $0.start && time < $0.end }
+	}
+}
+
+/// What the Track Map shows of the instrument lanes and the loudness: all,
+/// until some is turned off from its context menu or in settings. What is
+/// turned off gives its room to the rest.
+enum TrackMapSettings {
+	/// The lane kinds turned off, by name, separated by commas.
+	static let hiddenLanesKey = "trackMapHiddenLanes"
+	static let showsLoudnessKey = "trackMapShowsLoudness"
+
+	private static func name(_ kind: TrackMap.Lane.Kind) -> String {
+		switch kind {
+		case .vocals: return "vocals"
+		case .drums: return "drums"
+		case .bass: return "bass"
+		case .other: return "other"
+		}
+	}
+
+	static func hidden(in stored: String) -> Set<TrackMap.Lane.Kind> {
+		let names = Set(stored.split(separator: ",").map(String.init))
+		return Set(TrackMap.Lane.Kind.allCases.filter { names.contains(name($0)) })
+	}
+
+	/// `stored` with the kind shown or hidden.
+	static func setting(_ kind: TrackMap.Lane.Kind, shown: Bool, in stored: String) -> String {
+		var hidden = hidden(in: stored)
+		if shown { hidden.remove(kind) } else { hidden.insert(kind) }
+		return TrackMap.Lane.Kind.allCases.filter { hidden.contains($0) }.map(name).joined(separator: ",")
 	}
 }
 

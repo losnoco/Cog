@@ -2,10 +2,11 @@
 //  VisualizationsPaneView.swift
 //  Cog
 //
-//  The visualizers' settings: the spectrum, the waveform and projectM,
-//  moved out of Appearance on 2026-11-15.
+//  The visualizers' settings: the spectrum, the waveform, the Track Map
+//  and projectM, moved out of Appearance on 2026-11-15.
 //
 
+import CogAudio
 import SwiftUI
 
 private final class VisualizationPrefs: ObservableObject {
@@ -61,6 +62,9 @@ struct VisualizationsPaneView: View {
     @AppStorage("projectMResolution") private var projectMResolution = 1
     @AppStorage("projectMFrameRate") private var projectMFrameRate = 30
     @AppStorage("visualizerFrameRate") private var visualizerFrameRate = 30
+    // As @AppStorage, these follow the Track Map's context menu too.
+    @AppStorage(TrackMapSettings.hiddenLanesKey) private var trackMapHiddenLanes = ""
+    @AppStorage(TrackMapSettings.showsLoudnessKey) private var trackMapShowsLoudness = true
 
     /// The theme folders of the presets in use, and those left out.
     @State private var themes: [String] = []
@@ -114,6 +118,18 @@ struct VisualizationsPaneView: View {
                     Spacer()
                     ColorPicker("", selection: $prefs.waveformVisualizerColor)
                         .labelsHidden()
+                }
+            }
+            // Music Understanding came with macOS 27: before it, there is no
+            // Track Map.
+            if TrackAnalysisSettings.isAvailable {
+                Section(header: Text("Track Map").bold()) {
+                    ForEach(TrackMap.Lane.Kind.allCases, id: \.self) { kind in
+                        Toggle(TrackMapDrawing.name(kind),
+                               isOn: Binding(get: { !TrackMapSettings.hidden(in: trackMapHiddenLanes).contains(kind) },
+                                             set: { trackMapHiddenLanes = TrackMapSettings.setting(kind, shown: $0, in: trackMapHiddenLanes) }))
+                    }
+                    Toggle("Loudness", isOn: $trackMapShowsLoudness)
                 }
             }
             Section(header: Text("projectM").bold()) {

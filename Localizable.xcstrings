@@ -3793,6 +3793,28 @@
         }
       }
     },
+    "Lanes" : {
+      "comment" : "Track Map context menu and settings: the instrument lanes to show",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carriles"
+          }
+        }
+      }
+    },
+    "Loudness" : {
+      "comment" : "Track Map: the loudness curve, shown or hidden in its context menu and settings",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonoridad"
+          }
+        }
+      }
+    },
     "Loudness:" : {
       "comment" : "Info Inspector label",
       "localizations" : {

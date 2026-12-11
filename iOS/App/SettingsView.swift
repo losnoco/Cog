@@ -120,6 +120,7 @@ struct SettingsView: View {
 				// Music Understanding came with iOS 27.
 				if TrackAnalysisSettings.isAvailable {
 					MusicAnalysisSection()
+					TrackMapSettingsSection()
 				}
 				if AudioScrobbler.isAvailable {
 					LastFMSection()

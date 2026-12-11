@@ -549,6 +549,8 @@ struct PlaybackPanels: View {
 				panel("Track Map", close: { ui.showsTrackMap = false }) {
 					EmptyView()
 				} trailing: {
+					TrackMapShowButton()
+						.labelStyle(.iconOnly)
 					TrackMapFullScreenButton(isPresented: $trackMapFullScreen)
 						.labelStyle(.iconOnly)
 				} content: {
