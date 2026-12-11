@@ -89,6 +89,7 @@ final class ListenBrainzScrobbler: NSObject {
                 self.tokenWasRejected()
             } catch {
                 // Not retried: by the time it could be, it is stale.
+                NSLog("ListenBrainz: playing now not sent: %@", String(describing: error))
             }
         }
     }
