@@ -29,13 +29,20 @@ class PathNode: NSObject, @unchecked Sendable {
 
 	@objc var URL: URL? {
 		didSet {
-			guard let u = URL else { return }
-			display = FileManager.default.displayName(atPath: u.path)
-			lastPathComponent = (u.path as NSString).lastPathComponent
-			let newIcon = NSWorkspace.shared.icon(forFile: u.path)
-			newIcon.size = NSSize(width: 16.0, height: 16.0)
-			icon = newIcon
+			urlDidChange()
 		}
+	}
+
+	/// Derives the display name, icon and lookup key from `URL`. Subclasses
+	/// extend it rather than observing `URL`, because Swift doesn't run
+	/// `didSet` for the assignment in `init`, which every node relies on.
+	func urlDidChange() {
+		guard let u = URL else { return }
+		display = FileManager.default.displayName(atPath: u.path)
+		lastPathComponent = (u.path as NSString).lastPathComponent
+		let newIcon = NSWorkspace.shared.icon(forFile: u.path)
+		newIcon.size = NSSize(width: 16.0, height: 16.0)
+		icon = newIcon
 	}
 
 	@objc var display: String?
@@ -71,6 +78,7 @@ class PathNode: NSObject, @unchecked Sendable {
 		super.init()
 		dataSource = ds
 		URL = u
+		urlDidChange()
 	}
 
 	@objc func updatePath() {

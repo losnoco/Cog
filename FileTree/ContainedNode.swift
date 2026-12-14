@@ -15,27 +15,26 @@ class ContainedNode: PathNode {
 		true
 	}
 
-	override var URL: URL? {
-		didSet {
-			guard let u = URL, let fragment = u.fragment else { return }
+	override func urlDidChange() {
+		super.urlDidChange()
+		guard let u = URL, let fragment = u.fragment else { return }
 
-			let metadata = AudioMetadataReader.metadata(for: u)
-			var title: String?
-			var artist: String?
-			if let metadata {
-				title = Self.stringValue(metadata["title"])
-				artist = Self.stringValue(metadata["artist"])
-			}
+		let metadata = AudioMetadataReader.metadata(for: u)
+		var title: String?
+		var artist: String?
+		if let metadata {
+			title = Self.stringValue(metadata["title"])
+			artist = Self.stringValue(metadata["artist"])
+		}
 
-			if let title, !title.isEmpty {
-				if let artist, !artist.isEmpty {
-					display = fragment + ": \(artist) - \(title)"
-				} else {
-					display = fragment + ": \(title)"
-				}
+		if let title, !title.isEmpty {
+			if let artist, !artist.isEmpty {
+				display = fragment + ": \(artist) - \(title)"
 			} else {
-				display = fragment
+				display = fragment + ": \(title)"
 			}
+		} else {
+			display = fragment
 		}
 	}
 
