@@ -11,8 +11,12 @@ import Foundation
 
 @objc(ContainerNode)
 class ContainerNode: PathNode {
+	// Formats that may carry an embedded cue sheet, such as FLAC, are
+	// containers by extension, but most such files hold one track. Until the
+	// node is expanded it offers to expand; once that finds no tracks, it is
+	// a plain file.
 	override func isLeaf() -> Bool {
-		false
+		hasLoadedSubpaths && (subpaths?.isEmpty ?? true)
 	}
 
 	override func updatePath() {

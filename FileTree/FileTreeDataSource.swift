@@ -277,7 +277,17 @@ class FileTreeDataSource: NSObject, NSOutlineViewDataSource, NSSearchFieldDelega
 			return item == nil ? filteredNodes.count : 0
 		}
 		let n = (item as? PathNode) ?? rootNode
-		return n?.subpaths?.count ?? 0
+		let count = n?.subpaths?.count ?? 0
+		if count == 0, let container = item as? ContainerNode {
+			// The container turned out to hold no tracks: it is a leaf now, so
+			// collapse its row and redraw it without the disclosure arrow. Not
+			// from inside this callback, which the outline view is still in.
+			DispatchQueue.main.async {
+				outlineView.collapseItem(container)
+				outlineView.reloadItem(container)
+			}
+		}
+		return count
 	}
 
 	func outlineView(_ outlineView: NSOutlineView, isItemExpandable item: Any) -> Bool {

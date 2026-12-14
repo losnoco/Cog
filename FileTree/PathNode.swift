@@ -59,6 +59,11 @@ class PathNode: NSObject, @unchecked Sendable {
 		return _subpaths
 	}
 
+	/// Whether `subpaths` has been loaded, without loading it.
+	var hasLoadedSubpaths: Bool {
+		_subpaths != nil
+	}
+
 	@objc func setSubpaths(_ s: [Any]?) {
 		_subpaths = s
 		var lookup: [String: PathNode] = [:]
