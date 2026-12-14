@@ -319,6 +319,7 @@
 		CEC0CAFE000000000000B119 /* standalone.js in Resources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F119 /* standalone.js */; };
 		CEC0CAFE000000000000B120 /* RemoteControlWebRemote.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F120 /* RemoteControlWebRemote.swift */; };
 		CEC0CAFE000000000000B121 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F121 /* Web */; };
+		3BB59C0D6ABB88B8D6CE035C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C7572361310B047BEC2DCE9B /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1310,6 +1311,7 @@
 		CEC0CAFE000000000000F119 /* standalone.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = standalone.js; path = ../ThirdParty/Scalar/standalone.js; sourceTree = "<group>"; };
 		CEC0CAFE000000000000F120 /* RemoteControlWebRemote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteControlWebRemote.swift; sourceTree = "<group>"; };
 		CEC0CAFE000000000000F121 /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
+		C7572361310B047BEC2DCE9B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -1749,6 +1751,7 @@
 		29B97314FDCFA39411CA2CEA /* Cog */ = {
 			isa = PBXGroup;
 			children = (
+				C7572361310B047BEC2DCE9B /* PrivacyInfo.xcprivacy */,
 				83CB1F592E74D83D001D6294 /* Play.icon */,
 				83D0380E24A40DF2004CF90F /* CogAssets.xcassets */,
 				83859520234FEB35004E9946 /* Cog.entitlements */,
@@ -2993,6 +2996,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3BB59C0D6ABB88B8D6CE035C /* PrivacyInfo.xcprivacy in Resources */,
 				83BC5AC420E4CE9000631CD4 /* Feedback.xib in Resources */,
 				83BC5AC320E4CE8D00631CD4 /* SpotlightPanel.xib in Resources */,
 				83BC5AC220E4CE8A00631CD4 /* FileTree.xib in Resources */,

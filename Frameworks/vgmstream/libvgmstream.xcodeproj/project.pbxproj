@@ -903,6 +903,7 @@
 		A2803F4BC1EA351EB8C49065 /* libmpg123.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 59F7E882E8AD6A489EF375DF /* libmpg123.xcframework */; platformFilter = ios; };
 		EBE6B28B2A8CDA7957D3DE9E /* libavutil.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5A7D2BB2089B07B2F2AC5A7F /* libavutil.xcframework */; platformFilter = ios; };
 		FC7E115557BD5B9AF35DECA1 /* libavcodec.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = EC1C2C5EE4E73B1BE4A737EB /* libavcodec.xcframework */; platformFilter = ios; };
+		28163D8FB6D82789979AB752 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BED2C92CF91819BF4F433286 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXBuildRule section */
@@ -1871,6 +1872,7 @@
 		D4A6DB2CD118FF7EDD48FF05 /* libfdk-aac.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = "libfdk-aac.xcframework"; path = "../../ThirdParty/fdk-aac/ios/libfdk-aac.xcframework"; sourceTree = SOURCE_ROOT; };
 		EA451F0C449421B41EE42A44 /* libavformat.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libavformat.xcframework; path = ../../ThirdParty/ffmpeg/ios/libavformat.xcframework; sourceTree = SOURCE_ROOT; };
 		EC1C2C5EE4E73B1BE4A737EB /* libavcodec.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libavcodec.xcframework; path = ../../ThirdParty/ffmpeg/ios/libavcodec.xcframework; sourceTree = SOURCE_ROOT; };
+		BED2C92CF91819BF4F433286 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -2190,6 +2192,7 @@
 		836F6B2F18BDB8880095E648 = {
 			isa = PBXGroup;
 			children = (
+				BED2C92CF91819BF4F433286 /* PrivacyInfo.xcprivacy */,
 				83747BD62862D5BB0021245F /* Xcode-config */,
 				836F6B4218BDB8880095E648 /* vgmstream */,
 				836F6B3B18BDB8880095E648 /* Frameworks */,
@@ -3263,6 +3266,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				28163D8FB6D82789979AB752 /* PrivacyInfo.xcprivacy in Resources */,
 				836F6B4718BDB8880095E648 /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

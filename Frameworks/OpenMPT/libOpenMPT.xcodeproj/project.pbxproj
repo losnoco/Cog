@@ -483,6 +483,7 @@
 		C47F2692ADF94AD24274A6D7 /* libmpg123.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 99A265B736A7C63BD8CFE214 /* libmpg123.xcframework */; platformFilters = (ios, ); };
 		6478E7BE6B9690AC39110133 /* libogg.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = BD515E115072B341E6F60218 /* libogg.xcframework */; platformFilters = (ios, ); };
 		63294D42120C7E2224B587E0 /* libvorbis.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6D0161C8363D7FF2C0F79B0F /* libvorbis.xcframework */; platformFilters = (ios, ); };
+		916C6B385E4518A9BC174AFE /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EFF47693FF011B566DB2E536 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -969,6 +970,7 @@
 		99A265B736A7C63BD8CFE214 /* libmpg123.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libmpg123.xcframework; path = "../../ThirdParty/mpg123/ios/libmpg123.xcframework"; sourceTree = SOURCE_ROOT; };
 		BD515E115072B341E6F60218 /* libogg.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libogg.xcframework; path = "../../ThirdParty/ogg/ios/libogg.xcframework"; sourceTree = SOURCE_ROOT; };
 		6D0161C8363D7FF2C0F79B0F /* libvorbis.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libvorbis.xcframework; path = "../../ThirdParty/vorbis/ios/libvorbis.xcframework"; sourceTree = SOURCE_ROOT; };
+		EFF47693FF011B566DB2E536 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1613,6 +1615,7 @@
 		83E5EFB31FFEF7CC00659F0F = {
 			isa = PBXGroup;
 			children = (
+				EFF47693FF011B566DB2E536 /* PrivacyInfo.xcprivacy */,
 				83747BBF2862D5820021245F /* Xcode-config */,
 				83E5EFBF1FFEF7CC00659F0F /* OpenMPT */,
 				83E5EFBE1FFEF7CC00659F0F /* Products */,
@@ -2393,6 +2396,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				916C6B385E4518A9BC174AFE /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -273,13 +273,18 @@ for plugin in PLUGINS:
 # Support files, in iOS/CogPlugins
 support_children = []
 for name, kind in [('CogPlugins_Prefix.pch', 'sourcecode.c.h'), ('CogPlugins.xcconfig', 'text.xcconfig'),
-                   ('CogPlugins-Bridging-Header.h', 'sourcecode.c.h')]:
+                   ('CogPlugins-Bridging-Header.h', 'sourcecode.c.h'), ('PrivacyInfo.xcprivacy', 'text.xml')]:
 	file_id = uid('support', name)
 	add('PBXFileReference', file_id, name, {
 		'isa': 'PBXFileReference', 'fileEncoding': '4', 'lastKnownFileType': kind,
 		'path': f'CogPlugins/{name}', 'sourceTree': '<group>'})
 	support_children.append(Ref(file_id, name))
 XCCONFIG = Ref(uid('support', 'CogPlugins.xcconfig'), 'CogPlugins.xcconfig')
+# The framework's privacy manifest: its decoders' required-reason API use.
+build_id = uid('resource', 'CogPlugins/PrivacyInfo.xcprivacy')
+add('PBXBuildFile', build_id, 'PrivacyInfo.xcprivacy in Resources', {
+	'isa': 'PBXBuildFile', 'fileRef': Ref(uid('support', 'PrivacyInfo.xcprivacy'), 'PrivacyInfo.xcprivacy')})
+plugin_resources.append(Ref(build_id, 'PrivacyInfo.xcprivacy in Resources'))
 
 # Tests, in iOS/CogPluginsTests
 test_children = []
