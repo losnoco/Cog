@@ -618,7 +618,7 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 	#endif
 
 	@IBAction func privacyPolicy(_ sender: Any?) {
-		NSWorkspace.shared.open(URL(string: NSLocalizedString("PrivacyPolicyURL", comment: "Privacy policy URL from Iubenda."))!)
+		NSWorkspace.shared.open(URL(string: NSLocalizedString("PrivacyPolicyURL", comment: "Privacy policy URL."))!)
 	}
 
 	@IBAction func feedback(_ sender: Any?) {

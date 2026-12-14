@@ -5821,18 +5821,18 @@
       }
     },
     "PrivacyPolicyURL" : {
-      "comment" : "Privacy policy URL from Iubenda.",
+      "comment" : "Privacy policy URL.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "https://www.iubenda.com/privacy-policy/59859310"
+            "value" : "https://cog.losno.co/privacy/"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "https://www.iubenda.com/privacy-policy/57237510"
+            "value" : "https://cog.losno.co/es/privacy/"
           }
         }
       }
