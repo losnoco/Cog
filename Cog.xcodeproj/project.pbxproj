@@ -320,6 +320,33 @@
 		CEC0CAFE000000000000B120 /* RemoteControlWebRemote.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F120 /* RemoteControlWebRemote.swift */; };
 		CEC0CAFE000000000000B121 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F121 /* Web */; };
 		3BB59C0D6ABB88B8D6CE035C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C7572361310B047BEC2DCE9B /* PrivacyInfo.xcprivacy */; };
+		077F0238A23624278ED0E0B2 /* GeneralUserGS-Drums.sf3 in Resources */ = {isa = PBXBuildFile; fileRef = 833A70CF2FB552A00012FCF8 /* GeneralUserGS-Drums.sf3 */; };
+		12608DBB7BFAE67610DD5EF6 /* LastFMAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 420D8C3B2E4A0DBC0020A67A /* LastFMAPI.swift */; };
+		2B68ADE8170DF100AE91BFAC /* SpectrumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0033903086B95400C5352B /* SpectrumView.swift */; };
+		33955883BE9561E0249F3BD9 /* Play.icon in Resources */ = {isa = PBXBuildFile; fileRef = 83CB1F592E74D83D001D6294 /* Play.icon */; };
+		346BF7B9B573EC7CFD46C032 /* analyzer.c in Sources */ = {isa = PBXBuildFile; fileRef = 830C37F227B9956C00E02BB0 /* analyzer.c */; };
+		36CD301F6421D54FB1F99E5F /* tg300b.sflist.json in Resources */ = {isa = PBXBuildFile; fileRef = 832AE3B42FA063E000AFAB72 /* tg300b.sflist.json */; };
+		38AA0B0CF8B323D42B65AD21 /* GeneralUserXG-SFeTest.sf3 in Resources */ = {isa = PBXBuildFile; fileRef = 832AE3B22FA063D900AFAB72 /* GeneralUserXG-SFeTest.sf3 */; };
+		3D06E3EE6813E00DA951116E /* TrackMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1050E4A3D6F8BD09900516 /* TrackMap.swift */; };
+		4FBF9CF8AA4154AD2F0F335F /* LyricsLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = E983E24C795286EB454FFAC4 /* LyricsLookup.swift */; };
+		53648B53A5F00654B1D18603 /* CogAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 17F561330C3BD4DC0019975C /* CogAudio.framework */; };
+		622BDC5AE8BB3E558E4F8164 /* OutputMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6E6C6E308A81BA00E2ADA7 /* OutputMeter.swift */; };
+		650F8451336D71DF169CC45E /* GeneralUserGS.sf3 in Resources */ = {isa = PBXBuildFile; fileRef = BA90966784995E8F29B3CB6E /* GeneralUserGS.sf3 */; };
+		708BE9D771955685C5CBE2B4 /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A64CD353097FD8E00719211 /* WaveformView.swift */; };
+		8C3BB0AF21196EA356F39030 /* TrackMapCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07DE6E79D262CF83868F85D8 /* TrackMapCanvas.swift */; };
+		93BAF8BB9965480A019151E4 /* AudioScrobbler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4218AC4F2E469BC30024810A /* AudioScrobbler.swift */; };
+		9FE599DF240B9B9F6FF78E99 /* Secrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42777C322E54E091005B0E11 /* Secrets.swift */; };
+		A1528F493C198DD363DCF259 /* ListenBrainzAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A67EECF306E3AC100DADC34 /* ListenBrainzAPI.swift */; };
+		A188B5251ED6432C1D88F391 /* CogPlugins.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BA3848271CCFF0F2CCF298AF /* CogPlugins.framework */; };
+		ADC3DCCC1407133ADD9CB5F4 /* LyricsText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0038553086B9BC00C5352B /* LyricsText.swift */; };
+		B976444737780CDC5FA5E25A /* VUMeterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6E7139308A829A00E2ADA7 /* VUMeterView.swift */; };
+		BACBCA4EF0F41838D5492529 /* Cog.q1.json in Resources */ = {isa = PBXBuildFile; fileRef = 832923AE279FAC400048201E /* Cog.q1.json */; };
+		C6C67DBDC87A844E0EEC7729 /* LrclibClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6992B2B954E6728D9F5E814E /* LrclibClient.swift */; };
+		D1916279D10B43653A5A1791 /* CogPlaylist.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A439B853591A600EFD69D4A1 /* CogPlaylist.framework */; };
+		DBEA267E1D9DB97ADE9E8BA7 /* File_Extractor.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 83059639277F011100EBFAAE /* File_Extractor.framework */; };
+		DE1B8BD00B9324C955C7CD4E /* SignalMeters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A9DE83D308BFC93002D77DC /* SignalMeters.swift */; };
+		F56239788B1DB5527A45A800 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56961334CC939A7158B7470 /* KeychainHelper.swift */; };
+		FB7EA5C7539198436397F304 /* ListenBrainzScrobbler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A67EED6306E3AF400DADC34 /* ListenBrainzScrobbler.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -855,6 +882,41 @@
 			remoteGlobalIDString = 0D827CD21990D4420010B8EF;
 			remoteInfo = MASShortcut;
 		};
+		DAB8A25C897CA3A0822376E1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2413462A18C4F68C8A77C84 /* CogPlugins.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 681B3E839D0E192A690222C4;
+			remoteInfo = CogPlugins;
+		};
+		64891D3974F4D09E57D2D7E6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2413462A18C4F68C8A77C84 /* CogPlugins.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = B32B5CFB1D4DDD922EDF335C;
+			remoteInfo = CogPlugins;
+		};
+		25B5E0F48B1536EB48BB8CBF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 17F5612A0C3BD4DC0019975C /* CogAudio.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 8DC2EF4F0486A6940098B216;
+			remoteInfo = CogAudio;
+		};
+		42A2EC49F37A59FDC0478538 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E2BAD84CB7CAF14F5B4EF778 /* CogPlaylist.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = E80389F158B72B0D3636B1A4;
+			remoteInfo = CogPlaylist;
+		};
+		E59175C7A27C796931E5C37F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83059634277F011100EBFAAE /* File_Extractor.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 8359FF3B17FEF39F0060F3ED;
+			remoteInfo = File_Extractor;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -1312,6 +1374,10 @@
 		CEC0CAFE000000000000F120 /* RemoteControlWebRemote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteControlWebRemote.swift; sourceTree = "<group>"; };
 		CEC0CAFE000000000000F121 /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
 		C7572361310B047BEC2DCE9B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		3EFBC00F561EB93FD3C68EA9 /* Cog.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cog.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E57F0851B772ADA37DEE786 /* CogApp-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "CogApp-Info.plist"; sourceTree = "<group>"; };
+		BA90966784995E8F29B3CB6E /* GeneralUserGS.sf3 */ = {isa = PBXFileReference; lastKnownFileType = file; path = GeneralUserGS.sf3; sourceTree = SOURCE_ROOT; };
+		F2413462A18C4F68C8A77C84 /* CogPlugins.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = CogPlugins.xcodeproj; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -1326,6 +1392,7 @@
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		0A5F597D30969DDB009EB363 /* CogQuickLook */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (0A5F598C30969DDB009EB363 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = CogQuickLook; sourceTree = "<group>"; };
+		3DE32920EC3BA6DBDD0FD6EF /* App */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = App; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1387,6 +1454,17 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10FADEA62280DC63BA509B87 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				53648B53A5F00654B1D18603 /* CogAudio.framework in Frameworks */,
+				D1916279D10B43653A5A1791 /* CogPlaylist.framework in Frameworks */,
+				DBEA267E1D9DB97ADE9E8BA7 /* File_Extractor.framework in Frameworks */,
+				A188B5251ED6432C1D88F391 /* CogPlugins.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1744,6 +1822,7 @@
 				CEC0CAFE000000000000F001 /* CogRemoteControl.framework */,
 				CEC0CAFE000000000000F301 /* cog-mcp */,
 				0A5F597A30969DDA009EB363 /* CogQuickLook.appex */,
+				3EFBC00F561EB93FD3C68EA9 /* Cog.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1770,6 +1849,7 @@
 				17B619FF0B909ED400BC003F /* PlugIns */,
 				3DDFC2452344EC6A000F1453 /* Xcode-config */,
 				19C28FACFE9D520D11CA2CBB /* Products */,
+				80A91207C92E0DF1BDCD864B /* iOS */,
 			);
 			name = Cog;
 			sourceTree = "<group>";
@@ -2377,6 +2457,25 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		80A91207C92E0DF1BDCD864B /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				3DE32920EC3BA6DBDD0FD6EF /* App */,
+				5E57F0851B772ADA37DEE786 /* CogApp-Info.plist */,
+				BA90966784995E8F29B3CB6E /* GeneralUserGS.sf3 */,
+				F2413462A18C4F68C8A77C84 /* CogPlugins.xcodeproj */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		EB9154AC77B09F87A90B92BF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BA3848271CCFF0F2CCF298AF /* CogPlugins.framework */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
@@ -2522,6 +2621,33 @@
 			productName = "cog-mcp";
 			productReference = CEC0CAFE000000000000F301 /* cog-mcp */;
 			productType = "com.apple.product-type.tool";
+		};
+		2956B0FBF8EFC0D7496F513D /* Cog iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BAC5A08CBDF7638B9920413D /* Build configuration list for PBXNativeTarget "Cog iOS" */;
+			buildPhases = (
+				6DC4E121DF7B27933835A4BB /* Generate Swift secrets file */,
+				653F24B04602F98AAA00864D /* Sources */,
+				10FADEA62280DC63BA509B87 /* Frameworks */,
+				1E1CF2167C8A2FE80ACAED38 /* Resources */,
+				C45C4AD61DB579DA74E519A3 /* Embed frameworks */,
+				9D58BF81626F241DF41F6F9B /* Version the app from git */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4102F3BB403A8696DEDF3605 /* PBXTargetDependency */,
+				97C5B3FF17A2B8B949E403E8 /* PBXTargetDependency */,
+				67DB88ED89BB7988721C2242 /* PBXTargetDependency */,
+				B49EEA115FDC56BF2E3D4C8B /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				3DE32920EC3BA6DBDD0FD6EF /* App */,
+			);
+			name = "Cog iOS";
+			productName = Cog;
+			productReference = 3EFBC00F561EB93FD3C68EA9 /* Cog.app */;
+			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
@@ -2697,6 +2823,10 @@
 					ProductGroup = 834068A720E4E40200A01561 /* Products */;
 					ProjectRef = 17C808C00C3BD1DD005707C4 /* WavPack.xcodeproj */;
 				},
+				{
+					ProductGroup = EB9154AC77B09F87A90B92BF /* Products */;
+					ProjectRef = F2413462A18C4F68C8A77C84 /* CogPlugins.xcodeproj */;
+				},
 			);
 			projectRoot = "";
 			targets = (
@@ -2704,6 +2834,7 @@
 				CEC0CAFE000000000000A001 /* CogRemoteControl */,
 				CEC0CAFE000000000000A002 /* cog-mcp */,
 				0A5F597930969DDA009EB363 /* CogQuickLook */,
+				2956B0FBF8EFC0D7496F513D /* Cog iOS */,
 			);
 		};
 /* End PBXProject section */
@@ -2982,6 +3113,13 @@
 			remoteRef = ED69CBC225BE328C0090B90D /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
+		BA3848271CCFF0F2CCF298AF /* CogPlugins.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = CogPlugins.framework;
+			remoteRef = DAB8A25C897CA3A0822376E1 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
 /* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
@@ -3050,6 +3188,19 @@
 				CEC0CAFE000000000000B119 /* standalone.js in Resources */,
 				CEC0CAFE000000000000B118 /* api-docs.js in Resources */,
 				CEC0CAFE000000000000B117 /* api-docs.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1E1CF2167C8A2FE80ACAED38 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BACBCA4EF0F41838D5492529 /* Cog.q1.json in Resources */,
+				077F0238A23624278ED0E0B2 /* GeneralUserGS-Drums.sf3 in Resources */,
+				650F8451336D71DF169CC45E /* GeneralUserGS.sf3 in Resources */,
+				38AA0B0CF8B323D42B65AD21 /* GeneralUserXG-SFeTest.sf3 in Resources */,
+				33955883BE9561E0249F3BD9 /* Play.icon in Resources */,
+				36CD301F6421D54FB1F99E5F /* tg300b.sflist.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3156,6 +3307,71 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "# Release and Release-Direct share a products directory, so a bundle\n# left over from a Release-Direct build may still carry Sparkle and the\n# Direct string table.\nif [ \"$COG_SPARKLE\" != \"YES\" ]; then\n\trm -rf \"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/Sparkle.framework\"\n\trm -f \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"/*.lproj/Direct.strings*\nelse\n\t# The Swift packages still build into Release-Direct, so an xcframework\n\t# from a package leaves its signature in both directories, and archiving\n\t# fails copying the second one into the archive.\n\tfor signature in \"$BUILD_DIR/$CONFIGURATION$EFFECTIVE_PLATFORM_NAME\"/*.signature; do\n\t\tif [ -e \"$signature\" ]; then\n\t\t\trm -f \"$BUILT_PRODUCTS_DIR/$(basename \"$signature\")\"\n\t\tfi\n\tdone\nfi\n";
+			showEnvVarsInLog = 0;
+		};
+		6DC4E121DF7B27933835A4BB /* Generate Swift secrets file */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Scripts/generate-swift-secrets.sh",
+			);
+			name = "Generate Swift secrets file";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Generated/Secrets.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SCRIPT_INPUT_FILE_0\"\n";
+			showEnvVarsInLog = 0;
+		};
+		C45C4AD61DB579DA74E519A3 /* Embed frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"$(SRCROOT)/iOS/CogPlugins/EmbeddedFrameworks.xcfilelist",
+			);
+			inputPaths = (
+				"$(SRCROOT)/iOS/embed-frameworks.sh",
+			);
+			name = "Embed frameworks";
+			outputFileListPaths = (
+				"$(SRCROOT)/iOS/CogPlugins/EmbeddedFrameworks-output.xcfilelist",
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SCRIPT_INPUT_FILE_0\"\n";
+			showEnvVarsInLog = 0;
+		};
+		9D58BF81626F241DF41F6F9B /* Version the app from git */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/iOS/genversion.sh",
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Version the app from git";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SCRIPT_INPUT_FILE_0\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -3363,6 +3579,30 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		653F24B04602F98AAA00864D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				93BAF8BB9965480A019151E4 /* AudioScrobbler.swift in Sources */,
+				F56239788B1DB5527A45A800 /* KeychainHelper.swift in Sources */,
+				12608DBB7BFAE67610DD5EF6 /* LastFMAPI.swift in Sources */,
+				A1528F493C198DD363DCF259 /* ListenBrainzAPI.swift in Sources */,
+				FB7EA5C7539198436397F304 /* ListenBrainzScrobbler.swift in Sources */,
+				C6C67DBDC87A844E0EEC7729 /* LrclibClient.swift in Sources */,
+				4FBF9CF8AA4154AD2F0F335F /* LyricsLookup.swift in Sources */,
+				ADC3DCCC1407133ADD9CB5F4 /* LyricsText.swift in Sources */,
+				622BDC5AE8BB3E558E4F8164 /* OutputMeter.swift in Sources */,
+				9FE599DF240B9B9F6FF78E99 /* Secrets.swift in Sources */,
+				DE1B8BD00B9324C955C7CD4E /* SignalMeters.swift in Sources */,
+				2B68ADE8170DF100AE91BFAC /* SpectrumView.swift in Sources */,
+				3D06E3EE6813E00DA951116E /* TrackMap.swift in Sources */,
+				8C3BB0AF21196EA356F39030 /* TrackMapCanvas.swift in Sources */,
+				B976444737780CDC5FA5E25A /* VUMeterView.swift in Sources */,
+				708BE9D771955685C5CBE2B4 /* WaveformView.swift in Sources */,
+				346BF7B9B573EC7CFD46C032 /* analyzer.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -3550,6 +3790,26 @@
 			isa = PBXTargetDependency;
 			name = MASShortcut;
 			targetProxy = ED69CBC525BE32B40090B90D /* PBXContainerItemProxy */;
+		};
+		4102F3BB403A8696DEDF3605 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = CogPlugins;
+			targetProxy = 64891D3974F4D09E57D2D7E6 /* PBXContainerItemProxy */;
+		};
+		97C5B3FF17A2B8B949E403E8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = CogAudio;
+			targetProxy = 25B5E0F48B1536EB48BB8CBF /* PBXContainerItemProxy */;
+		};
+		67DB88ED89BB7988721C2242 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = CogPlaylist;
+			targetProxy = 42A2EC49F37A59FDC0478538 /* PBXContainerItemProxy */;
+		};
+		B49EEA115FDC56BF2E3D4C8B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = File_Extractor;
+			targetProxy = E59175C7A27C796931E5C37F /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -4382,6 +4642,129 @@
 			};
 			name = Release;
 		};
+		449BE442C6539B3BEE5D4AD8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Play;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS/CogApp-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Cog;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.cogx.cog;
+				PRODUCT_NAME = Cog;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "iOS/App/Cog-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		90EFAADE0BCF62C061BC325F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Play;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS/CogApp-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Cog;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.cogx.cog;
+				PRODUCT_NAME = Cog;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "iOS/App/Cog-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		6C7CA0E74A65C8C851EBA841 /* Release-Direct */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Play;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS/CogApp-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Cog;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.cogx.cog;
+				PRODUCT_NAME = Cog;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "iOS/App/Cog-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = "Release-Direct";
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -4431,6 +4814,16 @@
 				CEC0CAFE000000000000C101 /* Debug */,
 				CEC0CAFE000000000000C102 /* Release */,
 				C06D1E0100000000000D0013 /* Release-Direct */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BAC5A08CBDF7638B9920413D /* Build configuration list for PBXNativeTarget "Cog iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				449BE442C6539B3BEE5D4AD8 /* Debug */,
+				90EFAADE0BCF62C061BC325F /* Release */,
+				6C7CA0E74A65C8C851EBA841 /* Release-Direct */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

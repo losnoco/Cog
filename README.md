@@ -129,17 +129,19 @@ folders are granted already.
    | `Cog`        | The App Store edition                                                   |
    | `Cog Direct` | The direct edition (Release-Direct): adds Sparkle and the donation menu |
 
+   The project's third scheme, `Cog iOS`, builds the app for iPhone and iPad.
+
 ### iPhone and iPad
 
 1. Run `iOS/prepare.sh`. It builds the third-party libraries for iOS, which
    takes a few minutes and needs `brew install cmake ninja`. The "Check if Cog builds
    for iOS" workflow also publishes them as its `ios-libraries` artifact.
 
-2. Open `iOS/MobileCog.xcodeproj` and build the `Cog` scheme.
+2. Open `Cog.xcodeproj` and build the `Cog iOS` scheme.
 
-The iOS project is generated, so don't change it in Xcode.
-[`iOS/README.md`](iOS/README.md) explains how it is laid out and how to
-regenerate it.
+The plugins framework's project, `iOS/CogPlugins.xcodeproj`, is generated,
+so don't change it in Xcode. [`iOS/README.md`](iOS/README.md) explains how
+it is laid out and how to regenerate it.
 
 ## History
 

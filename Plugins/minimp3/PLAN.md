@@ -329,14 +329,14 @@ plugin tests:
 
 ```sh
 # iOS plugin tests (the real-plugin test home), including the new cases
-xcodebuild test -project iOS/MobileCog.xcodeproj -scheme CogPlugins \
+xcodebuild test -project iOS/CogPlugins.xcodeproj -scheme CogPlugins \
   -destination 'platform=iOS Simulator,name=<a booted iPhone>'
 # macOS engine tests
 xcodebuild test -project Audio/CogAudio.xcodeproj -scheme CogAudio -destination 'platform=macOS'
 # both app builds
 xcodebuild -project Cog.xcodeproj -scheme Cog -configuration Debug \
   -arch x86_64 -arch arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build
-xcodebuild -project iOS/MobileCog.xcodeproj -scheme Cog -configuration Debug \
+xcodebuild -project Cog.xcodeproj -scheme "Cog iOS" -configuration Debug \
   -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO build
 ```
 

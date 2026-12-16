@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
-"""Generates iOS/MobileCog.xcodeproj: the Cog app for iOS, and CogPlugins.
+"""Generates iOS/CogPlugins.xcodeproj: CogPlugins and its tests.
 
 On macOS each plugin is a loadable bundle built by its own project under
 Plugins/. iOS loads no code bundles, so there the plugins are compiled from
-the same sources into one framework, CogPlugins, which the app links;
-PluginController finds their classes at launch.
+the same sources into one framework, CogPlugins, which the iOS app (the
+"Cog iOS" target of Cog.xcodeproj) links; PluginController finds their
+classes at launch.
+
+The app embeds every framework CogPlugins needs, most of them from projects
+only this one references, which Cog.xcodeproj cannot name in a Copy Files
+phase. So this script also writes the list of them,
+CogPlugins/EmbeddedFrameworks.xcfilelist, which the app's "Embed
+frameworks" phase (iOS/embed-frameworks.sh) copies and signs.
 
 To add a plugin, add it to PLUGINS (and its libraries, if any) and run this
 script again. Do not edit the generated project by hand.
@@ -17,7 +24,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-PROJECT = HERE / 'MobileCog.xcodeproj'
+PROJECT = HERE / 'CogPlugins.xcodeproj'
 
 IOS_DEPLOYMENT_TARGET = '18.0'
 
@@ -145,7 +152,8 @@ def test_targets(project):
 
 
 # Projects only the tests link: the shared playlist, whose loader they try
-# with the plugins. (The app links it too.)
+# with the plugins. (The app links it too, from Cog.xcodeproj, and embeds it
+# from the list.)
 TEST_PROJECTS = ['CogPlaylist/CogPlaylist.xcodeproj']
  
 # Xcode lists a referenced project's test products too, under IDs of its
@@ -156,28 +164,10 @@ XCODE_IDS = {
 }
 
 # Frameworks the plugins' frameworks link in turn (vgmstream's), which the
-# app must embed as well.
+# app must embed as well. CogPlugins depends on them, so that they are built
+# before the app embeds them, rather than leaning on libvgmstream's project.
 EMBED_PROJECTS = ['Frameworks/libcelt_0061/libcelt_0061/libcelt_0061.xcodeproj',
                   'Frameworks/libcelt_0110/libcelt_0110/libcelt_0110.xcodeproj']
-
-# What the app bundles: the MIDI plugin's SoundFonts (it looks for them in
-# the main bundle, as on macOS), the equalizer's presets and Cog's icon.
-APP_RESOURCES = ['GeneralUserGS.sf3', 'GeneralUserGS-Drums.sf3', 'GeneralUserXG-SFeTest.sf3', 'tg300b.sflist.json',
-                 'Cog.q1.json']
-APP_ICON = 'Play.icon'
-
-# The macOS app's sources the iOS app compiles as they are: lyrics from
-# LRCLIB and the view that shows them, the spectrum, the waveform, the VU
-# meter and the levels it reads, the Track Map, and scrobbling to Last.fm
-# and ListenBrainz. Generated/Secrets.swift (the Last.fm key) is
-# written by Scripts/generate-swift-secrets.sh as the app builds, as on macOS.
-APP_SHARED_SOURCES = ['LyricsWindow/LrclibClient.swift', 'LyricsWindow/LyricsLookup.swift', 'LyricsWindow/LyricsText.swift',
-                      'Visualization/SpectrumView.swift', 'Visualization/WaveformView.swift', 'Visualization/VUMeterView.swift',
-                      'Visualization/TrackMap.swift', 'Visualization/TrackMapCanvas.swift',
-                      'SignalInspector/OutputMeter.swift', 'SignalInspector/SignalMeters.swift',
-                      'Scrobbler/AudioScrobbler.swift', 'Scrobbler/LastFMAPI.swift', 'Scrobbler/ListenBrainzAPI.swift',
-                      'Scrobbler/ListenBrainzScrobbler.swift', 'Scrobbler/KeychainHelper.swift', 'Generated/Secrets.swift',
-                      'Visualization/ThirdParty/deadbeef/analyzer.c']
 
 SUBPROJECTS = []
 for project in COMMON_PROJECTS + [p for plugin in PLUGINS for p in plugin.get('projects', [])] + TEST_PROJECTS + EMBED_PROJECTS:
@@ -366,7 +356,6 @@ PROJECT_ID = uid('project', 'CogPlugins')
 project_references = []
 plugin_dependencies = []
 test_dependencies = []
-app_dependencies = []
 framework_refs = {}
 subproject_children = []
 for name, path, target_id, product_id in SUBPROJECTS:
@@ -408,11 +397,8 @@ for name, path, target_id, product_id in SUBPROJECTS:
 	framework_refs[name] = reference_proxy
 	if path in TEST_PROJECTS:
 		test_dependencies.append(Ref(dependency, 'PBXTargetDependency'))
-		app_dependencies.append(Ref(dependency, 'PBXTargetDependency'))
 	elif path in EMBED_PROJECTS:
-		# libvgmstream depends on these in its own project, but the app
-		# embeds them, so it says so rather than leaning on that.
-		app_dependencies.append(Ref(dependency, 'PBXTargetDependency'))
+		plugin_dependencies.append(Ref(dependency, 'PBXTargetDependency'))
 	else:
 		plugin_dependencies.append(Ref(dependency, 'PBXTargetDependency'))
 		build_id = uid('subprojectbuild', name)
@@ -436,73 +422,13 @@ add('PBXBuildFile', test_link_plugins, 'CogPlugins.framework in Frameworks', {
 	'isa': 'PBXBuildFile', 'fileRef': Ref(PRODUCT_ID, 'CogPlugins.framework')})
 test_links.append(Ref(test_link_plugins, 'CogPlugins.framework in Frameworks'))
 
-# MARK: - Groups
-
-# MARK: - App files
-
-APP_TARGET_ID = uid('target', 'Cog')
-APP_PRODUCT_ID = uid('product', 'Cog')
-APP_FOLDER = uid('sync', 'App')
-# The app's sources: the folder iOS/App, which Xcode keeps in step itself.
-add('PBXFileSystemSynchronizedRootGroup', APP_FOLDER, 'App', {
-	'isa': 'PBXFileSystemSynchronizedRootGroup', 'explicitFileTypes': {}, 'explicitFolders': [],
-	'path': 'App', 'sourceTree': '<group>'})
-add('PBXFileReference', APP_PRODUCT_ID, 'Cog.app', {
-	'isa': 'PBXFileReference', 'explicitFileType': 'wrapper.application', 'includeInIndex': '0',
-	'path': 'Cog.app', 'sourceTree': 'BUILT_PRODUCTS_DIR'})
-APP_INFO = uid('appfile', 'CogApp-Info.plist')
-add('PBXFileReference', APP_INFO, 'CogApp-Info.plist', {
-	'isa': 'PBXFileReference', 'lastKnownFileType': 'text.plist.xml', 'path': 'CogApp-Info.plist', 'sourceTree': '<group>'})
-app_children = [Ref(APP_FOLDER, 'App'), Ref(APP_INFO, 'CogApp-Info.plist')]
-app_resources = []
-app_sources = []
-for source in APP_SHARED_SOURCES:
-	name = Path(source).name
-	file_id = uid('appsource', source)
-	add('PBXFileReference', file_id, name, {
-		'isa': 'PBXFileReference', 'lastKnownFileType': SOURCE_TYPES[Path(source).suffix], 'name': name, 'path': rel(source),
-		'sourceTree': 'SOURCE_ROOT'})
-	app_children.append(Ref(file_id, name))
-	build_id = uid('appsourcebuild', source)
-	add('PBXBuildFile', build_id, f'{name} in Sources', {'isa': 'PBXBuildFile', 'fileRef': Ref(file_id, name)})
-	app_sources.append(Ref(build_id, f'{name} in Sources'))
-for resource in APP_RESOURCES + [APP_ICON]:
-	file_id = uid('appresource', resource)
-	add('PBXFileReference', file_id, resource, {
-		'isa': 'PBXFileReference', 'lastKnownFileType': resource_type(resource), 'name': resource,
-		'path': rel(resource), 'sourceTree': 'SOURCE_ROOT'})
-	app_children.append(Ref(file_id, resource))
-	build_id = uid('appresourcebuild', resource)
-	add('PBXBuildFile', build_id, f'{resource} in Resources', {'isa': 'PBXBuildFile', 'fileRef': Ref(file_id, resource)})
-	app_resources.append(Ref(build_id, f'{resource} in Resources'))
-
-# Linked: what the app's code imports. Embedded: every framework they need.
-app_links = []
-# File_Extractor opens SC-55 ROM set archives, through App/Cog-Bridging-Header.h.
-for name in ['CogAudio', 'CogPlaylist', 'File_Extractor']:
-	ref = framework_refs[name]
-	build_id = uid('applink', name)
-	add('PBXBuildFile', build_id, f'{name}.framework in Frameworks', {'isa': 'PBXBuildFile', 'fileRef': Ref(ref, f'{name}.framework')})
-	app_links.append(Ref(build_id, f'{name}.framework in Frameworks'))
-build_id = uid('applink', 'CogPlugins')
-add('PBXBuildFile', build_id, 'CogPlugins.framework in Frameworks', {'isa': 'PBXBuildFile', 'fileRef': Ref(PRODUCT_ID, 'CogPlugins.framework')})
-app_links.append(Ref(build_id, 'CogPlugins.framework in Frameworks'))
-app_embeds = []
-for name, ref in sorted(list(framework_refs.items()) + [('CogPlugins', PRODUCT_ID)]):
-	build_id = uid('appembed', name)
-	add('PBXBuildFile', build_id, f'{name}.framework in Embed Frameworks', {
-		'isa': 'PBXBuildFile', 'fileRef': Ref(ref, f'{name}.framework'),
-		'settings': {'ATTRIBUTES': ['CodeSignOnCopy', 'RemoveHeadersOnCopy']}})
-	app_embeds.append(Ref(build_id, f'{name}.framework in Embed Frameworks'))
-
 groups = [
 	('Plugins', plugin_groups, None),
 	('CogPlugins', support_children, None),
 	('CogPluginsTests', test_children, None),
 	('Projects', subproject_children, None),
 	('Frameworks', framework_children, None),
-	('Cog', app_children, None),
-	('Products', [Ref(APP_PRODUCT_ID, 'Cog.app'), Ref(PRODUCT_ID, 'CogPlugins.framework'), Ref(TEST_PRODUCT_ID, 'CogPluginsTests.xctest')], None),
+	('Products', [Ref(PRODUCT_ID, 'CogPlugins.framework'), Ref(TEST_PRODUCT_ID, 'CogPluginsTests.xctest')], None),
 ]
 main_children = []
 for name, children, _ in groups:
@@ -513,7 +439,7 @@ MAIN_GROUP = uid('maingroup', '')
 add('PBXGroup', MAIN_GROUP, '', {'isa': 'PBXGroup', 'children': main_children, 'sourceTree': '<group>'})
 PRODUCTS_GROUP = Ref(uid('maingroup', 'Products'), 'Products')
 
-# MARK: - Phases
+# MARK: - Groups and phases
 
 def phase(isa, name, target, files):
 	ident = uid('phase', target, name)
@@ -575,7 +501,7 @@ project_config = configurations('PBXProject "CogPlugins"', project_settings,
                                  'GCC_PREPROCESSOR_DEFINITIONS': ['DEBUG=1', '$(inherited)'], 'ONLY_ACTIVE_ARCH': 'YES',
                                  'SWIFT_ACTIVE_COMPILATION_CONDITIONS': 'DEBUG', 'SWIFT_OPTIMIZATION_LEVEL': '-Onone'},
                                 {'DEBUG_INFORMATION_FORMAT': 'dwarf-with-dsym', 'SWIFT_COMPILATION_MODE': 'wholemodule'},
-                                base=XCCONFIG, label='PBXProject "MobileCog"')
+                                base=XCCONFIG, label='PBXProject "CogPlugins"')
 plugin_config = configurations('PBXNativeTarget "CogPlugins"', {
 	'CODE_SIGN_STYLE': 'Automatic',
 	'DEFINES_MODULE': 'NO',
@@ -633,79 +559,7 @@ add('PBXProject', PROJECT_ID, 'Project object', {
 	'productRefGroup': PRODUCTS_GROUP, 'projectDirPath': '',
 	# Xcode keeps the references sorted by project name, ignoring case.
 	'projectReferences': [entry for _, entry in sorted(project_references, key=lambda pair: pair[0].lower())],
-	'projectRoot': '', 'targets': [Ref(APP_TARGET_ID, 'Cog'), Ref(TARGET_ID, 'CogPlugins'), Ref(TEST_TARGET_ID, 'CogPluginsTests')]})
-
-# MARK: - App target
-
-embed_phase = uid('phase', 'Cog', 'Embed Frameworks')
-add('PBXCopyFilesBuildPhase', embed_phase, 'Embed Frameworks', {
-	'isa': 'PBXCopyFilesBuildPhase', 'buildActionMask': '2147483647', 'dstPath': '', 'dstSubfolderSpec': '10',
-	'files': app_embeds, 'name': 'Embed Frameworks', 'runOnlyForDeploymentPostprocessing': '0'})
-secrets_phase = uid('phase', 'Cog', 'Generate Swift secrets file')
-add('PBXShellScriptBuildPhase', secrets_phase, 'Generate Swift secrets file', {
-	'isa': 'PBXShellScriptBuildPhase', 'buildActionMask': '2147483647', 'files': [], 'inputFileListPaths': [],
-	'inputPaths': ['$(SRCROOT)/../Scripts/generate-swift-secrets.sh'], 'name': 'Generate Swift secrets file',
-	'outputFileListPaths': [], 'outputPaths': ['$(SRCROOT)/../Generated/Secrets.swift'],
-	'runOnlyForDeploymentPostprocessing': '0', 'shellPath': '/bin/sh',
-	# The script writes into $SRCROOT/Generated, the repository's.
-	'shellScript': 'SRCROOT="${SRCROOT}/.." "${SCRIPT_INPUT_FILE_0}"\n', 'showEnvVarsInLog': '0'})
-version_phase = uid('phase', 'Cog', 'Version the app from git')
-add('PBXShellScriptBuildPhase', version_phase, 'Version the app from git', {
-	'isa': 'PBXShellScriptBuildPhase', 'alwaysOutOfDate': '1', 'buildActionMask': '2147483647', 'files': [],
-	# The built Info.plist is an input so that Xcode runs this after writing
-	# it: unordered, the plist was sometimes written after, and the app was
-	# version 1.
-	'inputFileListPaths': [], 'inputPaths': ['$(SRCROOT)/genversion.sh', '$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)'],
-	'name': 'Version the app from git',
-	'outputFileListPaths': [], 'outputPaths': [], 'runOnlyForDeploymentPostprocessing': '0', 'shellPath': '/bin/sh',
-	# After the Info.plist is written, every build, as HEAD moves.
-	'shellScript': '"${SCRIPT_INPUT_FILE_0}"\n', 'showEnvVarsInLog': '0'})
-app_phases = [
-	Ref(secrets_phase, 'Generate Swift secrets file'),
-	phase('PBXSourcesBuildPhase', 'Sources', 'Cog', app_sources),
-	phase('PBXFrameworksBuildPhase', 'Frameworks', 'Cog', app_links),
-	phase('PBXResourcesBuildPhase', 'Resources', 'Cog', app_resources),
-	Ref(embed_phase, 'Embed Frameworks'),
-	Ref(version_phase, 'Version the app from git'),
-]
-app_plugins_proxy = uid('appproxy', 'CogPlugins')
-add('PBXContainerItemProxy', app_plugins_proxy, 'PBXContainerItemProxy', {
-	'isa': 'PBXContainerItemProxy', 'containerPortal': Ref(PROJECT_ID, 'Project object'),
-	'proxyType': '1', 'remoteGlobalIDString': TARGET_ID, 'remoteInfo': 'CogPlugins'})
-app_plugins_dependency = uid('appdependency', 'CogPlugins')
-add('PBXTargetDependency', app_plugins_dependency, 'PBXTargetDependency', {
-	'isa': 'PBXTargetDependency', 'target': Ref(TARGET_ID, 'CogPlugins'), 'targetProxy': Ref(app_plugins_proxy, 'PBXContainerItemProxy')})
-app_config = configurations('PBXNativeTarget "Cog"', {
-	'ASSETCATALOG_COMPILER_APPICON_NAME': 'Play',
-	'CODE_SIGN_STYLE': 'Automatic',
-	# genversion.sh puts the version counted from git over these two.
-	'CURRENT_PROJECT_VERSION': '1',
-	'GENERATE_INFOPLIST_FILE': 'YES',
-	'INFOPLIST_FILE': 'CogApp-Info.plist',
-	'INFOPLIST_KEY_CFBundleDisplayName': 'Cog',
-	'INFOPLIST_KEY_LSApplicationCategoryType': 'public.app-category.music',
-	# Files opened from Files play where they are. A build setting, which
-	# Xcode's editors leave alone; they dropped the key from the plist file.
-	'INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace': 'YES',
-	'INFOPLIST_KEY_UIApplicationSceneManifest_Generation': 'YES',
-	'INFOPLIST_KEY_UILaunchScreen_Generation': 'YES',
-	'INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad': 'UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight',
-	'INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone': 'UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight',
-	'LD_RUNPATH_SEARCH_PATHS': ['$(inherited)', '@executable_path/Frameworks'],
-	# App/Localizable.xcstrings: English, and Spanish as the macOS app has it.
-	'LOCALIZATION_PREFERS_STRING_CATALOGS': 'YES',
-	'MARKETING_VERSION': '0.1',
-	'PRODUCT_BUNDLE_IDENTIFIER': 'org.cogx.cog',
-	'PRODUCT_NAME': 'Cog',
-	'SWIFT_EMIT_LOC_STRINGS': 'YES',
-	'SWIFT_OBJC_BRIDGING_HEADER': 'App/Cog-Bridging-Header.h',
-}, {}, {})
-add('PBXNativeTarget', APP_TARGET_ID, 'Cog', {
-	'isa': 'PBXNativeTarget', 'buildConfigurationList': app_config, 'buildPhases': app_phases,
-	'buildRules': [], 'dependencies': [Ref(app_plugins_dependency, 'PBXTargetDependency')] + app_dependencies,
-	'fileSystemSynchronizedGroups': [Ref(APP_FOLDER, 'App')],
-	'name': 'Cog', 'productName': 'Cog', 'productReference': Ref(APP_PRODUCT_ID, 'Cog.app'),
-	'productType': 'com.apple.product-type.application'})
+	'projectRoot': '', 'targets': [Ref(TARGET_ID, 'CogPlugins'), Ref(TEST_TARGET_ID, 'CogPluginsTests')]})
 
 # MARK: - Writing
 
@@ -753,34 +607,12 @@ PROJECT.mkdir(exist_ok=True)
 # A shared scheme, so the tests run with the framework.
 scheme_dir = PROJECT / 'xcshareddata' / 'xcschemes'
 scheme_dir.mkdir(parents=True, exist_ok=True)
-(scheme_dir / 'Cog.xcscheme').write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
-<Scheme LastUpgradeVersion = "2700" version = "1.7">
-   <BuildAction parallelizeBuildables = "YES" buildImplicitDependencies = "YES">
-      <BuildActionEntries>
-         <BuildActionEntry buildForTesting = "YES" buildForRunning = "YES" buildForProfiling = "YES" buildForArchiving = "YES" buildForAnalyzing = "YES">
-            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "{APP_TARGET_ID}" BuildableName = "Cog.app" BlueprintName = "Cog" ReferencedContainer = "container:MobileCog.xcodeproj">
-            </BuildableReference>
-         </BuildActionEntry>
-      </BuildActionEntries>
-   </BuildAction>
-   <TestAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv = "YES">
-   </TestAction>
-   <LaunchAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle = "0" useCustomWorkingDirectory = "NO" ignoresPersistentStateOnLaunch = "NO" debugDocumentVersioning = "YES" debugServiceExtension = "internal" allowLocationSimulation = "YES">
-      <BuildableProductRunnable runnableDebuggingMode = "0">
-         <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "{APP_TARGET_ID}" BuildableName = "Cog.app" BlueprintName = "Cog" ReferencedContainer = "container:MobileCog.xcodeproj">
-         </BuildableReference>
-      </BuildableProductRunnable>
-   </LaunchAction>
-   <ArchiveAction buildConfiguration = "Release" revealArchiveInOrganizer = "YES">
-   </ArchiveAction>
-</Scheme>
-''')
 (scheme_dir / 'CogPlugins.xcscheme').write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
 <Scheme LastUpgradeVersion = "2700" version = "1.7">
    <BuildAction parallelizeBuildables = "YES" buildImplicitDependencies = "YES">
       <BuildActionEntries>
          <BuildActionEntry buildForTesting = "YES" buildForRunning = "YES" buildForProfiling = "YES" buildForArchiving = "YES" buildForAnalyzing = "YES">
-            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "{TARGET_ID}" BuildableName = "CogPlugins.framework" BlueprintName = "CogPlugins" ReferencedContainer = "container:MobileCog.xcodeproj">
+            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "{TARGET_ID}" BuildableName = "CogPlugins.framework" BlueprintName = "CogPlugins" ReferencedContainer = "container:CogPlugins.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -788,7 +620,7 @@ scheme_dir.mkdir(parents=True, exist_ok=True)
    <TestAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv = "YES">
       <Testables>
          <TestableReference skipped = "NO">
-            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "{TEST_TARGET_ID}" BuildableName = "CogPluginsTests.xctest" BlueprintName = "CogPluginsTests" ReferencedContainer = "container:MobileCog.xcodeproj">
+            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "{TEST_TARGET_ID}" BuildableName = "CogPluginsTests.xctest" BlueprintName = "CogPluginsTests" ReferencedContainer = "container:CogPlugins.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -799,4 +631,12 @@ scheme_dir.mkdir(parents=True, exist_ok=True)
    </ArchiveAction>
 </Scheme>
 ''')
+# What the app embeds: every framework CogPlugins, CogAudio and CogPlaylist
+# need, and CogPlugins itself, as built for the app's platform.
+EMBEDDED = sorted([name for name, _, _, _ in SUBPROJECTS] + ['CogPlugins'])
+(HERE / 'CogPlugins' / 'EmbeddedFrameworks.xcfilelist').write_text(
+	''.join(f'$(BUILT_PRODUCTS_DIR)/{name}.framework\n' for name in EMBEDDED))
+(HERE / 'CogPlugins' / 'EmbeddedFrameworks-output.xcfilelist').write_text(
+	''.join(f'$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/{name}.framework\n' for name in EMBEDDED))
+
 print(f'Wrote {PROJECT.relative_to(ROOT)} with {len(PLUGINS)} plugins, {len(plugin_sources)} source files')
