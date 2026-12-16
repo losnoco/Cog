@@ -201,9 +201,21 @@ extension PlaylistEntry {
 		return nil
 	}
 
+	/// A tag the play count has as this entry does. A missing tag is stored as
+	/// nil, so it matches nil as well as an empty string: matching only the
+	/// empty string, a track without an album or artist tag went by its file
+	/// name every time, and saved its tags again on each look, which every
+	/// drawing of its row did.
+	private static func playCountTagPredicate(_ key: String, _ value: String?) -> NSPredicate {
+		if let value, !value.isEmpty {
+			return NSPredicate(format: "%K == %@", key, value)
+		}
+		return NSPredicate(format: "%K == nil OR %K == ''", key, key)
+	}
+
 	@objc var playCountItem: PlayCount? {
-		let albumPredicate = NSPredicate(format: "album == %@", album ?? "")
-		let artistPredicate = NSPredicate(format: "artist == %@", artist ?? "")
+		let albumPredicate = Self.playCountTagPredicate("album", album)
+		let artistPredicate = Self.playCountTagPredicate("artist", artist)
 		let titlePredicate = NSPredicate(format: "title == %@", title)
 		let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [albumPredicate, artistPredicate, titlePredicate])
 
@@ -230,13 +242,16 @@ extension PlaylistEntry {
 
 		if fixtags, let item {
 			// shoot, something inserted the play counts without the tags
+			var changed = false
 			kPersistentContainer.viewContext.performAndWait {
-				item.album = album
-				item.artist = artist
-				item.title = title
-				item.filename = filenameFragment
+				if item.album != album { item.album = album; changed = true }
+				if item.artist != artist { item.artist = artist; changed = true }
+				if item.title != title { item.title = title; changed = true }
+				if item.filename != filenameFragment { item.filename = filenameFragment; changed = true }
 			}
-			try? kPersistentContainer.viewContext.save()
+			if changed {
+				try? kPersistentContainer.viewContext.save()
+			}
 		}
 
 		return item
