@@ -41,6 +41,9 @@ class FileTreeDataSource: NSObject, NSOutlineViewDataSource, NSSearchFieldDelega
 	nonisolated(unsafe) private var filteredNodes: [Any]?
 	nonisolated(unsafe) private var _filterString: String?
 	nonisolated(unsafe) private var keyEventMonitor: Any?
+	/// Nodes changed on disk, rescanned together once the events that came
+	/// with them are all in.
+	nonisolated(unsafe) private var nodesToUpdate: [PathNode] = []
 
 	private static let registerDefaults: Void = {
 		let path = defaultMusicDirectory().absoluteString
@@ -261,12 +264,30 @@ class FileTreeDataSource: NSObject, NSOutlineViewDataSource, NSSearchFieldDelega
 		guard let node else { return }
 
 		if flags & FSEventStreamEventFlags(kFSEventStreamEventFlagItemRemoved) != 0 {
-			let parentNode = nodeForPath(path)
-			parentNode?.updatePath()
-			if let parentNode {
-				reloadPathNode(parentNode)
+			if let parentNode = nodeForPath(path) {
+				scheduleUpdate(of: parentNode)
 			}
 		} else {
+			scheduleUpdate(of: node)
+		}
+	}
+
+	/// Copying an album into a folder brings an event for each file in it, and
+	/// each would rescan the whole folder: it is rescanned once, after them.
+	private func scheduleUpdate(of node: PathNode) {
+		if nodesToUpdate.contains(where: { $0 === node }) { return }
+		nodesToUpdate.append(node)
+		if nodesToUpdate.count == 1 {
+			DispatchQueue.main.async { [weak self] in
+				self?.updateChangedNodes()
+			}
+		}
+	}
+
+	private func updateChangedNodes() {
+		let nodes = nodesToUpdate
+		nodesToUpdate = []
+		for node in nodes {
 			node.updatePath()
 			reloadPathNode(node)
 		}

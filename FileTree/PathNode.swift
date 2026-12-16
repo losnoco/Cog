@@ -97,6 +97,12 @@ class PathNode: NSObject, @unchecked Sendable {
 		var newSubpathsDirs: [PathNode] = []
 		var newSubpaths: [PathNode] = []
 
+		// Once per folder, not per file: building them walks every plugin's
+		// extensions, and a folder of thousands of files was rescanned on each
+		// change made in it.
+		let fileTypes = Set((AudioPlayer.fileTypes() as? [String]) ?? [])
+		let containerTypes = Set((AudioPlayer.containerTypes() as? [String]) ?? [])
+
 		for case let s as String in contents {
 			guard let first = s.first, first != "." else {
 				continue
@@ -116,13 +122,13 @@ class PathNode: NSObject, @unchecked Sendable {
 			} else {
 				FileManager.default.fileExists(atPath: u.path, isDirectory: &isDir)
 
-				if !isDir.boolValue && !((AudioPlayer.fileTypes() as? [String]) ?? []).contains((u.pathExtension as NSString).lowercased) {
+				if !isDir.boolValue && !fileTypes.contains((u.pathExtension as NSString).lowercased) {
 					continue
 				}
 
 				if isDir.boolValue {
 					newNode = DirectoryNode(dataSource: dataSource, url: u)
-				} else if ((AudioPlayer.containerTypes() as? [String]) ?? []).contains((u.pathExtension as NSString).lowercased) {
+				} else if containerTypes.contains((u.pathExtension as NSString).lowercased) {
 					newNode = ContainerNode(dataSource: dataSource, url: u)
 				} else {
 					newNode = FileNode(dataSource: dataSource, url: u)
