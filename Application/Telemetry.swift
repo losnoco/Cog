@@ -38,6 +38,9 @@ enum Telemetry {
 			options.sendDefaultPii = false
 			options.enableAppHangTracking = false
 			options.enableMetricKit = true
+			// A hang's samples go as a flame graph, each branch with its share
+			// of the time, not flattened into one made-up stack.
+			options.experimental.metrickit.hangReportingMode = .flamegraphAttachment
 
 			// Tracing and profiling
 			options.tracesSampleRate = NSNumber(value: tracesSampleRate)
