@@ -30,6 +30,10 @@ typedef enum {
 	NSOperationQueue *queue;
 
 	NSMutableDictionary *queuedURLs;
+
+	// One load shows its progress at a time; the others wait their turn.
+	NSCondition *progressCondition;
+	BOOL progressBusy;
 }
 
 - (void)initDefaults;

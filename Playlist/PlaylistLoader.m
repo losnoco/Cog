@@ -81,6 +81,8 @@
 
 		queuedURLs = [NSMutableDictionary new];
 
+		progressCondition = [NSCondition new];
+
 		// What a plugin raises reading or opening a file is reported, and the
 		// file counts as unreadable.
 		PluginCalls.exceptionHandler = ^(NSException *exception, NSURL *url) {
@@ -289,10 +291,27 @@ static inline void dispatch_sync_reentrant(dispatch_queue_t queue, dispatch_bloc
 	}
 }
 
+// Waits until no other load shows its progress, then takes the turn. A
+// background thread sleeps on the condition: its run loop has no sources, so
+// running it would return at once and spin a core for as long as the other
+// load takes. The main thread keeps its run loop going while it waits, as the
+// load it waits on makes trips to the main queue.
 - (void)beginProgress:(NSString *)localizedDescription {
-	while(playbackController.progressOverall) {
-		[[NSRunLoop currentRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.01]];
+	[progressCondition lock];
+	if([NSThread isMainThread]) {
+		while(progressBusy) {
+			[progressCondition unlock];
+			[[NSRunLoop currentRunLoop] runMode:NSDefaultRunLoopMode beforeDate:[NSDate dateWithTimeIntervalSinceNow:0.01]];
+			[progressCondition lock];
+		}
+	} else {
+		while(progressBusy) {
+			[progressCondition wait];
+		}
 	}
+	progressBusy = YES;
+	[progressCondition unlock];
+
 	dispatch_sync_reentrant(dispatch_get_main_queue(), ^{
 		self->playbackController.progressOverall = [NSProgress progressWithTotalUnitCount:100000];
 		self->playbackController.progressOverall.localizedDescription = localizedDescription;
@@ -308,6 +327,11 @@ static inline void dispatch_sync_reentrant(dispatch_queue_t queue, dispatch_bloc
 		[self->playbackController.progressOverall setCompletedUnitCount:100000];
 		self->playbackController.progressOverall = nil;
 	});
+
+	[progressCondition lock];
+	progressBusy = NO;
+	[progressCondition broadcast];
+	[progressCondition unlock];
 }
 
 - (void)beginProgressJob:(NSString *)localizedDescription percentOfTotal:(double)percent {
@@ -403,8 +427,9 @@ static inline void dispatch_sync_reentrant(dispatch_queue_t queue, dispatch_bloc
 	double progress;
 	double progressstep;
 
+	// Before taking a turn, so there is none to give back: completing here
+	// would end another load's progress while it runs.
 	if(!urls) {
-		[self completeProgress];
 		return @[];
 	}
 
