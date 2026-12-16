@@ -129,11 +129,31 @@ def framework_target(project):
 		product = re.search(r'productReference = ([0-9A-F]{24}) /\* ([^*]+)\.framework \*/', body)
 		return product.group(2), m.group(1), product.group(1)
 	raise SystemExit(f'No framework target in {project}')
+ 
+ 
+def test_targets(project):
+	"""(target name, product name, product ID) of each unit-test target."""
+	text = (ROOT / project / 'project.pbxproj').read_text(errors='replace')
+	targets = []
+	for m in re.finditer(r'\t\t([0-9A-F]{24}) /\* ([^*]+) \*/ = \{\n\t\t\tisa = PBXNativeTarget;(.*?)\n\t\t\};', text, re.S):
+		body = m.group(3)
+		if 'com.apple.product-type.bundle.unit-test' not in body:
+			continue
+		product = re.search(r'productReference = ([0-9A-F]{24}) /\* ([^*]+) \*/', body)
+		targets.append((m.group(2), product.group(2), product.group(1)))
+	return targets
 
 
 # Projects only the tests link: the shared playlist, whose loader they try
 # with the plugins. (The app links it too.)
 TEST_PROJECTS = ['CogPlaylist/CogPlaylist.xcodeproj']
+ 
+# Xcode lists a referenced project's test products too, under IDs of its
+# own assigning. Keep the ones it assigned, so regeneration stays quiet.
+XCODE_IDS = {
+	('CogAudio', 'CogAudioTests'): ('83EC240B30D24175001D1611', '83EC240C30D24175001D1611'),
+	('CogPlaylist', 'CogPlaylistTests'): ('83EC240E30D24175001D1611', '83EC240F30D24175001D1611'),
+}
 
 # Frameworks the plugins' frameworks link in turn (vgmstream's), which the
 # app must embed as well.
@@ -176,6 +196,13 @@ SOURCE_TYPES = {
 	'.swift': 'sourcecode.swift',
 }
 HEADER_TYPES = {'.h': 'sourcecode.c.h', '.hpp': 'sourcecode.cpp.h'}
+ 
+ 
+def resource_type(name):
+	"""The file type Xcode names for a file it copies, not compiles."""
+	if name.endswith('.icon'):
+		return 'folder.iconcomposer.icon'
+	return {'.json': 'text.json', '.pxt': 'text'}.get(Path(name).suffix, 'file')
 
 
 def explicit_file_types(directory):
@@ -195,9 +222,12 @@ def uid(*parts):
 
 def quote(value):
 	value = str(value)
-	if value and all(c.isalnum() or c in '._/' for c in value) and not value[0].isdigit():
+	# Xcode writes numbers and hex IDs unquoted, even starting with a digit,
+	# and control characters in strings escaped.
+	if value and all(c.isalnum() or c in '._/' for c in value):
 		return value
-	return '"' + value.replace('\\', '\\\\').replace('"', '\\"') + '"'
+	return '"' + (value.replace('\\', '\\\\').replace('"', '\\"')
+	              .replace('\n', '\\n').replace('\t', '\\t').replace('\r', '\\r')) + '"'
 
 
 def rel(path):
@@ -213,9 +243,9 @@ def add(section, ident, comment, body):
 
 
 class Ref(str):
-	"""An object reference, rendered with its comment."""
+	"""An object reference, rendered with its comment, where it has one."""
 	def __new__(cls, ident, comment):
-		return super().__new__(cls, f'{ident} /* {comment} */')
+		return super().__new__(cls, f'{ident} /* {comment} */' if comment else ident)
 
 
 # MARK: - Files
@@ -259,7 +289,7 @@ for plugin in PLUGINS:
 		name = Path(resource).name
 		file_id = uid('file', relative)
 		add('PBXFileReference', file_id, name, {
-			'isa': 'PBXFileReference', 'lastKnownFileType': 'file', 'name': name,
+			'isa': 'PBXFileReference', 'lastKnownFileType': resource_type(name), 'name': name,
 			'path': rel(relative), 'sourceTree': 'SOURCE_ROOT'})
 		children.append(Ref(file_id, name))
 		build_id = uid('resource', relative)
@@ -275,29 +305,31 @@ support_children = []
 for name, kind in [('CogPlugins_Prefix.pch', 'sourcecode.c.h'), ('CogPlugins.xcconfig', 'text.xcconfig'),
                    ('CogPlugins-Bridging-Header.h', 'sourcecode.c.h'), ('PrivacyInfo.xcprivacy', 'text.xml')]:
 	file_id = uid('support', name)
-	add('PBXFileReference', file_id, name, {
+	# Xcode comments a group-relative reference with its whole path.
+	add('PBXFileReference', file_id, f'CogPlugins/{name}', {
 		'isa': 'PBXFileReference', 'fileEncoding': '4', 'lastKnownFileType': kind,
 		'path': f'CogPlugins/{name}', 'sourceTree': '<group>'})
-	support_children.append(Ref(file_id, name))
-XCCONFIG = Ref(uid('support', 'CogPlugins.xcconfig'), 'CogPlugins.xcconfig')
+	support_children.append(Ref(file_id, f'CogPlugins/{name}'))
+XCCONFIG = Ref(uid('support', 'CogPlugins.xcconfig'), 'CogPlugins/CogPlugins.xcconfig')
 # The framework's privacy manifest: its decoders' required-reason API use.
 build_id = uid('resource', 'CogPlugins/PrivacyInfo.xcprivacy')
-add('PBXBuildFile', build_id, 'PrivacyInfo.xcprivacy in Resources', {
-	'isa': 'PBXBuildFile', 'fileRef': Ref(uid('support', 'PrivacyInfo.xcprivacy'), 'PrivacyInfo.xcprivacy')})
-plugin_resources.append(Ref(build_id, 'PrivacyInfo.xcprivacy in Resources'))
+add('PBXBuildFile', build_id, 'CogPlugins/PrivacyInfo.xcprivacy in Resources', {
+	'isa': 'PBXBuildFile', 'fileRef': Ref(uid('support', 'PrivacyInfo.xcprivacy'), 'CogPlugins/PrivacyInfo.xcprivacy')})
+plugin_resources.append(Ref(build_id, 'CogPlugins/PrivacyInfo.xcprivacy in Resources'))
 
 # Tests, in iOS/CogPluginsTests
 test_children = []
 test_sources = []
 for path in sorted((HERE / 'CogPluginsTests').glob('*.swift')):
 	file_id = uid('test', path.name)
-	add('PBXFileReference', file_id, path.name, {
+	add('PBXFileReference', file_id, f'CogPluginsTests/{path.name}', {
 		'isa': 'PBXFileReference', 'fileEncoding': '4', 'lastKnownFileType': 'sourcecode.swift',
 		'path': f'CogPluginsTests/{path.name}', 'sourceTree': '<group>'})
-	test_children.append(Ref(file_id, path.name))
+	test_children.append(Ref(file_id, f'CogPluginsTests/{path.name}'))
 	build_id = uid('testbuild', path.name)
-	add('PBXBuildFile', build_id, f'{path.name} in Sources', {'isa': 'PBXBuildFile', 'fileRef': Ref(file_id, path.name)})
-	test_sources.append(Ref(build_id, f'{path.name} in Sources'))
+	add('PBXBuildFile', build_id, f'CogPluginsTests/{path.name} in Sources',
+	    {'isa': 'PBXBuildFile', 'fileRef': Ref(file_id, f'CogPluginsTests/{path.name}')})
+	test_sources.append(Ref(build_id, f'CogPluginsTests/{path.name} in Sources'))
 
 # MARK: - Frameworks
 
@@ -351,11 +383,21 @@ for name, path, target_id, product_id in SUBPROJECTS:
 	add('PBXReferenceProxy', reference_proxy, f'{name}.framework', {
 		'isa': 'PBXReferenceProxy', 'fileType': 'wrapper.framework', 'path': f'{name}.framework',
 		'remoteRef': Ref(product_proxy, 'PBXContainerItemProxy'), 'sourceTree': 'BUILT_PRODUCTS_DIR'})
+	products_children = [Ref(reference_proxy, f'{name}.framework')]
+	for test_name, product_name, test_product_id in test_targets(path):
+		test_proxy, test_reference = XCODE_IDS.get((name, test_name)) or (
+			uid('testproductproxy', name, test_name), uid('testreferenceproxy', name, test_name))
+		add('PBXContainerItemProxy', test_proxy, 'PBXContainerItemProxy', {
+			'isa': 'PBXContainerItemProxy', 'containerPortal': Ref(project_file, f'{name}.xcodeproj'),
+			'proxyType': '2', 'remoteGlobalIDString': test_product_id, 'remoteInfo': test_name})
+		add('PBXReferenceProxy', test_reference, product_name, {
+			'isa': 'PBXReferenceProxy', 'fileType': 'wrapper.cfbundle', 'path': product_name,
+			'remoteRef': Ref(test_proxy, 'PBXContainerItemProxy'), 'sourceTree': 'BUILT_PRODUCTS_DIR'})
+		products_children.append(Ref(test_reference, product_name))
 	products_group = uid('productsgroup', name)
 	add('PBXGroup', products_group, 'Products', {
-		'isa': 'PBXGroup', 'children': [Ref(reference_proxy, f'{name}.framework')], 'name': 'Products',
-		'sourceTree': '<group>'})
-	project_references.append({'ProductGroup': Ref(products_group, 'Products'), 'ProjectRef': Ref(project_file, f'{name}.xcodeproj')})
+		'isa': 'PBXGroup', 'children': products_children, 'name': 'Products', 'sourceTree': '<group>'})
+	project_references.append((name, {'ProductGroup': Ref(products_group, 'Products'), 'ProjectRef': Ref(project_file, f'{name}.xcodeproj')}))
 	target_proxy = uid('targetproxy', name)
 	add('PBXContainerItemProxy', target_proxy, 'PBXContainerItemProxy', {
 		'isa': 'PBXContainerItemProxy', 'containerPortal': Ref(project_file, f'{name}.xcodeproj'),
@@ -403,7 +445,8 @@ APP_PRODUCT_ID = uid('product', 'Cog')
 APP_FOLDER = uid('sync', 'App')
 # The app's sources: the folder iOS/App, which Xcode keeps in step itself.
 add('PBXFileSystemSynchronizedRootGroup', APP_FOLDER, 'App', {
-	'isa': 'PBXFileSystemSynchronizedRootGroup', 'path': 'App', 'sourceTree': '<group>'})
+	'isa': 'PBXFileSystemSynchronizedRootGroup', 'explicitFileTypes': {}, 'explicitFolders': [],
+	'path': 'App', 'sourceTree': '<group>'})
 add('PBXFileReference', APP_PRODUCT_ID, 'Cog.app', {
 	'isa': 'PBXFileReference', 'explicitFileType': 'wrapper.application', 'includeInIndex': '0',
 	'path': 'Cog.app', 'sourceTree': 'BUILT_PRODUCTS_DIR'})
@@ -425,9 +468,9 @@ for source in APP_SHARED_SOURCES:
 	app_sources.append(Ref(build_id, f'{name} in Sources'))
 for resource in APP_RESOURCES + [APP_ICON]:
 	file_id = uid('appresource', resource)
-	kind = 'folder.iconcomposer.icon' if resource.endswith('.icon') else 'file'
 	add('PBXFileReference', file_id, resource, {
-		'isa': 'PBXFileReference', 'lastKnownFileType': kind, 'name': resource, 'path': rel(resource), 'sourceTree': 'SOURCE_ROOT'})
+		'isa': 'PBXFileReference', 'lastKnownFileType': resource_type(resource), 'name': resource,
+		'path': rel(resource), 'sourceTree': 'SOURCE_ROOT'})
 	app_children.append(Ref(file_id, resource))
 	build_id = uid('appresourcebuild', resource)
 	add('PBXBuildFile', build_id, f'{resource} in Resources', {'isa': 'PBXBuildFile', 'fileRef': Ref(file_id, resource)})
@@ -491,7 +534,10 @@ test_phases = [
 
 # MARK: - Configurations
 
-def configurations(owner, common, debug, release, base=None):
+def configurations(owner, common, debug, release, base=None, label=None):
+	# The owner names the IDs; Xcode comments the project's list after the
+	# project file, which is not the name the IDs were made from.
+	label = label or owner
 	ids = []
 	for name, extra in [('Debug', debug), ('Release', release)]:
 		ident = uid('config', owner, name)
@@ -503,10 +549,10 @@ def configurations(owner, common, debug, release, base=None):
 		add('XCBuildConfiguration', ident, name, body)
 		ids.append(Ref(ident, name))
 	list_id = uid('configlist', owner)
-	add('XCConfigurationList', list_id, f'Build configuration list for {owner}', {
+	add('XCConfigurationList', list_id, f'Build configuration list for {label}', {
 		'isa': 'XCConfigurationList', 'buildConfigurations': ids,
 		'defaultConfigurationIsVisible': '0', 'defaultConfigurationName': 'Release'})
-	return Ref(list_id, f'Build configuration list for {owner}')
+	return Ref(list_id, f'Build configuration list for {label}')
 
 
 project_settings = {
@@ -529,7 +575,7 @@ project_config = configurations('PBXProject "CogPlugins"', project_settings,
                                  'GCC_PREPROCESSOR_DEFINITIONS': ['DEBUG=1', '$(inherited)'], 'ONLY_ACTIVE_ARCH': 'YES',
                                  'SWIFT_ACTIVE_COMPILATION_CONDITIONS': 'DEBUG', 'SWIFT_OPTIMIZATION_LEVEL': '-Onone'},
                                 {'DEBUG_INFORMATION_FORMAT': 'dwarf-with-dsym', 'SWIFT_COMPILATION_MODE': 'wholemodule'},
-                                base=XCCONFIG)
+                                base=XCCONFIG, label='PBXProject "MobileCog"')
 plugin_config = configurations('PBXNativeTarget "CogPlugins"', {
 	'CODE_SIGN_STYLE': 'Automatic',
 	'DEFINES_MODULE': 'NO',
@@ -584,7 +630,9 @@ add('PBXProject', PROJECT_ID, 'Project object', {
 	'attributes': {'BuildIndependentTargetsInParallel': 'YES', 'LastUpgradeCheck': '2700'},
 	'buildConfigurationList': project_config, 'compatibilityVersion': 'Xcode 15.0', 'developmentRegion': 'en',
 	'hasScannedForEncodings': '0', 'knownRegions': ['en', 'es', 'Base'], 'mainGroup': Ref(MAIN_GROUP, ''),
-	'productRefGroup': PRODUCTS_GROUP, 'projectDirPath': '', 'projectReferences': project_references,
+	'productRefGroup': PRODUCTS_GROUP, 'projectDirPath': '',
+	# Xcode keeps the references sorted by project name, ignoring case.
+	'projectReferences': [entry for _, entry in sorted(project_references, key=lambda pair: pair[0].lower())],
 	'projectRoot': '', 'targets': [Ref(APP_TARGET_ID, 'Cog'), Ref(TARGET_ID, 'CogPlugins'), Ref(TEST_TARGET_ID, 'CogPluginsTests')]})
 
 # MARK: - App target
@@ -679,11 +727,14 @@ def render_inline(body):
 		if isinstance(v, list):
 			return '(' + ''.join(f'{value(item)}, ' for item in v) + ')'
 		return v if isinstance(v, Ref) else quote(v)
-	return '{' + ''.join(f'{quote(k)} = {value(v)}; ' for k, v in body.items()) + '}'
+	keys = sorted(body)
+	if 'isa' in body:
+		keys = ['isa'] + [k for k in keys if k != 'isa']
+	return '{' + ''.join(f'{quote(k)} = {value(body[k])}; ' for k in keys) + '}'
 
 
-INLINE = {'PBXBuildFile', 'PBXFileReference'}
-out = ['// !$*UTF8*$!', '{', '\tarchiveVersion = 1;', '\tclasses = {', '\t};', '\tobjectVersion = 77;', '\tobjects = {']
+INLINE = {'PBXBuildFile', 'PBXFileReference', 'PBXFileSystemSynchronizedRootGroup'}
+out = ['// !$*UTF8*$!', '{', '\tarchiveVersion = 1;', '\tclasses = {', '\t};', '\tobjectVersion = 70;', '\tobjects = {']
 for section in sorted(objects):
 	out.append('')
 	out.append(f'/* Begin {section} section */')

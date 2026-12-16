@@ -2,7 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "%.1f dBFS" : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -87,17 +87,6 @@
         }
       }
     },
-    "%lld-bit" : {
-      "comment" : "Now Playing's format line: the bit depth, as in 24-bit",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld bits"
-          }
-        }
-      }
-    },
     "%lld tracks, %@" : {
       "comment" : "The playlist's footer: how many tracks, and their total length",
       "localizations" : {
@@ -135,6 +124,17 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld-bit" : {
+      "comment" : "Now Playing's format line: the bit depth, as in 24-bit",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld bits"
           }
         }
       }
@@ -570,6 +570,16 @@
         }
       }
     },
+    "Choose XG SoundFont…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir SoundFont XG…"
+          }
+        }
+      }
+    },
     "Clear Playlist" : {
       "localizations" : {
         "es" : {
@@ -869,17 +879,6 @@
         }
       }
     },
-    "Delete Analyses" : {
-      "comment" : "Settings, deletes kept Music Analysis results",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eliminar análisis"
-          }
-        }
-      }
-    },
     "Delete “%@”?" : {
       "comment" : "Deleting a playlist: the alert's title, with its name",
       "localizations" : {
@@ -887,6 +886,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Eliminar «%@»?"
+          }
+        }
+      }
+    },
+    "Delete Analyses" : {
+      "comment" : "Settings, deletes kept Music Analysis results",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar análisis"
           }
         }
       }
@@ -1461,28 +1471,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alta velocidad"
-          }
-        }
-      }
-    },
-    "Numbers" : {
-      "comment" : "Playlist menu: what number each row shows before its title",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Números"
-          }
-        }
-      }
-    },
-    "Position" : {
-      "comment" : "Playlist menu: number rows by their place in the playlist",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Posición"
           }
         }
       }
@@ -2205,6 +2193,17 @@
         }
       }
     },
+    "Numbers" : {
+      "comment" : "Playlist menu: what number each row shows before its title",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Números"
+          }
+        }
+      }
+    },
     "Off" : {
       "localizations" : {
         "es" : {
@@ -2374,6 +2373,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Playlists"
+          }
+        }
+      }
+    },
+    "Position" : {
+      "comment" : "Playlist menu: number rows by their place in the playlist",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posición"
           }
         }
       }
@@ -2672,6 +2682,16 @@
         }
       }
     },
+    "Same as Above" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Igual que arriba"
+          }
+        }
+      }
+    },
     "Sample Rate" : {
       "localizations" : {
         "es" : {
@@ -2758,6 +2778,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Configuración…"
+          }
+        }
+      }
+    },
+    "SF2, SF3, DLS or an sflist, played where it is. Without one, Cog picks a built-in SoundFont for each file. Files written for Yamaha XG play with the XG SoundFont, if you choose one." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SF2, SF3, DLS o un sflist, que se reproduce donde está. Sin uno, Cog elige un SoundFont integrado para cada archivo. Los archivos escritos para Yamaha XG se reproducen con el SoundFont XG, si eliges uno."
           }
         }
       }
@@ -3400,63 +3430,12 @@
         }
       }
     },
-    "Vocals" : {
-      "comment" : "Info label",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voces"
-          }
-        }
-      }
-    },
-    "XG SoundFont" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SoundFont XG"
-          }
-        }
-      }
-    },
-    "Same as Above" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Igual que arriba"
-          }
-        }
-      }
-    },
-    "Choose XG SoundFont…" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elegir SoundFont XG…"
-          }
-        }
-      }
-    },
     "Use the Same SoundFont for XG" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usar el mismo SoundFont para XG"
-          }
-        }
-      }
-    },
-    "SF2, SF3, DLS or an sflist, played where it is. Without one, Cog picks a built-in SoundFont for each file. Files written for Yamaha XG play with the XG SoundFont, if you choose one." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SF2, SF3, DLS o un sflist, que se reproduce donde está. Sin uno, Cog elige un SoundFont integrado para cada archivo. Los archivos escritos para Yamaha XG se reproducen con el SoundFont XG, si eliges uno."
           }
         }
       }
@@ -3533,6 +3512,17 @@
         }
       }
     },
+    "Vocals" : {
+      "comment" : "Track Map lane",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voces"
+          }
+        }
+      }
+    },
     "VU Meter" : {
       "localizations" : {
         "es" : {
@@ -3573,6 +3563,16 @@
         }
       }
     },
+    "XG SoundFont" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SoundFont XG"
+          }
+        }
+      }
+    },
     "Yamaha XG" : {
       "localizations" : {
         "es" : {
@@ -3605,6 +3605,7 @@
     },
     "Zoom In" : {
       "comment" : "Track Map context menu",
+      "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -3616,6 +3617,7 @@
     },
     "Zoom Out" : {
       "comment" : "Track Map context menu",
+      "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -3627,6 +3629,7 @@
     },
     "Zoom to Fit" : {
       "comment" : "Track Map context menu: show the whole track",
+      "extractionState" : "manual",
       "localizations" : {
         "es" : {
           "stringUnit" : {
