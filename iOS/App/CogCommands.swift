@@ -10,6 +10,7 @@ import CogAudio
 import CogPlaylist
 import CoreData
 import SwiftUI
+import UIKit
 
 /// What the menus open and show, shared with the views that open and
 /// show it.
@@ -39,6 +40,31 @@ final class AppUI: ObservableObject {
 	@Published private(set) var added: Set<NSManagedObjectID> = []
 	/// Counted up with each addition, for the playlist to scroll again.
 	@Published private(set) var revealsAdded = 0
+	/// The folder picker asking for a container's folder, retained while it
+	/// is up: the picker's delegate is weak.
+	private var folderPicker: FolderPicker?
+
+	init() {
+		// A window closed while the picker is up takes the picker with it
+		// without a result; the add waiting for it must not wait forever.
+		NotificationCenter.default.addObserver(forName: UIScene.didDisconnectNotification, object: nil, queue: .main) { [weak self] _ in
+			MainActor.assumeIsolated {
+				self?.folderPicker?.cancel()
+			}
+		}
+	}
+
+	/// Asks for access to a folder a playlist's or cue sheet's files lie in,
+	/// as the macOS app's broker does with its open panel. The add waits for
+	/// the result.
+	func requestFolder(_ folder: URL, completion: @escaping @MainActor (URL?) -> Void) {
+		let picker = FolderPicker(folder: folder) { [weak self] url in
+			self?.folderPicker = nil
+			completion(url)
+		}
+		folderPicker = picker
+		picker.present()
+	}
 
 	func reveal(_ entries: [PlaylistEntry]) {
 		guard !entries.isEmpty else { return }

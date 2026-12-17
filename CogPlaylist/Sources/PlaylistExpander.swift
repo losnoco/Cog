@@ -204,7 +204,12 @@ import UniformTypeIdentifiers
 					unique.insert(url)
 					self.dependencies.formUnion(dependencies.map(\.absoluteString))
 					lock.unlock()
-					if inner.contains(where: \.isFileURL) || dependencies.contains(where: \.isFileURL) {
+					// A folder is needed only for files other than the
+					// container itself: a multi-track file's subsongs are it,
+					// under fragments, and its own access covers them.
+					let playsOtherFiles = inner.contains { $0.isFileURL && $0.path != url.path }
+						|| dependencies.contains { $0.isFileURL && $0.path != url.path }
+					if playsOtherFiles {
 						sandbox?.requestFolder(forFile: url)
 					}
 				} else if type == "xml" {

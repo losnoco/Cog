@@ -13,7 +13,7 @@ import CogPlaylist
 import Foundation
 
 @MainActor
-final class MusicLocations: ObservableObject {
+final class MusicLocations: NSObject, ObservableObject {
 	struct Location: Codable, Identifiable, Hashable {
 		var bookmark: Data
 		/// Where it was when last resolved, which the playlist's entries
@@ -26,6 +26,14 @@ final class MusicLocations: ObservableObject {
 	@Published private(set) var locations: [Location] = []
 	/// The resolved URLs being accessed, by path.
 	private var accessed: [String: URL] = [:]
+	/// How the app asks for a folder whose files a container plays: presents
+	/// the folder picker at it, and calls back on the main actor with what
+	/// was picked, or nil. CogApp sets it.
+	nonisolated(unsafe) var folderPicker: ((URL, @escaping @MainActor (URL?) -> Void) -> Void)?
+
+	/// One folder request at a time, so several containers in one add share
+	/// the grant the first of them asked for.
+	private nonisolated static let requestLock = NSLock()
 
 	private static var storeURL: URL {
 		let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -33,7 +41,8 @@ final class MusicLocations: ObservableObject {
 		return support.appendingPathComponent("MusicLocations.plist")
 	}
 
-	init() {
+	override init() {
+		super.init()
 		if let data = try? Data(contentsOf: Self.storeURL) {
 			locations = (try? PropertyListDecoder().decode([Location].self, from: data)) ?? []
 		}
@@ -116,5 +125,78 @@ final class MusicLocations: ObservableObject {
 	/// The path itself, or anything under it.
 	private static func path(_ path: String, isInside folder: String) -> Bool {
 		path == folder || path.hasPrefix(folder.hasSuffix("/") ? folder : folder + "/")
+	}
+}
+
+// MARK: - PlaylistExpanderSandbox
+
+extension MusicLocations: PlaylistExpanderSandbox {
+	/// Access is held for as long as the app runs (add, restore), so the
+	/// expander's folder listing needs no bracket of its own.
+	nonisolated func beginAccess(toFolder url: URL) -> UnsafeRawPointer? { nil }
+	nonisolated func endAccess(_ handle: UnsafeRawPointer?) {}
+
+	/// What was picked is bookmarked before it is expanded; what lies inside
+	/// a location needs no bookmark of its own.
+	nonisolated func addFolder(_ url: URL) {}
+	nonisolated func addFile(_ url: URL) {}
+
+	/// A container (a playlist, a cue sheet) plays files beside itself, which
+	/// on a Mac the picker's grant of the container alone does not cover:
+	/// asks for the folder, as the macOS app's broker does with its open
+	/// panel, and holds it like any picked location. The expander waits, so
+	/// the tracks are readable when it goes on to read them.
+	nonisolated func requestFolder(forFile url: URL) {
+		let folder = url.deletingLastPathComponent()
+		if Self.canRead(in: folder, excluding: url.lastPathComponent) { return }
+		Self.requestLock.lock()
+		defer { Self.requestLock.unlock() }
+		// An earlier request in this add may have been granted it since.
+		if Self.canRead(in: folder, excluding: url.lastPathComponent) { return }
+		guard let folderPicker else { return }
+		let done = DispatchSemaphore(value: 0)
+		folderPicker(folder) { picked in
+			if let picked { _ = self.add([picked]) }
+			done.signal()
+		}
+		done.wait()
+	}
+
+	/// Whether the files inside the folder can be read, which a picked
+	/// file's own scope does not give on a Mac. Listing alone does not show
+	/// it: the sandbox may allow the listing while denying the files. The
+	/// container itself is left out, being readable by its own grant; with
+	/// no file of its own beside it, one in a subfolder stands for them.
+	private nonisolated static func canRead(in folder: URL, excluding name: String) -> Bool {
+		guard let entries = try? FileManager.default.contentsOfDirectory(atPath: folder.path) else { return false }
+		var subfolders: [URL] = []
+		for entry in entries where !entry.hasPrefix(".") && entry != name {
+			let url = folder.appendingPathComponent(entry)
+			var isDirectory: ObjCBool = false
+			guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory) else { continue }
+			if isDirectory.boolValue {
+				subfolders.append(url)
+			} else {
+				return canOpen(url)
+			}
+		}
+		for subfolder in subfolders {
+			guard let inner = try? FileManager.default.contentsOfDirectory(atPath: subfolder.path) else { continue }
+			for entry in inner where !entry.hasPrefix(".") {
+				let url = subfolder.appendingPathComponent(entry)
+				var isDirectory: ObjCBool = false
+				if FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory), !isDirectory.boolValue {
+					return canOpen(url)
+				}
+			}
+		}
+		return true
+	}
+
+	private nonisolated static func canOpen(_ url: URL) -> Bool {
+		let fd = open(url.path, O_RDONLY)
+		guard fd >= 0 else { return false }
+		close(fd)
+		return true
 	}
 }

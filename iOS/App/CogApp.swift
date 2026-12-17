@@ -11,7 +11,7 @@ import SwiftUI
 struct CogApp: App {
 	@StateObject private var player: Player
 	@StateObject private var locations: MusicLocations
-	@StateObject private var ui = AppUI()
+	@StateObject private var ui: AppUI
 
 	init() {
 		// Before the engine and the plugins read them.
@@ -35,8 +35,15 @@ struct CogApp: App {
 		let locations = MusicLocations()
 		locations.restore(in: model)
 		SoundFontAccess.restore()
+		let ui = AppUI()
+		locations.folderPicker = { folder, completion in
+			Task { @MainActor in ui.requestFolder(folder, completion: completion) }
+		}
+		let player = Player(model: model)
+		player.loader.sandbox = locations
 		_locations = StateObject(wrappedValue: locations)
-		_player = StateObject(wrappedValue: Player(model: model))
+		_ui = StateObject(wrappedValue: ui)
+		_player = StateObject(wrappedValue: player)
 	}
 
 	/// The macOS app's defaults (AppController's initDefaults) that the

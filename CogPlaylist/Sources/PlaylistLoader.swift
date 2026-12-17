@@ -16,6 +16,10 @@ import Foundation
 @MainActor
 public final class PlaylistLoader {
 	public let model: PlaylistModel
+	/// Grants the expander access to what containers play from, as the
+	/// macOS app's sandbox broker does. The iOS app's music locations hold
+	/// it; without one, a container's files must already be readable.
+	public var sandbox: PlaylistExpanderSandbox?
 
 	public init(model: PlaylistModel) {
 		self.model = model
@@ -30,11 +34,13 @@ public final class PlaylistLoader {
 	@discardableResult
 	public func add(_ urls: [URL], at position: Int? = nil, skippingExisting: Bool = false) async -> [PlaylistEntry] {
 		let playlist = model.shownPlaylist
+		let sandbox = self.sandbox
 		var (expanded, trackInfo) = await Task.detached(priority: .userInitiated) { () -> ([URL], [URL: [String: Any]]) in
 			// As the macOS app expands them, with what suits a library of its
 			// own: cue sheets and playlists in folders read, and the files
 			// they play from left to them.
 			let expander = PlaylistExpander()
+			expander.sandbox = sandbox
 			expander.readsCueSheetsInFolders = true
 			expander.readsPlaylistsInFolders = true
 			expander.skipsContainerDependencies = true

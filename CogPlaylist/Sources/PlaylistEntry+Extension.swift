@@ -159,9 +159,10 @@ extension PlaylistEntry {
 		return "\(artist) - \(title)"
 	}
 
-	/// Seconds, once the properties have loaded.
+	/// Seconds, once the properties have loaded. An unreadable file has no
+	/// rate, and its length is zero rather than NaN, which no range takes.
 	@objc public var length: NSNumber {
-		metadataLoaded ? NSNumber(value: Double(totalFrames) / Double(sampleRate)) : NSNumber(value: 0.0)
+		metadataLoaded && sampleRate > 0 ? NSNumber(value: Double(totalFrames) / Double(sampleRate)) : NSNumber(value: 0.0)
 	}
 
 	/// What the playlist's status column draws.
