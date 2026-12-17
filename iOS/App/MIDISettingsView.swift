@@ -35,14 +35,14 @@ enum SoundFontAccess {
 		}
 		_ = url.startAccessingSecurityScopedResource()
 		UserDefaults.standard.set(url.path, forKey: pathKey)
-		if stale, let fresh = try? url.bookmarkData(options: .minimalBookmark, includingResourceValuesForKeys: nil, relativeTo: nil) {
+		if stale, let fresh = try? url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil) {
 			UserDefaults.standard.set(fresh, forKey: bookmarkKey)
 		}
 	}
 
 	func set(_ url: URL) {
 		_ = url.startAccessingSecurityScopedResource()
-		UserDefaults.standard.set(try? url.bookmarkData(options: .minimalBookmark, includingResourceValuesForKeys: nil, relativeTo: nil),
+		UserDefaults.standard.set(try? url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil),
 		                          forKey: bookmarkKey)
 		UserDefaults.standard.set(url.path, forKey: pathKey)
 	}

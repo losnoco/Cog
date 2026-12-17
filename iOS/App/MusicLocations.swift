@@ -56,7 +56,7 @@ final class MusicLocations: ObservableObject {
 				moved += MusicImporter.repoint(model.allEntries, from: location.path, to: url.path)
 				locations[index].path = url.path
 			}
-			if stale, let fresh = try? url.bookmarkData(options: .minimalBookmark, includingResourceValuesForKeys: nil, relativeTo: nil) {
+			if stale, let fresh = try? url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil) {
 				locations[index].bookmark = fresh
 			}
 		}
@@ -75,7 +75,9 @@ final class MusicLocations: ObservableObject {
 			if Self.path(path, isInside: home) || locations.contains(where: { Self.path(path, isInside: $0.path) }) {
 				continue
 			}
-			guard let bookmark = try? url.bookmarkData(options: .minimalBookmark, includingResourceValuesForKeys: nil, relativeTo: nil) else {
+			// Not .minimalBookmark: macOS, which also runs this app on a Mac,
+			// refuses it for the security-scoped URLs the picker grants.
+			guard let bookmark = try? url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil) else {
 				NSLog("Could not bookmark \(path); it plays until Cog quits")
 				continue
 			}
