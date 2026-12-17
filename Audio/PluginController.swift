@@ -8,6 +8,7 @@
 
 @_implementationOnly import CogAudioEngineInternal
 import Foundation
+import MachO
 import ObjectiveC
 
 @objc(PluginController)
@@ -113,24 +114,22 @@ public class PluginController: NSObject, CogPluginController {
 	#if os(iOS)
 	/// iOS loads no code bundles: the plugins are linked into the app
 	/// (CogPlugins.framework), so their classes are found among those of the
-	/// app's own images: its executable, and the frameworks beside CogAudio's.
+	/// app's own images: its executable and its frameworks. Those are the
+	/// images outside the dyld shared cache, wherever dyld loaded them from:
+	/// the app bundle, or the build directory when Xcode runs the app on a
+	/// Mac, which can split the frameworks between the two.
 	@objc public func loadPlugins() {
 		let pluginProtocols: [Protocol] = [
 			objc_getProtocol("CogContainer")!, objc_getProtocol("CogDecoder")!,
 			objc_getProtocol("CogMetadataReader")!, objc_getProtocol("CogMetadataWriter")!,
 			objc_getProtocol("CogPropertiesReader")!, objc_getProtocol("CogSource")!
 		]
-		let imageName = class_getImageName(PluginController.self)!
-		let frameworks = ((String(cString: imageName) as NSString).deletingLastPathComponent as NSString).deletingLastPathComponent
-		let frameworksPrefix = (frameworks as NSString).appendingPathComponent("/")
-		let executable = Bundle.main.executablePath
 
 		var imageCount: UInt32 = 0
 		let images = objc_copyImageNames(&imageCount)
 		for i in 0..<Int(imageCount) {
 			let image = images[i]
-			let imageStr = String(cString: image)
-			if !imageStr.hasPrefix(frameworksPrefix) && !(executable != nil && imageStr == executable) { continue }
+			if _dyld_shared_cache_contains_path(image) { continue }
 			var classCount: UInt32 = 0
 			guard let classNames = objc_copyClassNamesForImage(image, &classCount) else { continue }
 			for j in 0..<Int(classCount) {
