@@ -18,6 +18,13 @@ mkdir -p "$dest"
 
 while IFS= read -r framework; do
 	[ -n "$framework" ] || continue
+	# The list names each framework's binary too, which orders this phase
+	# after the links and shows the build system a relink. Only the
+	# directories are copied.
+	case "$framework" in
+	*.framework) ;;
+	*) continue ;;
+	esac
 	name=$(basename "$framework")
 	if [ ! -d "$framework" ]; then
 		echo "error: $framework was not built"

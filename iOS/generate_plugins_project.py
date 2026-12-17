@@ -632,11 +632,16 @@ scheme_dir.mkdir(parents=True, exist_ok=True)
 </Scheme>
 ''')
 # What the app embeds: every framework CogPlugins, CogAudio and CogPlaylist
-# need, and CogPlugins itself, as built for the app's platform.
+# need, and CogPlugins itself, as built for the app's platform. Each is listed
+# twice: the directory, and the binary inside it. The binary is the link's
+# declared output, so naming it orders the embed phase after the link and
+# makes a relink change the phase's inputs. A directory alone does neither
+# reliably: the phase can be evaluated before the link finishes and skipped,
+# leaving a stale framework in the app.
 EMBEDDED = sorted([name for name, _, _, _ in SUBPROJECTS] + ['CogPlugins'])
 (HERE / 'CogPlugins' / 'EmbeddedFrameworks.xcfilelist').write_text(
-	''.join(f'$(BUILT_PRODUCTS_DIR)/{name}.framework\n' for name in EMBEDDED))
+	''.join(f'$(BUILT_PRODUCTS_DIR)/{name}.framework\n$(BUILT_PRODUCTS_DIR)/{name}.framework/{name}\n' for name in EMBEDDED))
 (HERE / 'CogPlugins' / 'EmbeddedFrameworks-output.xcfilelist').write_text(
-	''.join(f'$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/{name}.framework\n' for name in EMBEDDED))
+	''.join(f'$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/{name}.framework\n$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/{name}.framework/{name}\n' for name in EMBEDDED))
 
 print(f'Wrote {PROJECT.relative_to(ROOT)} with {len(PLUGINS)} plugins, {len(plugin_sources)} source files')
