@@ -448,6 +448,9 @@ Compiler::Compiler(melonDS::NDS& nds) : Arm64Gen::ARM64XEmitter(), NDS(nds)
     JitMemMainSize -= JitMemSecondarySize;
 
     SetCodeBase((u8*)GetRWPtr(), (u8*)GetRXPtr());
+
+    // Cog: leave the code memory executable for this thread again.
+    nds.JIT.JitEnableExecute();
 }
 
 Compiler::~Compiler()

@@ -1081,7 +1081,14 @@ u32 NDS::RunFrame()
 {
 #ifdef JIT_ENABLED
     if (EnableJIT)
+    {
+        // Cog: on Apple silicon, JIT memory is writable or executable per
+        // thread. A decoder can run on a thread that another instance left
+        // writable, and blocks already compiled run without a toggle, so
+        // make the code executable for this thread before entering it.
+        JIT.JitEnableExecute();
         return RunFrame<CPUExecuteMode::JIT>();
+    }
     else
 #endif
 #ifdef GDBSTUB_ENABLED

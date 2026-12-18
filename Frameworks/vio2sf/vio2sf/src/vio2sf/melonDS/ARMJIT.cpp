@@ -231,16 +231,20 @@ void SlowBlockTransfer7(u32 addr, u64* data, u32 num)
 INSTANTIATE_SLOWMEM(0)
 INSTANTIATE_SLOWMEM(1)
 
+// Cog: each write to the code memory is followed by a return to execute,
+// so that no thread is left with JIT memory writable (see NDS::RunFrame).
 ARMJIT::~ARMJIT() noexcept
 {
     JitEnableWrite();
     ResetBlockCache();
+    JitEnableExecute();
 }
 
 void ARMJIT::Reset() noexcept
 {
     JitEnableWrite();
     ResetBlockCache();
+    JitEnableExecute();
 
     Memory.Reset();
 }
@@ -502,7 +506,11 @@ void ARMJIT::SetJITArgs(JITArgs args) noexcept
         || LiteralOptimizations != args.LiteralOptimizations
         || BranchOptimizations != args.BranchOptimizations
         || FastMemory != args.FastMemory)
+    {
+        JitEnableWrite();
         ResetBlockCache();
+        JitEnableExecute();
+    }
 
     MaxBlockSize = args.MaxBlockSize;
     LiteralOptimizations = args.LiteralOptimizations;
