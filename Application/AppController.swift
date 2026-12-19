@@ -187,6 +187,8 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 		UserDefaults.standard.register(defaults: ["sentryConsented": false, "sentryAskedConsent": false, "sentryConsentVersion": 0, "trashAskedConsent": false])
 		migrateSentryConsent()
 		NSUserDefaultsController.shared.addObserver(self, forKeyPath: "values.sentryConsented", options: [.initial, .new], context: &appControllerKVOContext)
+		// Light or dark whatever macOS uses, as Preferences > Appearance sets.
+		NSUserDefaultsController.shared.addObserver(self, forKeyPath: "values.appAppearance", options: [.initial, .new], context: &appControllerKVOContext)
 
 		#if COG_SPARKLE
 		#if DEBUG
@@ -363,6 +365,15 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 					Telemetry.stop()
 				}
 				consentLastEnabled = enabled
+			}
+		} else if keyPath == "values.appAppearance" {
+			switch UserDefaults.standard.string(forKey: "appAppearance") {
+			case "light":
+				NSApp.appearance = NSAppearance(named: .aqua)
+			case "dark":
+				NSApp.appearance = NSAppearance(named: .darkAqua)
+			default:
+				NSApp.appearance = nil
 			}
 		} else if keyPath == "playlistController.currentEntry" {
 			let entry = playlistController.currentEntry

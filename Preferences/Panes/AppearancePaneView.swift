@@ -26,6 +26,8 @@ private final class AppearancePrefs: ObservableObject {
 struct AppearancePaneView: View {
     @StateObject private var prefs = AppearancePrefs()
     // As @AppStorage, these follow the seek bar's menu and the View menu too.
+    /// "system", "light" or "dark"; AppController applies it.
+    @AppStorage("appAppearance") private var appAppearance = "system"
     @AppStorage("waveformSeekBar") private var waveformSeekBar = true
     @AppStorage("waveformLogScale") private var waveformLogScale = false
     @AppStorage("waveformRectified") private var waveformRectified = true
@@ -40,6 +42,13 @@ struct AppearancePaneView: View {
 
     private var formContent: some View {
         Form {
+            Section(header: Text("Windows").bold()) {
+                Picker("Appearance:", selection: $appAppearance) {
+                    Text("System").tag("system")
+                    Text("Light").tag("light")
+                    Text("Dark").tag("dark")
+                }
+            }
             Section(header: Text("Dock Icon").bold()) {
                 Toggle("Use custom dock icons", isOn: $prefs.customDockIcons)
                 if #unavailable(macOS 26.0) {
