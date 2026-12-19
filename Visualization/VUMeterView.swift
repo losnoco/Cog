@@ -117,12 +117,14 @@ struct VUMeterView: View {
 	private static let references = [-12.0, -14.0, -18.0, -20.0]
 
 	var body: some View {
-		ZStack {
+		// Taller than wide, as docked at the side, the meters stand upright.
+		GeometryReader { proxy in
+			let isUpright = proxy.size.height > proxy.size.width
 			switch style {
 			case .needles:
-				needles
+				needles(isUpright: isUpright)
 			case .bars:
-				VUMeterBars(model: model.bars)
+				VUMeterBars(model: model.bars, isUpright: isUpright)
 			}
 		}
 		.frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -143,14 +145,21 @@ struct VUMeterView: View {
 		.help(Text("Click to switch between needles and bars."))
 	}
 
-	private var needles: some View {
+	private func needles(isUpright: Bool) -> some View {
 		TimelineView(.animation(minimumInterval: 1.0 / Double(max(frameRate, 1)), paused: !model.isMoving)) { context in
 			let positions = model.needlePositions(at: context.date, reference: reference)
-			HStack(spacing: 8) {
-				ForEach(positions.indices, id: \.self) { index in
-					VUFace(position: positions[index], label: model.labels[index], isPeakLit: model.isPeakLit(index, at: context.date))
+			let faces = ForEach(positions.indices, id: \.self) { index in
+				VUFace(position: positions[index], label: model.labels[index], isPeakLit: model.isPeakLit(index, at: context.date))
+			}
+			// AnyLayout would need macOS 13.
+			Group {
+				if isUpright {
+					VStack(spacing: 8) { faces }
+				} else {
+					HStack(spacing: 8) { faces }
 				}
 			}
+			.frame(maxWidth: .infinity, maxHeight: .infinity)
 		}
 		.padding(8)
 	}
@@ -258,24 +267,117 @@ private struct VUFace: View {
 	}
 }
 
-/// The Signal Inspector's bars, for every channel.
+/// The Signal Inspector's bars, for every channel: in rows, or upright in
+/// columns that rise from the bottom.
 private struct VUMeterBars: View {
 	@ObservedObject var model: SignalMetricsModel
+	let isUpright: Bool
 
 	var body: some View {
-		VStack(alignment: .leading, spacing: 3) {
+		Group {
 			if model.channels.isEmpty {
 				Text("No levels while paused")
 					.foregroundColor(.secondary)
+					.multilineTextAlignment(.center)
 					.frame(maxWidth: .infinity, maxHeight: .infinity)
-			} else {
-				ForEach(model.channels) { channel in
-					MeterRow(channel: channel)
+			} else if isUpright {
+				HStack(spacing: 6) {
+					UprightMeterScale()
+					ForEach(model.channels) { channel in
+						UprightMeter(channel: channel)
+					}
 				}
-				MeterScale()
+				.frame(maxWidth: .infinity)
+			} else {
+				VStack(alignment: .leading, spacing: 3) {
+					ForEach(model.channels) { channel in
+						MeterRow(channel: channel)
+					}
+					MeterScale()
+				}
 			}
 		}
 		.padding(12)
+	}
+}
+
+/// What sits above and below an upright meter's bar, which its scale skips.
+@MainActor
+private enum UprightMeterMetrics {
+	static let lamp: CGFloat = 7
+	static let label: CGFloat = 12
+	static let spacing: CGFloat = 4
+	static let maxBarWidth: CGFloat = 36
+
+	static func fraction(_ decibels: Double) -> CGFloat {
+		CGFloat(max(0, min(1, (decibels - SignalMetricsModel.floor) / -SignalMetricsModel.floor)))
+	}
+}
+
+/// MeterRow on end: the clip lamp on top, the bar, and the channel's name.
+private struct UprightMeter: View {
+	let channel: SignalMetricsModel.Channel
+
+	var body: some View {
+		VStack(spacing: UprightMeterMetrics.spacing) {
+			Circle()
+				.fill(channel.clipped ? Color.red : Color.secondary.opacity(0.2))
+				.frame(width: UprightMeterMetrics.lamp, height: UprightMeterMetrics.lamp)
+			GeometryReader { proxy in
+				let height = proxy.size.height
+				ZStack(alignment: .bottom) {
+					Rectangle().fill(Color.secondary.opacity(0.15))
+					Rectangle().fill(barColor.opacity(0.45))
+						.frame(height: height * UprightMeterMetrics.fraction(channel.peak))
+					Rectangle().fill(barColor)
+						.frame(height: height * UprightMeterMetrics.fraction(channel.rms))
+					Rectangle().fill(holdColor)
+						.frame(height: 2)
+						.offset(y: -max(0, height * UprightMeterMetrics.fraction(channel.hold) - 2))
+				}
+			}
+			.frame(maxWidth: UprightMeterMetrics.maxBarWidth)
+			Text(channel.label)
+				.font(.system(size: 9, design: .monospaced))
+				.lineLimit(1)
+				.frame(height: UprightMeterMetrics.label)
+		}
+		.accessibilityElement(children: .ignore)
+		.accessibilityLabel(Text(channel.label))
+		.accessibilityValue(Text(String.localizedStringWithFormat("%.1f dBFS", channel.peak)))
+	}
+
+	private var barColor: Color {
+		channel.peak > -1 ? .red : channel.peak > -6 ? .yellow : .green
+	}
+
+	private var holdColor: Color {
+		channel.hold > -1 ? .red : .primary.opacity(0.7)
+	}
+}
+
+/// MeterScale on end: dBFS marks beside the upright meters.
+private struct UprightMeterScale: View {
+	private let marks: [Double] = [-60, -40, -20, -10, -6, -3, 0]
+
+	var body: some View {
+		VStack(spacing: UprightMeterMetrics.spacing) {
+			Color.clear.frame(width: 1, height: UprightMeterMetrics.lamp)
+			GeometryReader { proxy in
+				ZStack(alignment: .topTrailing) {
+					ForEach(marks, id: \.self) { mark in
+						Text(mark == 0 ? "0" : String(format: "%.0f", mark).replacingOccurrences(of: "-", with: "−"))
+							.font(.system(size: 8))
+							.foregroundColor(.secondary)
+							.fixedSize()
+							.position(x: proxy.size.width / 2, y: proxy.size.height * (1 - UprightMeterMetrics.fraction(mark)))
+					}
+				}
+			}
+			Color.clear.frame(width: 1, height: UprightMeterMetrics.label)
+		}
+		.frame(width: 22)
+		.accessibilityHidden(true)
 	}
 }
 
