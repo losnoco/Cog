@@ -157,7 +157,27 @@ actor LineFramedTransport: Transport {
 	func receive() -> AsyncThrowingStream<Data, Swift.Error> { stream }
 
 	// Called from the channel handler (event loop thread).
-	nonisolated func deliver(line: Data) { continuation.yield(line) }
+	nonisolated func deliver(line: Data) {
+		continuation.yield(Self.messageForSDK(line))
+	}
+
+	// swift-sdk 0.12.1 decodes experimental capabilities as [String: String].
+	// Codex CLI advertises {"codex/auth-change": {}}. Cog uses no experimental
+	// capabilities, so omit them only on initialize and leave other RPCs intact.
+	private static func messageForSDK(_ line: Data) -> Data {
+		guard line.range(of: Data("experimental".utf8)) != nil,
+		      var request = try? JSONSerialization.jsonObject(with: line) as? [String: Any],
+		      request["method"] as? String == Initialize.name,
+		      var params = request["params"] as? [String: Any],
+		      var capabilities = params["capabilities"] as? [String: Any],
+		      capabilities.removeValue(forKey: "experimental") != nil else {
+			return line
+		}
+		params["capabilities"] = capabilities
+		request["params"] = params
+		return (try? JSONSerialization.data(withJSONObject: request)) ?? line
+	}
+
 	nonisolated func finishStream() { continuation.finish() }
 }
 
