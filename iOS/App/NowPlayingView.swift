@@ -149,7 +149,13 @@ struct NowPlayingView: View {
 		.tint(palette?.accent)
 		.environment(\.colorScheme, palette == nil && !alwaysDark ? colorScheme : .dark)
 		.albumPalette($palette, of: model.currentEntry)
-		.fullScreenCover(isPresented: $ui.showsTerrain) { TerrainFullScreen() }
+		// The Mac (Designed for iPad) bridge reads the cover's preferences
+		// before the environment reaches it; hand it the objects it needs.
+		.fullScreenCover(isPresented: $ui.showsTerrain) {
+			TerrainFullScreen()
+				.environmentObject(player)
+				.environmentObject(model)
+		}
 	}
 
 	@ViewBuilder private var content: some View {

@@ -7,6 +7,7 @@ import CogPlaylist
 import SwiftUI
 
 struct ContentView: View {
+	@EnvironmentObject private var player: Player
 	@EnvironmentObject private var model: PlaylistModel
 	@Environment(\.horizontalSizeClass) private var sizeClass
 	@Environment(\.verticalSizeClass) private var verticalSizeClass
@@ -175,7 +176,13 @@ struct ContentView: View {
 							.albumSheet()
 					}
 				}
-				.fullScreenCover(isPresented: overPlaylist($ui.showsTerrain)) { TerrainFullScreen() }
+				// The Mac (Designed for iPad) bridge reads the cover's preferences
+				// before the environment reaches it; hand it the objects it needs.
+				.fullScreenCover(isPresented: overPlaylist($ui.showsTerrain)) {
+					TerrainFullScreen()
+						.environmentObject(player)
+						.environmentObject(model)
+				}
 				.sheet(isPresented: overPlaylist($ui.showsTrackMap)) {
 					if let entry = model.currentEntry {
 						TrackMapSheet(entry: entry)
