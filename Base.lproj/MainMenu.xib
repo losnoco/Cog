@@ -971,7 +971,7 @@
                         <constraints>
                             <constraint firstItem="778" firstAttribute="centerY" secondItem="Dac-Fm-Bar" secondAttribute="centerY" id="Dac-Fm-CtrY"/>
                             <constraint firstItem="Dac-Fm-Lbl" firstAttribute="leading" secondItem="778" secondAttribute="trailing" constant="12" id="Dac-Fm-Gap"/>
-                            <constraint firstAttribute="height" constant="22" id="Dac-Fm-Hgt"/>
+                            <constraint firstAttribute="height" constant="22" priority="750" id="Dac-Fm-Hgt"/>
                             <constraint firstItem="Dac-Fm-Lbl" firstAttribute="centerY" secondItem="Dac-Fm-Bar" secondAttribute="centerY" id="Dac-Fm-LabelY"/>
                             <constraint firstItem="778" firstAttribute="leading" secondItem="Dac-Fm-Bar" secondAttribute="leading" constant="8" id="Dac-Fm-Leading"/>
                             <constraint firstAttribute="trailing" secondItem="Dac-Fm-Lbl" secondAttribute="trailing" constant="8" id="Dac-Fm-Trailing"/>

@@ -672,12 +672,19 @@ private final class PaneContainerView: NSView {
 			view.translatesAutoresizingMaskIntoConstraints = false
 			addSubview(view)
 		}
+		// The split view sizes this container by autoresizing and it is
+		// momentarily zero-height before arranging; required vertical constraints
+		// would conflict with that. Let the whole caption chain yield during the
+		// transient, then hold once the container has its real size.
 		captionTop = caption.topAnchor.constraint(equalTo: topAnchor)
+		captionTop.priority = .defaultHigh
+		let captionHeight = caption.heightAnchor.constraint(equalToConstant: 24)
+		captionHeight.priority = .defaultHigh
 		NSLayoutConstraint.activate([
 			captionTop,
 			caption.leadingAnchor.constraint(equalTo: leadingAnchor),
 			caption.trailingAnchor.constraint(equalTo: trailingAnchor),
-			caption.heightAnchor.constraint(equalToConstant: 24),
+			captionHeight,
 			content.topAnchor.constraint(equalTo: caption.bottomAnchor),
 			content.leadingAnchor.constraint(equalTo: leadingAnchor),
 			content.trailingAnchor.constraint(equalTo: trailingAnchor),

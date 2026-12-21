@@ -226,6 +226,13 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 			mainWindow.setFrameAutosaveName(autosaveName)
 		}
 
+		// The playlist column already sits below the toolbar via the tab bar,
+		// so the scroll view's automatic top content inset is redundant. Its
+		// required margin conflicts when a dock split is momentarily zero-height
+		// while reparenting the playlist; turn it off so the playlist collapses
+		// cleanly.
+		playlistView.enclosingScrollView?.automaticallyAdjustsContentInsets = false
+
 		(totalTimeField.cell as? NSCell)?.backgroundStyle = .raised
 
 		infoButton.toolTip = NSLocalizedString("InfoButtonTooltip", comment: "")

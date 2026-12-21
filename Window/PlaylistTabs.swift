@@ -278,6 +278,10 @@ private struct PlaylistTabView: View {
 		hostingView.translatesAutoresizingMaskIntoConstraints = false
 		addSubview(hostingView)
 		heightConstraint = heightAnchor.constraint(equalToConstant: Self.tabHeight)
+		// The playlist column sizes itself by autoresizing and is momentarily
+		// zero-height during the window's content swap; a required height
+		// would conflict with that. Yield during the transient, then hold.
+		heightConstraint.priority = .defaultHigh
 		NSLayoutConstraint.activate([
 			heightConstraint,
 			hostingView.leadingAnchor.constraint(equalTo: leadingAnchor),
