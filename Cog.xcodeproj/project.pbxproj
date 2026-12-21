@@ -28,7 +28,12 @@
 		0A64CD343097FD8E00719211 /* WaveformWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A64CD333097FD8E00719211 /* WaveformWindowController.swift */; };
 		857AD44B23E9BC0051F1B41D /* TrackMapCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07DE6E79D262CF83868F85D8 /* TrackMapCanvas.swift */; };
 		32B01958E50F16873A255459 /* TrackMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1050E4A3D6F8BD09900516 /* TrackMap.swift */; };
+		2EB4FF06D12E4BC9AC933406 /* VisualizerPanels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2069634D4D14F9C96F42536 /* VisualizerPanels.swift */; };
 		31A22A8DEB4D88D21534E34D /* TrackMapWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F973F77B7195B436E4A25B3 /* TrackMapWindowController.swift */; };
+		C73A19044B4A471B90603E8F /* Terrain.metal in Sources */ = {isa = PBXBuildFile; fileRef = 3ED27F52721D4E79A6E0BB6E /* Terrain.metal */; };
+		3CE44337CC7D4B5F92A3F618 /* TerrainWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D93652BC0E1D4012A12E6FE7 /* TerrainWindowController.swift */; };
+		9F3DC494E8F94DB7BE973BC9 /* TerrainRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F7F574DC624B649093FF09 /* TerrainRenderer.swift */; };
+		8ECD55222F624CE7A1CF8A3F /* Terrain.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDB0AA04C59145C89B017F1A /* Terrain.swift */; };
 		0A64CD363097FD8E00719211 /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A64CD353097FD8E00719211 /* WaveformView.swift */; };
 		0A67EED0306E3AC100DADC34 /* ListenBrainzAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A67EECF306E3AC100DADC34 /* ListenBrainzAPI.swift */; };
 		0A67EED7306E3AF400DADC34 /* ListenBrainzScrobbler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A67EED6306E3AF400DADC34 /* ListenBrainzScrobbler.swift */; };
@@ -328,6 +333,10 @@
 		36CD301F6421D54FB1F99E5F /* tg300b.sflist.json in Resources */ = {isa = PBXBuildFile; fileRef = 832AE3B42FA063E000AFAB72 /* tg300b.sflist.json */; };
 		38AA0B0CF8B323D42B65AD21 /* GeneralUserXG-SFeTest.sf3 in Resources */ = {isa = PBXBuildFile; fileRef = 832AE3B22FA063D900AFAB72 /* GeneralUserXG-SFeTest.sf3 */; };
 		3D06E3EE6813E00DA951116E /* TrackMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1050E4A3D6F8BD09900516 /* TrackMap.swift */; };
+		D5FD420E13F64F20B64446C7 /* Terrain.metal in Sources */ = {isa = PBXBuildFile; fileRef = 3ED27F52721D4E79A6E0BB6E /* Terrain.metal */; };
+		61B7F39065AA4CB992BF3859 /* TerrainRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F7F574DC624B649093FF09 /* TerrainRenderer.swift */; };
+		25459BF5C4414DB8BC59D430 /* Terrain.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDB0AA04C59145C89B017F1A /* Terrain.swift */; };
+		50CF131C05C4465D8145595B /* VisualizerPanels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2069634D4D14F9C96F42536 /* VisualizerPanels.swift */; };
 		4FBF9CF8AA4154AD2F0F335F /* LyricsLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = E983E24C795286EB454FFAC4 /* LyricsLookup.swift */; };
 		53648B53A5F00654B1D18603 /* CogAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 17F561330C3BD4DC0019975C /* CogAudio.framework */; };
 		622BDC5AE8BB3E558E4F8164 /* OutputMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A6E6C6E308A81BA00E2ADA7 /* OutputMeter.swift */; };
@@ -1041,7 +1050,12 @@
 		0A64CD333097FD8E00719211 /* WaveformWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WaveformWindowController.swift; path = Visualization/WaveformWindowController.swift; sourceTree = "<group>"; };
 		07DE6E79D262CF83868F85D8 /* TrackMapCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TrackMapCanvas.swift; path = Visualization/TrackMapCanvas.swift; sourceTree = "<group>"; };
 		BB1050E4A3D6F8BD09900516 /* TrackMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TrackMap.swift; path = Visualization/TrackMap.swift; sourceTree = "<group>"; };
+		D2069634D4D14F9C96F42536 /* VisualizerPanels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VisualizerPanels.swift; path = Visualization/VisualizerPanels.swift; sourceTree = "<group>"; };
 		7F973F77B7195B436E4A25B3 /* TrackMapWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TrackMapWindowController.swift; path = Visualization/TrackMapWindowController.swift; sourceTree = "<group>"; };
+		3ED27F52721D4E79A6E0BB6E /* Terrain.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; name = Terrain.metal; path = Visualization/Terrain.metal; sourceTree = "<group>"; };
+		D93652BC0E1D4012A12E6FE7 /* TerrainWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TerrainWindowController.swift; path = Visualization/TerrainWindowController.swift; sourceTree = "<group>"; };
+		96F7F574DC624B649093FF09 /* TerrainRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TerrainRenderer.swift; path = Visualization/TerrainRenderer.swift; sourceTree = "<group>"; };
+		EDB0AA04C59145C89B017F1A /* Terrain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Terrain.swift; path = Visualization/Terrain.swift; sourceTree = "<group>"; };
 		0A64CD353097FD8E00719211 /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WaveformView.swift; path = Visualization/WaveformView.swift; sourceTree = "<group>"; };
 		0A67EECF306E3AC100DADC34 /* ListenBrainzAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenBrainzAPI.swift; sourceTree = "<group>"; };
 		0A67EED6306E3AF400DADC34 /* ListenBrainzScrobbler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenBrainzScrobbler.swift; sourceTree = "<group>"; };
@@ -2213,7 +2227,12 @@
 				0A64CD333097FD8E00719211 /* WaveformWindowController.swift */,
 				07DE6E79D262CF83868F85D8 /* TrackMapCanvas.swift */,
 				BB1050E4A3D6F8BD09900516 /* TrackMap.swift */,
+				D2069634D4D14F9C96F42536 /* VisualizerPanels.swift */,
 				7F973F77B7195B436E4A25B3 /* TrackMapWindowController.swift */,
+				3ED27F52721D4E79A6E0BB6E /* Terrain.metal */,
+				D93652BC0E1D4012A12E6FE7 /* TerrainWindowController.swift */,
+				96F7F574DC624B649093FF09 /* TerrainRenderer.swift */,
+				EDB0AA04C59145C89B017F1A /* Terrain.swift */,
 				0A64CD353097FD8E00719211 /* WaveformView.swift */,
 			);
 			name = Visualization;
@@ -3505,7 +3524,12 @@
 				0A64CD343097FD8E00719211 /* WaveformWindowController.swift in Sources */,
 				857AD44B23E9BC0051F1B41D /* TrackMapCanvas.swift in Sources */,
 				32B01958E50F16873A255459 /* TrackMap.swift in Sources */,
+				2EB4FF06D12E4BC9AC933406 /* VisualizerPanels.swift in Sources */,
 				31A22A8DEB4D88D21534E34D /* TrackMapWindowController.swift in Sources */,
+				C73A19044B4A471B90603E8F /* Terrain.metal in Sources */,
+				3CE44337CC7D4B5F92A3F618 /* TerrainWindowController.swift in Sources */,
+				9F3DC494E8F94DB7BE973BC9 /* TerrainRenderer.swift in Sources */,
+				8ECD55222F624CE7A1CF8A3F /* Terrain.swift in Sources */,
 				0A64CD363097FD8E00719211 /* WaveformView.swift in Sources */,
 				0A67EED9306E3B2800DADC34 /* ListenBrainzPaneView.swift in Sources */,
 				27F993AA44A797752A3E3637 /* MusicAnalysisPaneView.swift in Sources */,
@@ -3596,6 +3620,10 @@
 				DE1B8BD00B9324C955C7CD4E /* SignalMeters.swift in Sources */,
 				2B68ADE8170DF100AE91BFAC /* SpectrumView.swift in Sources */,
 				3D06E3EE6813E00DA951116E /* TrackMap.swift in Sources */,
+				D5FD420E13F64F20B64446C7 /* Terrain.metal in Sources */,
+				61B7F39065AA4CB992BF3859 /* TerrainRenderer.swift in Sources */,
+				25459BF5C4414DB8BC59D430 /* Terrain.swift in Sources */,
+				50CF131C05C4465D8145595B /* VisualizerPanels.swift in Sources */,
 				8C3BB0AF21196EA356F39030 /* TrackMapCanvas.swift in Sources */,
 				B976444737780CDC5FA5E25A /* VUMeterView.swift in Sources */,
 				708BE9D771955685C5CBE2B4 /* WaveformView.swift in Sources */,

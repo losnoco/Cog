@@ -175,6 +175,7 @@ struct ContentView: View {
 							.albumSheet()
 					}
 				}
+				.fullScreenCover(isPresented: overPlaylist($ui.showsTerrain)) { TerrainFullScreen() }
 				.sheet(isPresented: overPlaylist($ui.showsTrackMap)) {
 					if let entry = model.currentEntry {
 						TrackMapSheet(entry: entry)

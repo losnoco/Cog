@@ -149,6 +149,7 @@ struct NowPlayingView: View {
 		.tint(palette?.accent)
 		.environment(\.colorScheme, palette == nil && !alwaysDark ? colorScheme : .dark)
 		.albumPalette($palette, of: model.currentEntry)
+		.fullScreenCover(isPresented: $ui.showsTerrain) { TerrainFullScreen() }
 	}
 
 	@ViewBuilder private var content: some View {
@@ -600,6 +601,39 @@ struct PlaybackPanels: View {
 	}
 }
 
+struct PlaybackButtons: View {
+	@EnvironmentObject private var player: Player
+	let compact: Bool
+
+	var body: some View {
+		HStack(spacing: compact ? 40 : 48) {
+			HoldButton("Previous", systemImage: "backward.fill", action: { player.previous() }) { held in
+				held ? player.beginRewind() : player.endRewind()
+			}
+			.accessibilityAction(named: "Seek Backward") { player.seek(by: -5) }
+			.shrunk(compact ? 28.0 / 34 : 1)
+			Button(player.isPlaying ? "Pause" : "Play", systemImage: player.isPlaying ? "pause.circle.fill" : "play.circle.fill") {
+				player.togglePlayPause()
+			}
+			.font(.system(size: 64))
+			// The circle stays; only the glyph inside turns into the other.
+			.contentTransition(.symbolEffect(.replace.magic(fallback: .downUp.byLayer), options: .nonRepeating))
+			.animation(.controls, value: player.isPlaying)
+			.shrunk(compact ? 0.75 : 1)
+			HoldButton("Next", systemImage: "forward.fill", action: { player.next() }) { held in
+				held ? player.beginFastForward() : player.endFastForward()
+			}
+			.accessibilityAction(named: "Seek Forward") { player.seek(by: 5) }
+			.shrunk(compact ? 28.0 / 34 : 1)
+		}
+		// One size, scaled down when compact: a smaller font would fade
+		// Play's and Repeat's glyphs out and in, on the symbol effect's
+		// own clock, rather than letting them shrink and grow.
+		.font(.largeTitle)
+		.labelStyle(.iconOnly)
+	}
+}
+
 /// Transport, then the modes and the rest; smaller where room is short.
 /// Under what plays in Now Playing, or in a bar along the playlist's foot
 /// while the Duo stands like a laptop.
@@ -622,30 +656,7 @@ struct NowPlayingControls: View {
 
 	var body: some View {
 		VStack(spacing: compact ? 12 : 24) {
-			HStack(spacing: compact ? 40 : 48) {
-				HoldButton("Previous", systemImage: "backward.fill", action: { player.previous() }) { held in
-					held ? player.beginRewind() : player.endRewind()
-				}
-				.accessibilityAction(named: "Seek Backward") { player.seek(by: -5) }
-				.shrunk(compact ? 28.0 / 34 : 1)
-				Button(player.isPlaying ? "Pause" : "Play", systemImage: player.isPlaying ? "pause.circle.fill" : "play.circle.fill") {
-					player.togglePlayPause()
-				}
-				.font(.system(size: 64))
-				// The circle stays; only the glyph inside turns into the other.
-				.contentTransition(.symbolEffect(.replace.magic(fallback: .downUp.byLayer), options: .nonRepeating))
-				.animation(.controls, value: player.isPlaying)
-				.shrunk(compact ? 0.75 : 1)
-				HoldButton("Next", systemImage: "forward.fill", action: { player.next() }) { held in
-					held ? player.beginFastForward() : player.endFastForward()
-				}
-				.accessibilityAction(named: "Seek Forward") { player.seek(by: 5) }
-				.shrunk(compact ? 28.0 / 34 : 1)
-			}
-			// One size, scaled down when compact: a smaller font would fade
-			// Play's and Repeat's glyphs out and in, on the symbol effect's
-			// own clock, rather than letting them shrink and grow.
-			.font(.largeTitle)
+			PlaybackButtons(compact: compact)
 			// Lifted off the art's colors, or the plain background.
 			.shadow(color: .black.opacity(palette == nil ? 0.18 : 0.35), radius: compact ? 4 : 6, y: compact ? 2 : 3)
 
@@ -741,6 +752,7 @@ struct NowPlayingControls: View {
 				Button("Track Map", systemImage: "rectangle.split.3x1") { ui.showsTrackMap.toggle() }
 					.disabled(model.currentEntry == nil)
 			}
+			Button("3D Visualizer", systemImage: "cube") { ui.showsTerrain = true }
 			Picker(selection: visualizer) {
 				Text("Off").tag(VisualizerStyle?.none)
 				Text("Spectrum").tag(VisualizerStyle?.some(.spectrum))
@@ -870,7 +882,7 @@ private struct PressReporting: ButtonStyle {
 }
 
 /// The position slider: the one part of Now Playing that follows the clock.
-private struct ProgressBar: View {
+struct ProgressBar: View {
 	@ObservedObject var clock: PlaybackClock
 	@ObservedObject var waveform: WaveformModel
 	let entry: PlaylistEntry

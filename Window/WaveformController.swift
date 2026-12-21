@@ -3,7 +3,7 @@
 //  Cog
 //
 //  The playing track's waveform, for the seek bars to draw: loaded from the
-//  cache or scanned as each track begins, while the waveform seek bar is on.
+//  cache or scanned as each track begins, while the seek bar or 3D landscape needs it.
 //  With Music Analysis on, its sections too, which the bar shades.
 //
 
@@ -20,7 +20,29 @@ import Foundation
 	@objc nonisolated static let logScaleKey = "waveformLogScale"
 	@objc nonisolated static let rectifiedKey = "waveformRectified"
 
-	/// The track's waveform so far; nil when off, stopped or unreadable.
+	/// Landscape and the seek bar share one in-flight scan. Neither changes
+	/// the other consumer's preference.
+	var landscapeVisible = false {
+		didSet {
+			if oldValue != landscapeVisible, !isEnabled { updateDemand() }
+		}
+	}
+
+	func landscapeWaveform(for track: URL?) -> Waveform? {
+		guard track == url, let waveform, waveform.isComplete else { return nil }
+		return waveform
+	}
+
+	private var scanningEnabled = false
+	private func updateDemand() {
+		if scanningEnabled != (isEnabled || landscapeVisible) {
+			load(url)
+		} else {
+			loadSections()
+		}
+	}
+
+	/// The track's waveform so far; nil when stopped or unreadable.
 	private(set) var waveform: Waveform? {
 		didSet { NotificationCenter.default.post(name: Self.didChangeNotification, object: self) }
 	}
@@ -61,11 +83,7 @@ import Foundation
 		}
 		DispatchQueue.main.async {
 			MainActor.assumeIsolated {
-				// Turned on (or off) mid-track, the playing track is loaded
-				// (or let go) at once.
-				let playing = self.url
-				self.url = nil
-				self.load(playing)
+				self.updateDemand()
 			}
 		}
 	}
@@ -89,7 +107,8 @@ import Foundation
 			waveform = nil
 		}
 		loadSections()
-		guard isEnabled, let newURL else { return }
+		scanningEnabled = isEnabled || landscapeVisible
+		guard scanningEnabled, let newURL else { return }
 		scanner = WaveformCache.shared.load(newURL, update: { [weak self] waveform in
 			guard let self, self.url == newURL else { return }
 			self.waveform = waveform

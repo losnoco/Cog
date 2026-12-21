@@ -5628,6 +5628,23 @@
         }
       }
     },
+    "Tr3-Me-Itm.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"3D Visualizer\"; ObjectID = \"Tr3-Me-Itm\";",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3D Visualizer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visualizador 3D"
+          }
+        }
+      }
+    },
     "tus-lr-RhS.title" : {
       "comment" : "Class = \"NSTextFieldCell\"; title = \"Table View Cell\"; ObjectID = \"tus-lr-RhS\";",
       "extractionState" : "manual",

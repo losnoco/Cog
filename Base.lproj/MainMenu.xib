@@ -2071,6 +2071,12 @@
                                                 <action selector="showWindow:" target="Tmp-Wn-Ctl" id="Tmp-Me-Act"/>
                                             </connections>
                                         </menuItem>
+                                        <menuItem title="3D Visualizer" secondaryImage="cube" catalog="system" id="Tr3-Me-Itm">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="showWindow:" target="Tr3-Wn-Ctl" id="Tr3-Me-Act"/>
+                                            </connections>
+                                        </menuItem>
                                         <menuItem title="projectM" secondaryImage="sparkles" catalog="system" id="Pjm-Me-Itm">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
@@ -3149,6 +3155,12 @@ Gw
             <connections>
                 <outlet property="currentEntryController" destination="1897" id="Tmp-Ce-Out"/>
                 <outlet property="playbackController" destination="705" id="Tmp-Pb-Out"/>
+            </connections>
+        </customObject>
+        <customObject id="Tr3-Wn-Ctl" userLabel="3D Visualizer Window Controller" customClass="TerrainWindowController">
+            <connections>
+                <outlet property="currentEntryController" destination="1897" id="Tr3-Ce-Out"/>
+                <outlet property="playbackController" destination="705" id="Tr3-Pb-Out"/>
             </connections>
         </customObject>
         <customObject id="Bno-cV-wwU" userLabel="SCVis Window Controller" customClass="SCVisWindowController">

@@ -4,7 +4,7 @@
 //
 //  The playing track's waveform for Now Playing's seek bar, as
 //  WaveformController has it on macOS: loaded from the cache or scanned as
-//  each track begins, while the waveform seek bar is on.
+//  each track begins, while the seek bar or Track Landscape needs it.
 //
 
 import CogAudio
@@ -25,6 +25,17 @@ final class WaveformModel: ObservableObject {
 	private var sectionsLoad: Task<Void, Never>?
 	private var analysisObserver: NSObjectProtocol?
 
+	var landscapeVisible = false {
+		didSet {
+			if landscapeVisible != oldValue && !Self.isEnabled { load(url) }
+		}
+	}
+
+	func landscapeWaveform(for track: URL?) -> Waveform? {
+		guard track == url, let waveform, waveform.isComplete else { return nil }
+		return waveform
+	}
+
 	private var url: URL?
 	/// The track's scan read nothing, so it is scanned again when it next
 	/// begins, rather than staying blank.
@@ -43,7 +54,7 @@ final class WaveformModel: ObservableObject {
 				// (or let go) at once.
 				guard let self, Self.isEnabled != self.wasEnabled else { return }
 				self.wasEnabled = Self.isEnabled
-				self.load(self.url)
+				if self.landscapeVisible { self.loadSections() } else { self.load(self.url) }
 			}
 		}
 		analysisObserver = NotificationCenter.default.addObserver(forName: TrackAnalysisSettings.didChangeNotification, object: nil, queue: .main) { [weak self] _ in
@@ -64,7 +75,7 @@ final class WaveformModel: ObservableObject {
 		scanFailed = false
 		waveform = nil
 		loadSections()
-		guard Self.isEnabled, let newURL else { return }
+		guard Self.isEnabled || landscapeVisible, let newURL else { return }
 		scanner = WaveformCache.shared.load(newURL, update: { [weak self] waveform in
 			guard let self, self.url == newURL else { return }
 			self.waveform = waveform

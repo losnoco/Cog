@@ -86,7 +86,7 @@ struct VisualizationsPaneView: View {
                         Text(String(format: NSLocalizedString("%d fps", comment: "projectM frame rate; the argument is frames per second"), rate)).tag(rate)
                     }
                 }
-                Text("For the spectrum, VU meter, waveform and SC-55 visualizers. A lower rate uses less CPU and energy. projectM has its own, below.")
+                Text("For the spectrum, VU meter, waveform, 3D and SC-55 visualizers. A lower rate uses less CPU and energy. projectM has its own, below.")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }

@@ -11,7 +11,7 @@ import SwiftUI
 /// What the projectM pane shows: the visuals filling it, with the track and
 /// the playback controls floating over them.
 @MainActor
-final class ProjectMModel: ObservableObject {
+final class ProjectMModel: VisualizerTransport {
 	/// While the pane is open and projectM could start.
 	@Published var view: ProjectMView?
 	@Published var status: CogStatus = .stopped
@@ -56,28 +56,6 @@ final class ProjectMModel: ObservableObject {
 	}
 
 	weak var playbackController: PlaybackController?
-
-	func playPause() {
-		playbackController?.playPauseResume(nil)
-	}
-
-	func previous() {
-		playbackController?.prev(nil)
-	}
-
-	func next() {
-		playbackController?.next(nil)
-	}
-
-	func seek(to time: Double) {
-		position = time
-		playbackController?.seek(nil, toTime: time)
-	}
-
-	func setVolume(_ volume: Double) {
-		self.volume = volume
-		playbackController?.setVolume(volume)
-	}
 }
 
 /// Owns projectM, in its window or docked. Instantiated by MainMenu.xib,
@@ -338,10 +316,7 @@ final class ProjectMWindowController: PaneWindowController {
 	}
 
 	private func updatePosition() {
-		guard let playbackController else { return }
-		model.position = playbackController.position
-		model.isSeekable = playbackController.seekable
-		model.volume = playbackController.volume()
+		model.refreshTransport()
 	}
 
 	/// The bundled presets, and the user's folder when one is chosen.
@@ -462,7 +437,8 @@ private struct ProjectMPaneView: View {
 			}
 			caption
 			if model.isFullScreen {
-				ProjectMHUD(model: model)
+				VisualizerHUD(model: model)
+					.frame(maxHeight: .infinity, alignment: .bottom)
 					.opacity(model.showsControls ? 1 : 0)
 					.allowsHitTesting(model.showsControls)
 			}
@@ -717,19 +693,56 @@ private struct ProjectMPresetBrowser: View {
 	}
 }
 
-/// The controls over the visuals in full screen: the track and transport at
-/// the bottom.
-private struct ProjectMHUD: View {
-	@ObservedObject var model: ProjectMModel
+// MARK: - Fullscreen transport shared by projectM and the 3D visualizer
+
+@MainActor protocol VisualizerTransport: ObservableObject {
+	var playbackController: PlaybackController? { get }
+	var entry: PlaylistEntry? { get }
+	var status: CogStatus { get }
+	var position: Double { get set }
+	var isSeekable: Bool { get set }
+	var volume: Double { get set }
+}
+
+extension VisualizerTransport {
+	func refreshTransport() {
+		guard let playbackController else { return }
+		position = playbackController.position
+		isSeekable = playbackController.seekable
+		volume = playbackController.volume()
+	}
+
+	func playPause() {
+		playbackController?.playPauseResume(nil)
+	}
+
+	func previous() {
+		playbackController?.prev(nil)
+	}
+
+	func next() {
+		playbackController?.next(nil)
+	}
+
+	func seek(to time: Double) {
+		position = time
+		playbackController?.seek(nil, toTime: time)
+	}
+
+	func setVolume(_ volume: Double) {
+		self.volume = volume
+		playbackController?.setVolume(volume)
+	}
+}
+
+struct VisualizerHUD<Model: VisualizerTransport>: View {
+	@ObservedObject var model: Model
 	@State private var scrubbing: Double?
 
 	var body: some View {
-		VStack(spacing: 0) {
-			Spacer(minLength: 8)
-			transport
-		}
-		.padding(12)
-		.environment(\.colorScheme, .dark)
+		transport
+			.padding(12)
+			.environment(\.colorScheme, .dark)
 	}
 
 	private var transport: some View {
@@ -786,7 +799,7 @@ private struct ProjectMHUD: View {
 			.buttonStyle(.plain)
 		}
 		.padding(14)
-		.background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+		.visualizerPanel(radius: 14, fallback: Material.ultraThinMaterial)
 		.frame(maxWidth: 720)
 		.frame(maxWidth: .infinity)
 	}

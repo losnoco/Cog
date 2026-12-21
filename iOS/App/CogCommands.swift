@@ -20,6 +20,7 @@ final class AppUI: ObservableObject {
 	@Published var showsEqualizer = false
 	@Published var showsSpeed = false
 	@Published var showsLyrics = false
+	@Published var showsTerrain = false
 	/// The playing track's sections, instruments and loudness, from Music
 	/// Analysis (iOS 27).
 	@Published var showsTrackMap = false
@@ -165,6 +166,7 @@ struct CogCommands: Commands {
 			Toggle("Equalizer", isOn: $ui.showsEqualizer)
 				.keyboardShortcut("e", modifiers: [.command, .option])
 			Toggle("Speed", isOn: $ui.showsSpeed)
+			Toggle("3D Visualizer", isOn: $ui.showsTerrain)
 			Toggle("Visualizer", isOn: $showsVisualizer)
 				.keyboardShortcut("v", modifiers: [.command, .shift])
 			Picker("Visualizer Style", selection: $visualizerStyle) {

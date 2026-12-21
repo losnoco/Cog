@@ -1,6 +1,414 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Low mids" : {
+      "comment" : "Highway frequency band",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medios bajos"
+          }
+        }
+      }
+    },
+    "Lows" : {
+      "comment" : "Highway frequency band",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graves"
+          }
+        }
+      }
+    },
+    "Highs" : {
+      "comment" : "Highway frequency band",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agudos"
+          }
+        }
+      }
+    },
+    "Mids" : {
+      "comment" : "Highway frequency band",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medios"
+          }
+        }
+      }
+    },
+    "Musical Galaxy" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Galaxia musical"
+          }
+        }
+      }
+    },
+    "Instrument Highway" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autopista de instrumentos"
+          }
+        }
+      }
+    },
+    "Audio Nebula" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nebulosa sonora"
+          }
+        }
+      }
+    },
+    "Spectral City" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciudad espectral"
+          }
+        }
+      }
+    },
+    "Wave Tunnel" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Túnel de ondas"
+          }
+        }
+      }
+    },
+    "Reset Camera" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restablecer cámara"
+          }
+        }
+      }
+    },
+    "Track Map effects" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Efectos del mapa de la pista"
+          }
+        }
+      }
+    },
+    "Camera" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cámara"
+          }
+        }
+      }
+    },
+    "Scene" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escena"
+          }
+        }
+      }
+    },
+    "Key lighting" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iluminación según la tonalidad"
+          }
+        }
+      }
+    },
+    "Loudness elevation" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altura según la sonoridad"
+          }
+        }
+      }
+    },
+    "Instrument particles" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partículas de otros instrumentos"
+          }
+        }
+      }
+    },
+    "Bass movement" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimiento del bajo"
+          }
+        }
+      }
+    },
+    "Drum ripples" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ondas de la batería"
+          }
+        }
+      }
+    },
+    "Vocal auroras" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auroras de las voces"
+          }
+        }
+      }
+    },
+    "Bar landmarks" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marcas de compás"
+          }
+        }
+      }
+    },
+    "Beat pulses" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destellos al ritmo de la música"
+          }
+        }
+      }
+    },
+    "Section colors" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colores de las secciones"
+          }
+        }
+      }
+    },
+    "Minimalist" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimalista"
+          }
+        }
+      }
+    },
+    "Abstract" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abstracto"
+          }
+        }
+      }
+    },
+    "Naturalistic" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naturalista"
+          }
+        }
+      }
+    },
+    "Synthwave" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synthwave"
+          }
+        }
+      }
+    },
+    "Interactive" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interactiva"
+          }
+        }
+      }
+    },
+    "Cinematic" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinematográfica"
+          }
+        }
+      }
+    },
+    "Flythrough" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobrevuelo"
+          }
+        }
+      }
+    },
+    "Fixed" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fija"
+          }
+        }
+      }
+    },
+    "Track Landscape" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paisaje de la pista"
+          }
+        }
+      }
+    },
+    "Spectrum Mountains" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montañas del espectro"
+          }
+        }
+      }
+    },
+    "3D rendering unavailable" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El renderizado 3D no está disponible"
+          }
+        }
+      }
+    },
+    "3D Visualizer" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visualizador 3D"
+          }
+        }
+      }
+    },
     "%.1f dBFS" : {
       "extractionState" : "manual",
       "localizations" : {
