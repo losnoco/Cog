@@ -144,9 +144,30 @@ class PaneWindowController: NSWindowController, NSWindowDelegate {
 		button.isBordered = false
 		button.toolTip = NSLocalizedString("Dock in Main Window", comment: "Pane window: the titlebar button that docks it")
 		button.frame = NSRect(x: 0, y: 0, width: 28, height: 22)
+		button.translatesAutoresizingMaskIntoConstraints = false
 		dockButton = button
 		updateDockButton()
-		return button
+		let accessory = DockAccessoryView(frame: NSRect(x: 0, y: 0, width: 28, height: 32))
+		accessory.autoresizingMask = [.height]
+		accessory.addSubview(button)
+		NSLayoutConstraint.activate([
+			button.centerXAnchor.constraint(equalTo: accessory.centerXAnchor),
+			button.centerYAnchor.constraint(equalTo: accessory.centerYAnchor),
+			button.widthAnchor.constraint(equalToConstant: 28),
+			button.heightAnchor.constraint(equalToConstant: 22),
+		])
+		return accessory
+	}
+
+	/// The dock button's titlebar accessory view. AppKit centers a trailing
+	/// accessory by setting its view's frame origin, and
+	/// `NSTitlebarAccessoryViewController` asserts when that origin changes
+	/// during a display-cycle layout — as a display sleep/wake or hot-unplug
+	/// triggers on quit. Hold this view's origin fixed and let the button
+	/// center itself inside, so the origin never changes and the assertion
+	/// cannot fire.
+	private final class DockAccessoryView: NSView {
+		override func setFrameOrigin(_ origin: NSPoint) {}
 	}
 
 	/// Shows the edge the pane would dock to.
