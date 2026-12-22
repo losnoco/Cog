@@ -4883,6 +4883,7 @@
 			name = "Release-Direct";
 		};
 		C06BA7700000000000000008 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				PRODUCT_BUNDLE_IDENTIFIER = org.cogx.CogAppTests;
@@ -4892,6 +4893,7 @@
 				SWIFT_VERSION = 5.0;
 			}; name = "Debug"; };
 		C06BA7700000000000000009 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				PRODUCT_BUNDLE_IDENTIFIER = org.cogx.CogAppTests;
@@ -4901,6 +4903,7 @@
 				SWIFT_VERSION = 5.0;
 			}; name = "Release"; };
 		C06BA770000000000000000A /* Release-Direct */ = {isa = XCBuildConfiguration; buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				PRODUCT_BUNDLE_IDENTIFIER = org.cogx.CogAppTests;
