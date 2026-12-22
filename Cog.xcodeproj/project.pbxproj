@@ -380,7 +380,9 @@
 		C06BA770000000000000001F /* SandboxAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = C06BA770000000000000001E /* SandboxAccess.swift */; };
 		C06BA7700000000000000020 /* SandboxAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = C06BA770000000000000001E /* SandboxAccess.swift */; };
 		C06BA7700000000000000023 /* PlaybackValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = C06BA7700000000000000022 /* PlaybackValues.swift */; };
+		F57500000000000000000023 /* PlaylistColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57500000000000000000022 /* PlaylistColumn.swift */; };
 		C06BA7700000000000000024 /* PlaybackValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = C06BA7700000000000000022 /* PlaybackValues.swift */; };
+		F57500000000000000000024 /* PlaylistColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57500000000000000000022 /* PlaylistColumn.swift */; };
 		C06BA7700000000000000027 /* PreviewRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = C06BA7700000000000000026 /* PreviewRequest.swift */; };
 /* End PBXBuildFile section */
 
@@ -1422,6 +1424,7 @@
 		C06BA770000000000000000B /* AudioScrobblerTrack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioScrobblerTrack.swift; sourceTree = "<group>"; };
 		C06BA770000000000000001E /* SandboxAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SandboxAccess.swift; sourceTree = "<group>"; };
 		C06BA7700000000000000022 /* PlaybackValues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackValues.swift; sourceTree = "<group>"; };
+		F57500000000000000000022 /* PlaylistColumn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PlaylistColumn.swift; path = Window/PlaylistColumn.swift; sourceTree = "<group>"; };
 		C06BA7700000000000000026 /* PreviewRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CogQuickLook/PreviewRequest.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -1835,6 +1838,7 @@
 				0A6E7F90308A8AE500E2ADA7 /* PaneDockGuides.swift */,
 				0A301371308D7F11006DB4B2 /* PlaylistController+Playlists.swift */,
 				0A301842308D7F84006DB4B2 /* PlaylistTabs.swift */,
+				F57500000000000000000022 /* PlaylistColumn.swift */,
 			);
 			name = Window;
 			sourceTree = "<group>";
@@ -3496,6 +3500,7 @@
 				CA11E7A10000000000000002 /* ContentTypes.swift in Sources */,
 				1770429E0B8BC53600B86321 /* PlaybackController.m in Sources */,
 				C06BA7700000000000000024 /* PlaybackValues.swift in Sources */,
+				F57500000000000000000024 /* PlaylistColumn.swift in Sources */,
 				835F00D20000000000000018 /* PlaybackController.swift in Sources */,
 				835F00D1000000000000003F /* NSData+MD5.swift in Sources */,
 				0A0038583086B9BC00C5352B /* LyricsWindowController.swift in Sources */,
@@ -3717,6 +3722,7 @@
 				C06BA770000000000000000E /* AudioScrobblerTrack.swift */,
 				C06BA770000000000000001F /* SandboxAccess.swift in Sources */,
 				C06BA7700000000000000023 /* PlaybackValues.swift in Sources */,
+				F57500000000000000000023 /* PlaylistColumn.swift in Sources */,
 				C06BA7700000000000000027 /* PreviewRequest.swift in Sources */,
 				C06BA770000000000000019B /* ListenBrainzAPI.swift in Sources */,
 			); runOnlyForDeploymentPostprocessing = 0; };

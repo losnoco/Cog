@@ -207,13 +207,13 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 			let currentFrame = mainWindow.frame
 			let autosaveName = mainWindow.frameAutosaveName
 			mainWindow.setFrameAutosaveName("")
-			let playlistRoot = mainWindow.contentView!
+			let playlistRoot = mainWindow.contentView as! NSStackView
 			mainWindow.contentView = NSView()
 
-			PlaylistTabBar.install(in: playlistRoot as! NSStackView, controller: playlistController)
+			PlaylistTabBar.install(in: playlistRoot, controller: playlistController)
 
 			let contentViewController = NSViewController()
-			contentViewController.view = playlistRoot
+			contentViewController.view = PlaylistColumn(stack: playlistRoot)
 
 			mainSplitViewController = MainSplitViewController()
 			mainSplitViewController.setup(sidebarViewController: fileTreeViewController, contentViewController: MainActor.assumeIsolated { PaneManager.shared.dockViewController(withCenter: contentViewController) })
@@ -226,7 +226,7 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 			mainWindow.setFrameAutosaveName(autosaveName)
 		}
 
-		// The tab bar reserves the toolbar inset even when the tabs are hidden.
+		// PlaylistColumn already keeps the stack below the toolbar.
 		// The scroll view's automatic top inset is redundant and its
 		// required margin conflicts when a dock split is momentarily zero-height
 		// while reparenting the playlist; turn it off so the playlist collapses

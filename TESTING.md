@@ -62,3 +62,12 @@ rclone copyto --immutable tone.flac "r2:losnoco-assets/cog/test-corpus/$digest/t
 The extended waveform selection runs `python3 Scripts/test-corpus.py` before building. It verifies cached files, fetches missing or corrupt files from [the public asset host](https://assets.losno.co/) and checks size and digest before replacement. A verified cache works offline. Run this command yourself before using the corpus from Xcode. The simulator receives the files in its test bundle. Commit only the manifest and test code.
 
 The truncated FLAC covers waveform behavior when the advertised duration exceeds the available audio. It does not exercise the Monkey’s Audio decoder. Add codec-specific samples separately when redistribution is permitted.
+
+## Playlist toolbar clearance on macOS (#575)
+
+Start with the toolbar and playlist tabs visible, column headers enabled and no pane above the playlist.
+Toggle Show Playlist Tabs several times, resize the window, then repeat with a pane docked above the playlist.
+Relaunch with tabs hidden. The column headers should sit directly below the toolbar or the upper pane,
+with no transparent gap or clipping. Showing tabs should move the headers down by one 30-point row.
+
+The playlist layout passed a manual check on macOS 27.3. Verification on the reporter’s macOS 15.7.5 is pending.

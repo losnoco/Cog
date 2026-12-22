@@ -250,7 +250,6 @@ private struct PlaylistTabView: View {
 @objc final class PlaylistTabBar: NSView {
 	private let model: PlaylistTabsModel
 	private let hostingView: NSHostingView<PlaylistTabsView>
-	private var heightConstraint: NSLayoutConstraint!
 	private var hiddenObservation: NSKeyValueObservation?
 
 	private static let tabHeight: CGFloat = 30
@@ -277,7 +276,7 @@ private struct PlaylistTabView: View {
 		}
 		hostingView.translatesAutoresizingMaskIntoConstraints = false
 		addSubview(hostingView)
-		heightConstraint = heightAnchor.constraint(equalToConstant: Self.tabHeight)
+		let heightConstraint = heightAnchor.constraint(equalToConstant: Self.tabHeight)
 		// The playlist column sizes itself by autoresizing and is momentarily
 		// zero-height during the window's content swap; a required height
 		// would conflict with that. Yield during the transient, then hold.
@@ -294,33 +293,12 @@ private struct PlaylistTabView: View {
 		UserDefaults.standard.register(defaults: ["showPlaylistTabs": true])
 		hiddenObservation = UserDefaults.standard.observe(\.showPlaylistTabs, options: [.initial, .new]) { [weak self] defaults, _ in
 			let shows = defaults.showPlaylistTabs
-			Task { @MainActor in
-				guard let self else { return }
-				// Hiding the arranged view would also remove the toolbar inset.
-				self.hostingView.isHidden = !shows
-				self.updateHeight()
-			}
+			Task { @MainActor in self?.isHidden = !shows }
 		}
 	}
 
 	required init?(coder: NSCoder) {
 		fatalError("PlaylistTabBar is made in code")
-	}
-
-	override func layout() {
-		updateHeight()
-		super.layout()
-	}
-
-	private func updateHeight() {
-		var height = hostingView.isHidden ? 0 : Self.tabHeight
-		if let window {
-			let layoutRect = convert(window.contentLayoutRect, from: nil)
-			height += max(0, bounds.maxY - layoutRect.maxY)
-		}
-		if heightConstraint.constant != height {
-			heightConstraint.constant = height
-		}
 	}
 
 	// MARK: Dropping
@@ -331,7 +309,7 @@ private struct PlaylistTabView: View {
 	}
 
 	private func target(for info: NSDraggingInfo) -> Target? {
-		guard !hostingView.isHidden else { return nil }
+		guard !isHidden else { return nil }
 		let point = hostingView.convert(info.draggingLocation, from: nil)
 		if model.newPlaylistFrame.insetBy(dx: -4, dy: 0).contains(CGPoint(x: point.x, y: model.newPlaylistFrame.midY)) {
 			return .newPlaylist
