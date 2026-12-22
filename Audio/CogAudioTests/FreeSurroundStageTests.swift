@@ -8,7 +8,9 @@
 @testable import CogAudio
 import XCTest
 
-final class FreeSurroundStageTests: XCTestCase {
+final class FreeSurroundStageTests: AudioDefaultsTestCase {
+	override var settingsUnderTest: [String] { ["enableFSurround"] }
+
 	private let stereo = StreamFormat(sampleRate: 48000, channels: 2, channelConfig: UInt32(AudioConfigStereo))
 
 	override func setUp() {

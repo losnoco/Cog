@@ -6,7 +6,9 @@
 @testable import CogAudio
 import XCTest
 
-final class CrossfeedStageTests: XCTestCase {
+final class CrossfeedStageTests: AudioDefaultsTestCase {
+	override var settingsUnderTest: [String] { [CrossfeedStage.enabledKey, CrossfeedStage.presetKey] }
+
 	private let stereo = StreamFormat(sampleRate: 48000, channels: 2, channelConfig: UInt32(AudioConfigStereo))
 
 	override func setUp() {

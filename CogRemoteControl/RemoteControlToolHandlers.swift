@@ -141,7 +141,7 @@ enum RemoteControlTools {
 		}
 	}
 
-	@MainActor private static func callOnMain(name: String, arguments: [String: Value], target: any CogRemoteControlTarget) throws -> CallTool.Result {
+	@MainActor static func callOnMain(name: String, arguments: [String: Value], target: any CogRemoteControlTarget) throws -> CallTool.Result {
 		guard let operation = RemoteControlOperation(rawValue: name) else {
 			throw MCPError.methodNotFound("Unknown tool: \(name)")
 		}

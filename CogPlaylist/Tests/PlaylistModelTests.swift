@@ -18,7 +18,9 @@ final class PlaylistModelTests: XCTestCase {
 
 	override func setUp() async throws {
 		store = try PlaylistStore(inMemory: true)
-		defaults = UserDefaults(suiteName: "PlaylistModelTests-\(UUID().uuidString)")
+		let suite = "PlaylistModelTests-\(UUID().uuidString)"
+		defaults = UserDefaults(suiteName: suite)
+		addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: suite) }
 		defaults.set(PlaylistRepeatMode.none.rawValue, forKey: "repeat")
 		model = PlaylistModel(store: store, defaults: defaults)
 	}

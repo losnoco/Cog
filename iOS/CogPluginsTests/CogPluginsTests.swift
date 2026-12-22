@@ -37,11 +37,11 @@ final class CogPluginsTests: XCTestCase {
 		PluginController.shared()
 	}
 
-	/// A 16-bit stereo WAV of `seconds` of a 440 Hz sine at `sampleRate`.
-	private func writeWAV(named name: String, seconds: Double, sampleRate: Double = 44100) throws -> URL {
+	/// A 16-bit stereo PCM file of `seconds` of a 440 Hz sine at `sampleRate`.
+	private func writePCM(named name: String, seconds: Double, sampleRate: Double = 44100) throws -> URL {
 		let url = directory.appendingPathComponent(name)
 		let settings: [String: Any] = [AVFormatIDKey: kAudioFormatLinearPCM, AVSampleRateKey: sampleRate, AVNumberOfChannelsKey: 2,
-		                               AVLinearPCMBitDepthKey: 16, AVLinearPCMIsFloatKey: false, AVLinearPCMIsBigEndianKey: false]
+		                               AVLinearPCMBitDepthKey: 16, AVLinearPCMIsFloatKey: false, AVLinearPCMIsBigEndianKey: name.hasSuffix(".aiff")]
 		let file = try AVAudioFile(forWriting: url, settings: settings, commonFormat: .pcmFormatFloat32, interleaved: false)
 		let frames = AVAudioFrameCount(seconds * sampleRate)
 		let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: frames))
@@ -124,8 +124,9 @@ final class CogPluginsTests: XCTestCase {
 		let defaults = UserDefaults.standard
 		let settings: [String: Any] = ["midiPlugin": "OPL3W0", "synthSampleRate": 44100, "synthDefaultSeconds": 150,
 		                               "synthDefaultFadeSeconds": 0, "synthDefaultLoopCount": 1]
+		let previous = settings.keys.map { ($0, defaults.object(forKey: $0)) }
 		for (key, value) in settings { defaults.set(value, forKey: key) }
-		defer { for key in settings.keys { defaults.removeObject(forKey: key) } }
+		defer { for (key, value) in previous { defaults.set(value, forKey: key) } }
 
 		// Format 0, 96 ticks a quarter note at 120 bpm: middle C for a quarter.
 		let track: [UInt8] = [0x00, 0xC0, 0x00, 0x00, 0x90, 60, 100, 0x60, 0x80, 60, 0, 0x00, 0xFF, 0x2F, 0x00]
@@ -155,8 +156,49 @@ final class CogPluginsTests: XCTestCase {
 	}
 
 
+	func testWAVCanSeekAfterReachingEndOfStream() throws {
+		let url = try writePCM(named: "seek.wav", seconds: 1)
+		let source = try XCTUnwrap(plugins.audioSource(for: url))
+		XCTAssertTrue(source.open(url))
+		defer { source.close() }
+		let decoder = try XCTUnwrap(plugins.audioDecoder(for: source, skipCue: false))
+		guard decoder.open(source) else { return XCTFail("WAV failed to open") }
+		defer { decoder.close() }
+		for offset in [44099, 0, 22050] {
+			XCTAssertEqual(decoder.seek(offset), offset)
+			var frames = 0
+			while let chunk = decoder.readAudio(), chunk.frameCount() > 0 {
+				frames += Int(chunk.frameCount())
+				if frames > 44100 { return XCTFail("Decoder ran past the end") }
+			}
+			XCTAssertEqual(frames, 44100 - offset)
+		}
+	}
+
+	func testPCMContainersPreserveSampleRatesAndFrameCounts() throws {
+		for ext in ["wav", "aiff", "caf"] {
+			for rate in [32000, 44100, 48000, 96000] {
+				let name = "tone-\(rate).\(ext)"
+				let url = try writePCM(named: name, seconds: 1, sampleRate: Double(rate))
+				let source = try XCTUnwrap(plugins.audioSource(for: url), name)
+				XCTAssertTrue(source.open(url), name)
+				defer { source.close() }
+				let decoder = try XCTUnwrap(plugins.audioDecoder(for: source, skipCue: false), name)
+				guard decoder.open(source) else { return XCTFail("Could not decode \(name)") }
+				defer { decoder.close() }
+				XCTAssertEqual((decoder.properties()?["sampleRate"] as? NSNumber)?.intValue, rate, name)
+				var frames = 0
+				while let chunk = decoder.readAudio(), chunk.frameCount() > 0 {
+					frames += Int(chunk.frameCount())
+					if frames > rate { return XCTFail("Extra samples in \(name)") }
+				}
+				XCTAssertEqual(frames, rate, name)
+			}
+		}
+	}
+
 	func testAWAVFileDecodesThroughThePlugins() throws {
-		let url = try writeWAV(named: "sine.wav", seconds: 1)
+		let url = try writePCM(named: "sine.wav", seconds: 1)
 		let source = try XCTUnwrap(plugins.audioSource(for: url))
 		XCTAssertTrue(source.open(url))
 		let decoder = try XCTUnwrap(plugins.audioDecoder(for: source, skipCue: false))
@@ -244,7 +286,7 @@ final class CogPluginsTests: XCTestCase {
 	}
 
 	func testACueSheetListsItsTracks() throws {
-		let audio = try writeWAV(named: "album.wav", seconds: 2)
+		let audio = try writePCM(named: "album.wav", seconds: 2)
 		let cue = directory.appendingPathComponent("album.cue")
 		try """
 		FILE "album.wav" WAVE
@@ -265,7 +307,7 @@ final class CogPluginsTests: XCTestCase {
 	/// The feeder names the plugin doing the decoding by looking inside the
 	/// cue wrapper with KVC; the inner decoder must answer the key.
 	func testACueDecoderExposesItsInnerDecoder() throws {
-		_ = try writeWAV(named: "album.wav", seconds: 2)
+		_ = try writePCM(named: "album.wav", seconds: 2)
 		let cue = directory.appendingPathComponent("album.cue")
 		try """
 		FILE "album.wav" WAVE
@@ -320,7 +362,7 @@ final class CogPluginsTests: XCTestCase {
 	/// The whole path: FileSource and CoreAudio from CogPlugins, the engine,
 	/// and RemoteIO, at volume zero.
 	func testAWAVFilePlaysToTheEnd() throws {
-		let url = try writeWAV(named: "short.wav", seconds: 0.5)
+		let url = try writePCM(named: "short.wav", seconds: 0.5)
 		let host = Host()
 		let engine = PlaybackEngine()
 		engine.host = host
@@ -342,7 +384,7 @@ final class CogPluginsTests: XCTestCase {
 	/// from start to end, a minute in segments at once.
 	func testAWaveformScanCoversTheWholeTrack() throws {
 		for seconds in [2.0, 60.0] {
-			try checkWaveformScan(of: writeWAV(named: "waveform-\(Int(seconds)).wav", seconds: seconds))
+			try checkWaveformScan(of: writePCM(named: "waveform-\(Int(seconds)).wav", seconds: seconds))
 		}
 	}
 
@@ -368,13 +410,13 @@ final class CogPluginsTests: XCTestCase {
 		XCTAssertEqual(meanSquare.squareRoot(), 0.5 / Float(2).squareRoot(), accuracy: 0.01)
 	}
 
-	/// A file cut short of the length its header claims: FATE's
-	/// luckynight-partial.ape says 60.48 seconds, but holds under ten.
+	/// A file cut short of the length its header claims: the synthetic
+	/// truncated FLAC says 60.48 seconds, but holds under ten.
 	/// The waveform shows what is there, then nothing, rather than the last
 	/// bucket stretched over the rest.
 	func testAWaveformOfATruncatedFileEndsWhereItsAudioDoes() throws {
-		let url = URL(fileURLWithPath: "/Users/chris/Documents/CogTestSuite/FFMPEG/luckynight-partial.ape")
-		try XCTSkipUnless(FileManager.default.fileExists(atPath: url.path), "needs the Cog test suite")
+		let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "truncated", withExtension: "flac",
+		                                                  subdirectory: "Corpus"), "Run python3 Scripts/test-corpus.py before testing")
 		let scanned = expectation(description: "scanned")
 		var result: Waveform?
 		WaveformScanner(url: url).start(progress: { _ in }) { waveform in

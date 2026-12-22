@@ -61,3 +61,8 @@ Xcode-config/SENTRY_SETTINGS.xcconfig
 /ThirdParty/*/ios/
 # Editor settings stay local
 /.vscode/
+
+# Verified test audio downloaded on demand
+/iOS/CogPluginsTests/Corpus/*
+!/iOS/CogPluginsTests/Corpus/manifest.json
+/TestResults/

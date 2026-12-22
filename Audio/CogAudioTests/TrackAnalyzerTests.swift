@@ -110,6 +110,8 @@ enum TestSignal {
 	static func beat(seconds: Double, rate: Double, bpm: Double) -> [Float] {
 		let frames = Int(seconds * rate)
 		var samples = [Float](repeating: 0, count: frames * 2)
+		// Repeatable noise for the hi-hat, independent of test order.
+		var noise: UInt32 = 0xC06
 		let beat = 60 / bpm * rate
 		for frame in 0..<frames {
 			let t = Double(frame) / rate
@@ -119,7 +121,8 @@ enum TestSignal {
 			let kickTime = inBeat / rate
 			let kick = accent * exp(-kickTime * 30) * sin(2 * .pi * (50 + 100 * exp(-kickTime * 40)) * kickTime)
 			let hatTime = (inBeat - beat / 2) / rate
-			let hat = hatTime >= 0 ? 0.15 * exp(-hatTime * 200) * (Double.random(in: -1...1)) : 0
+			noise = noise &* 1664525 &+ 1013904223
+			let hat = hatTime >= 0 ? 0.15 * exp(-hatTime * 200) * (Double(noise) / Double(UInt32.max) * 2 - 1) : 0
 			let bass = 0.1 * sin(2 * .pi * 55 * t)
 			let value = Float(0.6 * kick + hat + bass)
 			samples[frame * 2] = value
@@ -130,6 +133,29 @@ enum TestSignal {
 }
 
 final class TrackReaderTests: XCTestCase {
+	func testCancelWhileOpeningSuppressesStaleCallbacks() {
+		let url = URL(fileURLWithPath: "/test.wav")
+		let opened = expectation(description: "Inside the opener")
+		let resume = DispatchSemaphore(value: 0)
+		let scanner = WaveformScanner(url: url) { _ in
+			opened.fulfill()
+			_ = resume.wait(timeout: .now() + 5)
+			return nil
+		}
+		scanner.start(progress: { _ in XCTFail("Late progress") }, completion: { _ in XCTFail("Late completion") })
+		wait(for: [opened], timeout: 5)
+		scanner.cancel()
+		resume.signal()
+
+		// The next scan drains the serial scanner queue and the main queue.
+		let drained = expectation(description: "Next scan completed")
+		WaveformScanner(url: url, opener: { _ in nil }).start(progress: { _ in }) { result in
+			XCTAssertNil(result)
+			drained.fulfill()
+		}
+		wait(for: [drained], timeout: 5)
+	}
+
 	/// The scanner reads a seekable track in segments at once and an
 	/// unseekable one from start to end: both must come out the same.
 	func testASegmentedScanMatchesAWholeOne() throws {

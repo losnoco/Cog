@@ -18,7 +18,9 @@ final class PlaybackOrderTests: XCTestCase {
 
 	override func setUp() async throws {
 		store = try PlaylistStore(inMemory: true)
-		defaults = UserDefaults(suiteName: "PlaybackOrderTests-\(UUID().uuidString)")
+		let suite = "PlaybackOrderTests-\(UUID().uuidString)"
+		defaults = UserDefaults(suiteName: suite)
+		addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: suite) }
 		defaults.set(PlaylistRepeatMode.none.rawValue, forKey: "repeat")
 		model = PlaylistModel(store: store, defaults: defaults)
 	}
@@ -192,5 +194,40 @@ final class PlaybackOrderTests: XCTestCase {
 		XCTAssertEqual(reopened.playlists.map(\.name), ["Third", "First", "Second"])
 		XCTAssertEqual(reopened.shownPlaylist?.name, "Second")
 		XCTAssertEqual(names(reopened.entries), ["B1", "B2", "B3"])
+	}
+}
+
+extension PlaybackOrderTests {
+	func testRepeatedBeginKeepsPositionAndCountUntilTrackActuallyChanges() {
+		let entries = add(["A1", "A2"])
+		let first = entries[0]
+		model.setCurrent(first)
+		first.countAdded = true
+		first.currentPosition = 42
+		first.stopAfter = true
+		model.setCurrent(first)
+		XCTAssertTrue(first.countAdded)
+		XCTAssertEqual(first.currentPosition, 42)
+		XCTAssertTrue(first.stopAfter)
+		model.setCurrent(entries[1])
+		XCTAssertFalse(first.countAdded)
+		XCTAssertEqual(first.currentPosition, 0)
+		XCTAssertFalse(first.stopAfter)
+		XCTAssertTrue(entries[1].current)
+	}
+
+	func testRepeatOneKeepsTheQueueUntilManualSkipEvenWithShuffle() {
+		let (a, b) = twoPlaylists()
+		model.setCurrent(a[0])
+		model.shuffleMode = .all
+		defaults.set(PlaylistRepeatMode.one.rawValue, forKey: "repeat")
+		defaults.set(true, forKey: "stopWhenQueueEmpties")
+		model.addToQueue([b[1]])
+		XCTAssertEqual(model.nextEntry(after: a[0]), a[0])
+		XCTAssertTrue(b[1].queued)
+		XCTAssertEqual(model.nextEntry(after: a[0], ignoreRepeatOne: true), b[1])
+		XCTAssertFalse(b[1].queued)
+		defaults.set(PlaylistRepeatMode.none.rawValue, forKey: "repeat")
+		XCTAssertNil(model.nextEntry(after: b[1]))
 	}
 }

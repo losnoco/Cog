@@ -37,6 +37,11 @@ for rate in [15, 20, 30, 60] {
 	precondition(history.head == 33 && history.row[68...70].max()! > 0.9)
 }
 
+if CommandLine.arguments.contains("--math-only") {
+	print("Terrain timing and history passed")
+	exit(0)
+}
+
 let device = MTLCreateSystemDefaultDevice()!
 let queue = device.makeCommandQueue()!
 let library = try device.makeLibrary(URL: URL(fileURLWithPath: CommandLine.arguments[1]))

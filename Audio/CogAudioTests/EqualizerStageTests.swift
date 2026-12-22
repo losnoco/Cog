@@ -8,7 +8,9 @@
 @testable import CogAudio
 import XCTest
 
-final class EqualizerStageTests: XCTestCase {
+final class EqualizerStageTests: AudioDefaultsTestCase {
+	override var settingsUnderTest: [String] { ["GraphicEQenable", "eqPreamp"] }
+
 	private let rate = 48000.0
 	private let format = StreamFormat(sampleRate: 48000, channels: 2, channelConfig: 3)
 

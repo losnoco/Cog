@@ -59,7 +59,9 @@ final class RecordingHost: NSObject, PlaybackEngineHost {
 }
 
 /// Plays through the machine's real default output at volume zero.
-final class PlaybackEngineTests: XCTestCase {
+final class PlaybackEngineTests: AudioDefaultsTestCase {
+	override var settingsUnderTest: [String] { ["enableDoP", "suspendOutputOnPause", "rubberbandEngine", "tempo"] }
+
 	private func runMainLoop(until condition: () -> Bool, timeout: TimeInterval) {
 		let deadline = Date().addingTimeInterval(timeout)
 		while !condition() && Date() < deadline {

@@ -58,17 +58,24 @@ xcodebuild -project Cog.xcodeproj -scheme "Cog iOS" -configuration Debug \
 
 | Project | Scheme | Tests | Runs on |
 | --- | --- | --- | --- |
+| `Cog.xcodeproj` | `CogAppTests` | Headless Mac app logic, Quick Look, sandbox access, scrobbling and remote control | macOS |
 | `Audio/CogAudio.xcodeproj` | `CogAudio` | `Audio/CogAudioTests`: rings, render, feeder, pump, DSP stages, device and exclusive output, ReplayGain, cue tracks, metadata | macOS |
 | `CogPlaylist/CogPlaylist.xcodeproj` | `CogPlaylist` | `CogPlaylist/Tests`: store, model, playback order, expander, entry metadata | macOS and iOS |
 | `iOS/CogPlugins.xcodeproj` | `CogPlugins` | `iOS/CogPluginsTests`: finds the real plugins, decodes and plays through them; also covers `PlaylistLoader` | iOS Simulator |
 
 ```sh
-xcodebuild test -project Audio/CogAudio.xcodeproj -scheme CogAudio -destination 'platform=macOS'
+python3 Scripts/test.py fast
+python3 Scripts/test.py extended
 xcodebuild test -project Audio/CogAudio.xcodeproj -scheme CogAudio -destination 'platform=macOS' \
   -only-testing:CogAudioTests/<TestClass>/<testMethod>
 ```
 
-The main `Cog` app target has no unit tests.
+See [TESTING.md](TESTING.md) for platform filters, test data and hardware runs. Keep real audio output
+in the explicit hardware tier. Running an entire scheme directly can include those device tests.
+
+Include a regression test with each bug fix. Reproduce the failure before the fix and verify the test
+passes afterward. For visual fixes, test the underlying logic and document the manual steps, expected
+appearance and actual result. Mark manual verification pending until a person performs it.
 
 After changing shared code (CogAudio, `Frameworks/`, `Plugins/`, CogPlaylist, `Utils/` headers that plugins
 include), build both the macOS and the iOS app. Each platform breaks in ways the other doesn't show.

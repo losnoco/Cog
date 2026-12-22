@@ -95,7 +95,7 @@ folders are granted already.
    the upstream team, also turn off provisioning profiles:
 
    ```
-   DEVELOPMENT_TEAM = YOURTEAMID
+   DEVELOPMENT_TEAM=YOURTEAMID
    PROVISIONING_PROFILE_SUPPORTED = NO
    ```
 
@@ -129,7 +129,7 @@ folders are granted already.
    | `Cog`        | The App Store edition                                                   |
    | `Cog Direct` | The direct edition (Release-Direct): adds Sparkle and the donation menu |
 
-   The project's third scheme, `Cog iOS`, builds the app for iPhone and iPad.
+   The `Cog iOS` scheme builds the app for iPhone and iPad.
 
 ### iPhone and iPad
 
@@ -142,6 +142,12 @@ folders are granted already.
 The plugins framework's project, `iOS/CogPlugins.xcodeproj`, is generated,
 so don't change it in Xcode. [`iOS/README.md`](iOS/README.md) explains how
 it is laid out and how to regenerate it.
+
+## Tests
+
+Run `python3 Scripts/test.py fast` from the repository root after setup.
+See [Testing Cog](TESTING.md) for platform filters, extended tests,
+hardware requirements and how to reproduce CI failures.
 
 ## History
 

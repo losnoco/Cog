@@ -8,7 +8,9 @@
 @testable import CogAudio
 import XCTest
 
-final class TimeStretchStageTests: XCTestCase {
+final class TimeStretchStageTests: AudioDefaultsTestCase {
+	override var settingsUnderTest: [String] { ["rubberbandEngine", "tempo", "pitch"] }
+
 	private let stereo = StreamFormat(sampleRate: 48000, channels: 2, channelConfig: UInt32(AudioConfigStereo))
 	private let keys = ["rubberbandEngine", "tempo", "pitch"]
 

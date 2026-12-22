@@ -10,7 +10,9 @@ import XCTest
 
 /// Surround to a stereo device goes through Apple's spatial mixer: when it is
 /// planned, and that the mixer path renders on a real device.
-final class SpatialAudioTests: XCTestCase {
+final class SpatialAudioTests: AudioDefaultsTestCase {
+	override var settingsUnderTest: [String] { [PlaybackEngine.spatialKey] }
+
 	typealias Plan = PlaybackEngine.OutputPlan
 
 	private let stereo: [AnyHashable: Any] = ["bitsPerSample": 16, "sampleRate": 44100.0, "channels": 2]

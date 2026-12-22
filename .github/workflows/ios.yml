@@ -6,13 +6,24 @@ on:
   pull_request:
     branches:
       - main
+  schedule:
+    - cron: '17 6 * * *'
   workflow_dispatch:
+    inputs:
+      tier:
+        description: Test selection
+        type: choice
+        options: [fast, extended, hardware]
+        default: fast
 
 jobs:
   build:
     name: Build the iOS Cog.app
-    runs-on: [self-hosted, macOS]
+    # Only an explicit dispatch may select a machine reserved for audio tests.
+    runs-on: ${{ fromJSON(inputs.tier == 'hardware' && '["self-hosted","macOS","cog-audio"]' || '["self-hosted","macOS"]') }}
+    timeout-minutes: 120
     env:
+      TEST_TIER: ${{ github.event_name == 'schedule' && 'extended' || inputs.tier || 'fast' }}
       XCODE_DERIVEDDATA_PATH: build-ios
     steps:
       - name: Check out repository
@@ -67,3 +78,22 @@ jobs:
           -derivedDataPath $XCODE_DERIVEDDATA_PATH
           CODE_SIGNING_ALLOWED=NO
           build
+
+      - name: Cache verified test audio
+        if: env.TEST_TIER == 'extended'
+        uses: actions/cache@v5
+        with:
+          path: |
+            iOS/CogPluginsTests/Corpus/*
+            !iOS/CogPluginsTests/Corpus/manifest.json
+          key: cog-corpus-${{ hashFiles('iOS/CogPluginsTests/Corpus/manifest.json') }}
+      - name: Run iOS tests
+        run: python3 Scripts/test.py "$TEST_TIER" --platform ios
+      - name: Preserve test results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: ios-${{ env.TEST_TIER }}-results
+          path: TestResults/${{ env.TEST_TIER }}-*/*/*.xcresult/
+          if-no-files-found: warn
+          retention-days: 7

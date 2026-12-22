@@ -324,13 +324,10 @@ class PlaybackController: NSObject, @preconcurrency AudioPlayerDelegate, @unchec
 	// MARK: - Seek
 
 	@IBAction func seek(_ sender: Any?) {
-		guard let sender = sender as? NSObject, sender.responds(to: Selector(("doubleValue"))) else {
+		guard let time = PlaybackValues.seekTime(from: sender) else {
 			NSLog("Someone sent [PlaybackController seek:] a non-seekbar object: %@", String(describing: sender))
 			return
 		}
-		// doubleValue returns a scalar, so perform(_:)'s object return would be
-		// garbage; read it boxed through KVC instead.
-		let time = (sender.value(forKey: "doubleValue") as? NSNumber)?.doubleValue ?? 0
 		seek(toTime: time)
 	}
 
@@ -734,11 +731,7 @@ class PlaybackController: NSObject, @preconcurrency AudioPlayerDelegate, @unchec
 		}
 
 		let duration = (pe?.length as? NSNumber)?.doubleValue ?? 0
-		if duration >= 30.0 {
-			player.setScrobbleThreshold(min(240.0, duration / 2.0))
-		} else {
-			player.setScrobbleThreshold(0)
-		}
+		player.setScrobbleThreshold(PlaybackValues.scrobbleThreshold(duration: duration))
 	}
 
 	func audioPlayer(_ player: AudioPlayer, didChangeStatus status: Any?, userInfo: Any?) {

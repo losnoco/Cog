@@ -1,0 +1,8 @@
+{
+  "truncated.flac": {
+    "sha256": "a241c9332408d1c53f3aa824b007450643207796fdffd0a8009ce9a56ae887b3",
+    "bytes": 159733,
+    "source": "Original synthetic 440 Hz sine, FFmpeg lavfi at 44100 Hz, stereo FLAC compression level 8. Cut the 60.48 s file at the first packet starting after 9.8 s.",
+    "rights": "Generated test signal. Free to redistribute."
+  }
+}

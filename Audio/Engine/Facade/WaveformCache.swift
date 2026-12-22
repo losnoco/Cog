@@ -104,6 +104,11 @@ public final class WaveformCache {
 
 	/// The app's folder of that name under Caches.
 	static func cacheDirectory(_ folder: String) -> URL? {
+		#if DEBUG && os(macOS)
+		if let root = ProcessInfo.processInfo.environment["COG_TEST_CACHE"] {
+			return URL(fileURLWithPath: root, isDirectory: true).appendingPathComponent(folder, isDirectory: true)
+		}
+		#endif
 		guard let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first else { return nil }
 		return caches.appendingPathComponent(Bundle.main.bundleIdentifier ?? "org.cogx.cog", isDirectory: true)
 			.appendingPathComponent(folder, isDirectory: true)

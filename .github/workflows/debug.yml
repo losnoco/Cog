@@ -7,12 +7,27 @@ on:
   pull_request:
     branches:
       - main
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: Test selection
+        type: choice
+        options: [fast, extended, hardware]
+        default: fast
+      device:
+        description: Dedicated non-default output name for exclusive tests
+        type: string
 
 jobs:
   build:
     name: Build Universal Cog.app
-    runs-on: [self-hosted, macOS]
+    # Only an explicit dispatch may select a machine reserved for audio tests.
+    runs-on: ${{ fromJSON(inputs.tier == 'hardware' && '["self-hosted","macOS","cog-audio"]' || '["self-hosted","macOS"]') }}
+    timeout-minutes: 120
     env:
+      TEST_TIER: ${{ github.event_name == 'schedule' && 'extended' || inputs.tier || 'fast' }}
       XCODE_DERIVEDDATA_PATH: build
     steps:
       - name: Check out repository
@@ -65,3 +80,17 @@ jobs:
           CODE_SIGNING_ALLOWED=NO
           ONLY_ACTIVE_ARCH=NO
           build
+      - name: Restore Debug libraries after the Direct build
+        run: CONFIGURATION=Debug bash Scripts/extract_libraries.sh
+      - name: Run macOS tests
+        env:
+          COG_EXCLUSIVE_TEST_DEVICE: ${{ inputs.device }}
+        run: python3 Scripts/test.py "$TEST_TIER" --platform macos
+      - name: Preserve test results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: macos-${{ env.TEST_TIER }}-results
+          path: TestResults/${{ env.TEST_TIER }}-*/*/*.xcresult/
+          if-no-files-found: warn
+          retention-days: 7

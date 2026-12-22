@@ -17,6 +17,7 @@ final class PreviewPlayer: NSObject, ObservableObject {
 	// -init returns id, so Swift sees it as failable; it never fails.
 	private let audioPlayer: AudioPlayer = AudioPlayer()
 	private var url: URL?
+	private var request = PreviewRequest()
 	private var positionTimer: Timer?
 
 	@Published private(set) var title = ""
@@ -81,9 +82,11 @@ final class PreviewPlayer: NSObject, ObservableObject {
 
 	/// Reads the file's tags and length, then plays it.
 	func load(_ url: URL) async {
+		let token = request.begin()
 		self.url = url
 		title = url.lastPathComponent
 		let info = await Task.detached { Self.read(url) }.value
+		guard request.accepts(token) else { return }
 		if let value = info.title { title = value }
 		subtitle = info.subtitle
 		artwork = info.artwork.flatMap { NSImage(data: $0) }
@@ -136,6 +139,8 @@ final class PreviewPlayer: NSObject, ObservableObject {
 
 	/// Stops for good: the preview is going away.
 	func stop() {
+		request.cancel()
+		url = nil
 		stopPositionTimer()
 		audioPlayer.stop()
 		// The player holds its delegate strongly.

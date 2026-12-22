@@ -310,16 +310,30 @@ plugin_resources.append(Ref(build_id, 'CogPlugins/PrivacyInfo.xcprivacy in Resou
 # Tests, in iOS/CogPluginsTests
 test_children = []
 test_sources = []
-for path in sorted((HERE / 'CogPluginsTests').glob('*.swift')):
+corpus = 'CogPluginsTests/Corpus'
+file_id = uid('test', corpus)
+add('PBXFileReference', file_id, corpus, {
+	'isa': 'PBXFileReference', 'lastKnownFileType': 'folder', 'path': corpus, 'sourceTree': '<group>'})
+test_children.append(Ref(file_id, corpus))
+corpus_build = uid('testbuild', corpus)
+add('PBXBuildFile', corpus_build, 'Corpus in Resources', {
+	'isa': 'PBXBuildFile', 'fileRef': Ref(file_id, corpus)})
+
+# Compile the same non-UI app sources against the simulator's test store.
+test_paths = sorted((HERE / 'CogPluginsTests').glob('*.swift'))
+test_paths += [HERE / 'App' / name for name in ('MusicImporter.swift', 'PlayCounts.swift', 'SharedWithMac.swift')]
+test_paths.append(ROOT / 'Scrobbler' / 'AudioScrobblerTrack.swift')
+for path in test_paths:
+	relative = os.path.relpath(path, HERE)
 	file_id = uid('test', path.name)
-	add('PBXFileReference', file_id, f'CogPluginsTests/{path.name}', {
+	add('PBXFileReference', file_id, relative, {
 		'isa': 'PBXFileReference', 'fileEncoding': '4', 'lastKnownFileType': 'sourcecode.swift',
-		'path': f'CogPluginsTests/{path.name}', 'sourceTree': '<group>'})
-	test_children.append(Ref(file_id, f'CogPluginsTests/{path.name}'))
+		'path': relative, 'sourceTree': '<group>'})
+	test_children.append(Ref(file_id, relative))
 	build_id = uid('testbuild', path.name)
-	add('PBXBuildFile', build_id, f'CogPluginsTests/{path.name} in Sources',
-	    {'isa': 'PBXBuildFile', 'fileRef': Ref(file_id, f'CogPluginsTests/{path.name}')})
-	test_sources.append(Ref(build_id, f'CogPluginsTests/{path.name} in Sources'))
+	add('PBXBuildFile', build_id, f'{relative} in Sources',
+	    {'isa': 'PBXBuildFile', 'fileRef': Ref(file_id, relative)})
+	test_sources.append(Ref(build_id, f'{relative} in Sources'))
 
 # MARK: - Frameworks
 
@@ -454,6 +468,7 @@ plugin_phases = [
 	phase('PBXResourcesBuildPhase', 'Resources', 'CogPlugins', plugin_resources),
 ]
 test_phases = [
+	phase('PBXResourcesBuildPhase', 'Resources', 'CogPluginsTests', [Ref(corpus_build, 'Corpus in Resources')]),
 	phase('PBXSourcesBuildPhase', 'Sources', 'CogPluginsTests', test_sources),
 	phase('PBXFrameworksBuildPhase', 'Frameworks', 'CogPluginsTests', test_links),
 ]

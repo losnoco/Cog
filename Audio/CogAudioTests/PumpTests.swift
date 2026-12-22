@@ -10,7 +10,9 @@ import XCTest
 
 /// Feeder → pump → renderer, with the test pulling from the renderer in
 /// place of a device.
-final class PumpTests: XCTestCase {
+final class PumpTests: AudioDefaultsTestCase {
+	override var settingsUnderTest: [String] { ["sendMonoToCenter"] }
+
 	private struct Played {
 		var samples: [Float] = []
 		var events: [(position: UInt64, event: PresentationEvent)] = []

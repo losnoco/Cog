@@ -65,7 +65,7 @@ final class TagWriterRegistryTests: XCTestCase {
 	}()
 
 	private var controller: PluginController { Self.registered }
-	private let file = URL(fileURLWithPath: "/tmp/cog-tag-writer-test.\(fileType)")
+	private let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension(fileType)
 
 	override func setUp() {
 		UnwritableTagWriter.writes = 0

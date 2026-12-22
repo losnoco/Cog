@@ -224,3 +224,27 @@ final class CogRingTests: XCTestCase {
 		print("[CogRing] \(flushes) flushes honoured with discards")
 	}
 }
+
+extension CogRingTests {
+	func testBoundedTransfersMatchAReferenceQueueAcrossWraps() {
+		// The same sequence of short reads and oversized writes on every run.
+		var seed: UInt64 = 0xC06
+		func size() -> Int {
+			seed = seed &* 6364136223846793005 &+ 1
+			return Int(seed >> 58) + 1
+		}
+		ring = cog_ring_create(32, 6)
+		var expected = [Float]()
+		for step in 0..<512 {
+			let input = Self.frames(from: step * 64, count: size(), channels: 6)
+			let accepted = min(32 - expected.count / 6, input.count / 6)
+			XCTAssertEqual(write(input), accepted)
+			expected.append(contentsOf: input.prefix(accepted * 6))
+			let requested = size()
+			let count = min(requested * 6, expected.count)
+			XCTAssertEqual(read(requested), Array(expected.prefix(count)), "seed 0xC06, step \(step)")
+			expected.removeFirst(count)
+			XCTAssertEqual(cog_ring_readable(ring), expected.count / 6)
+		}
+	}
+}

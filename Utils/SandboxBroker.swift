@@ -14,7 +14,7 @@ import Foundation
 
 private class SandboxEntry {
 	let token: SandboxToken
-	var refCount = 1
+	let access = SandboxAccess()
 	var secureUrl: URL?
 	let path: String?
 	let isFolder: Bool
@@ -87,7 +87,7 @@ final class SandboxBroker: NSObject {
 
 	@objc func shutdown() {
 		for obj in storage {
-			obj.secureUrl?.stopAccessingSecurityScopedResource()
+			obj.access.shutdown()
 		}
 	}
 
@@ -362,7 +362,6 @@ final class SandboxBroker: NSObject {
 				if let p = e.path {
 					if (e.isFolder && SandboxBroker.isPath(folderUrl, aSubdirectoryOf: URL(fileURLWithPath: p))) ||
 						(!e.isFolder && p == sandboxPath) {
-						e.refCount += 1
 						entry = e
 						break
 					}
@@ -376,7 +375,10 @@ final class SandboxBroker: NSObject {
 				}
 			}
 
-			entry?.secureUrl?.startAccessingSecurityScopedResource()
+			if let entry, let url = entry.secureUrl {
+				entry.access.begin(start: { url.startAccessingSecurityScopedResource() },
+				                   stop: { url.stopAccessingSecurityScopedResource() })
+			}
 		}
 
 		if let entry {
@@ -391,15 +393,8 @@ final class SandboxBroker: NSObject {
 		let entry = Unmanaged<SandboxEntry>.fromOpaque(handle).takeRetainedValue()
 
 		performOnMainAsync {
-			if entry.refCount > 1 {
-				entry.refCount -= 1
-			} else {
-				if let secureUrl = entry.secureUrl {
-					secureUrl.stopAccessingSecurityScopedResource()
-					entry.secureUrl = nil
-				}
-				entry.refCount = 0
-
+			if entry.access.end() {
+				entry.secureUrl = nil
 				self.storage.removeAll { $0 === entry }
 			}
 		}
