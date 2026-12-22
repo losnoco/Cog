@@ -294,7 +294,12 @@ private struct PlaylistTabView: View {
 		UserDefaults.standard.register(defaults: ["showPlaylistTabs": true])
 		hiddenObservation = UserDefaults.standard.observe(\.showPlaylistTabs, options: [.initial, .new]) { [weak self] defaults, _ in
 			let shows = defaults.showPlaylistTabs
-			Task { @MainActor in self?.isHidden = !shows }
+			Task { @MainActor in
+				guard let self else { return }
+				// Hiding the arranged view would also remove the toolbar inset.
+				self.hostingView.isHidden = !shows
+				self.updateHeight()
+			}
 		}
 	}
 
@@ -303,16 +308,19 @@ private struct PlaylistTabView: View {
 	}
 
 	override func layout() {
-		// The window's content runs under the toolbar; the tabs keep below
-		// it, as docked panes' captions do.
+		updateHeight()
+		super.layout()
+	}
+
+	private func updateHeight() {
+		var height = hostingView.isHidden ? 0 : Self.tabHeight
 		if let window {
 			let layoutRect = convert(window.contentLayoutRect, from: nil)
-			let inset = max(0, bounds.maxY - layoutRect.maxY)
-			if heightConstraint.constant != Self.tabHeight + inset {
-				heightConstraint.constant = Self.tabHeight + inset
-			}
+			height += max(0, bounds.maxY - layoutRect.maxY)
 		}
-		super.layout()
+		if heightConstraint.constant != height {
+			heightConstraint.constant = height
+		}
 	}
 
 	// MARK: Dropping
@@ -323,6 +331,7 @@ private struct PlaylistTabView: View {
 	}
 
 	private func target(for info: NSDraggingInfo) -> Target? {
+		guard !hostingView.isHidden else { return nil }
 		let point = hostingView.convert(info.draggingLocation, from: nil)
 		if model.newPlaylistFrame.insetBy(dx: -4, dy: 0).contains(CGPoint(x: point.x, y: model.newPlaylistFrame.midY)) {
 			return .newPlaylist

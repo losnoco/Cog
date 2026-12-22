@@ -226,8 +226,8 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 			mainWindow.setFrameAutosaveName(autosaveName)
 		}
 
-		// The playlist column already sits below the toolbar via the tab bar,
-		// so the scroll view's automatic top content inset is redundant. Its
+		// The tab bar reserves the toolbar inset even when the tabs are hidden.
+		// The scroll view's automatic top inset is redundant and its
 		// required margin conflicts when a dock split is momentarily zero-height
 		// while reparenting the playlist; turn it off so the playlist collapses
 		// cleanly.
