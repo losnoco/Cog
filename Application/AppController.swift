@@ -212,6 +212,12 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 
 			PlaylistTabBar.install(in: playlistRoot, controller: playlistController)
 
+			// The playlist column keeps the stack below the toolbar, so the scroll
+			// view's automatic top inset is redundant. Its required margin would
+			// conflict when the split view computes its fitting size against a
+			// momentarily zero-height column, so disable it before the content swap.
+			playlistView.enclosingScrollView?.automaticallyAdjustsContentInsets = false
+
 			let contentViewController = NSViewController()
 			contentViewController.view = PlaylistColumn(stack: playlistRoot)
 
@@ -225,13 +231,6 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 			}
 			mainWindow.setFrameAutosaveName(autosaveName)
 		}
-
-		// PlaylistColumn already keeps the stack below the toolbar.
-		// The scroll view's automatic top inset is redundant and its
-		// required margin conflicts when a dock split is momentarily zero-height
-		// while reparenting the playlist; turn it off so the playlist collapses
-		// cleanly.
-		playlistView.enclosingScrollView?.automaticallyAdjustsContentInsets = false
 
 		(totalTimeField.cell as? NSCell)?.backgroundStyle = .raised
 
