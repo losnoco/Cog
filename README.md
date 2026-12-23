@@ -61,6 +61,8 @@ Each format is handled by a plugin under [`Plugins/`](Plugins):
 **On the Mac**
 - A playlist with an Info Inspector, a file tree browser, Spotlight search,
   and a mini window
+- Right-click a playlist and choose **Sort By → Custom…** to sort by several
+  fields, such as artist, album, disc, and track number
 - Global hot keys, notifications, and AppleScript support
 - Remote Control (macOS 13 or later): with the bundled `cog-mcp` tool, MCP
   clients such as AI assistants can control playback and the playlist

@@ -2921,6 +2921,13 @@ Gw
                                     <action selector="sortByKey:" target="218" id="Sa6-Fn-Act"/>
                                 </connections>
                             </menuItem>
+                            <menuItem isSeparatorItem="YES" id="Sb7-Cs-Sep"/>
+                            <menuItem title="Custom…" id="Sb7-Cs-Itm">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="customSort:" target="218" id="Sa7-Cs-Act"/>
+                                </connections>
+                            </menuItem>
                         </items>
                     </menu>
                 </menuItem>
