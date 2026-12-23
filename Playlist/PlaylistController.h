@@ -89,6 +89,7 @@ extern NSPersistentContainer *kPersistentContainer __attribute__((swift_attr("no
 
 - (IBAction)randomizeList:(id _Nullable)sender;
 - (IBAction)sortByKey:(NSMenuItem *_Nonnull)sender;
+- (IBAction)customSort:(id _Nullable)sender;
 
 - (IBAction)removeDuplicates:(id _Nullable)sender;
 - (IBAction)removeDeadItems:(id _Nullable)sender;

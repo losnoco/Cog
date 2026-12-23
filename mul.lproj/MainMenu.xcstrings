@@ -5413,6 +5413,24 @@
         }
       }
     },
+    "Sb7-Cs-Itm.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Custom…\"; ObjectID = \"Sb7-Cs-Itm\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Custom…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizado…"
+          }
+        }
+      }
+    },
     "SbY-Mn-Itm.title" : {
       "comment" : "Class = \"NSMenuItem\"; title = \"Sort By\"; ObjectID = \"SbY-Mn-Itm\";",
       "extractionState" : "extracted_with_value",

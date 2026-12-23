@@ -40,6 +40,7 @@ NSNotificationName const CogPlaylistEntryMetadataLoadedNotification = @"CogPlayl
 	// choice of the same key reverses.
 	NSString *lastSortKey;
 	BOOL lastSortAscending;
+	PlaylistSort *customSort;
 }
 @end
 
@@ -909,98 +910,7 @@ static void *playlistControllerContext = &playlistControllerContext;
 
 	lastSortKey = [tableColumn identifier];
 	lastSortAscending = ascending;
-	[self setSortDescriptors:[self sortDescriptorsForKey:[tableColumn identifier] ascending:ascending]];
-}
-
-/// How the column named `key` sorts the playlist.
-- (NSArray<NSSortDescriptor *> *)sortDescriptorsForKey:(NSString *)key ascending:(BOOL)ascending {
-	NSUInteger index = [cellIdentifiers indexOfObject:key];
-
-	NSSortDescriptor *sortDescriptor;
-	NSArray *sortDescriptors;
-
-	/*
-	 
-	 - status - compare
-	 1
-
-	 - length, samplerate, bitspersample - numeric
-	 6, 14, 15
-
-	 - playcount vs "playCount" - numeric
-	 18
-
-	 - title, albumartist, artist, album, date, genre, path, filename, codec, composer, comment - strings, finderCompare
-	 2, 3, 4, 5, 7, 8, 10, 11, 12, 17, 19
-
-	 - rating, bitrate, numeric with text decorators - compare
-	 13, 16
-	 
-	 - track - special sorting
-	 9
-
-	 */
-	switch(index) {
-		default:
-		case 0:
-			sortDescriptors = @[];
-			break;
-
-		case 2:
-		case 3:
-		case 4:
-		case 5:
-		case 7:
-		case 8:
-		case 10:
-		case 11:
-		case 12:
-		case 17:
-		case 19:
-			sortDescriptor = [[NSSortDescriptor alloc] initWithKey:key ascending:ascending selector:@selector(finderCompare:)];
-			sortDescriptors = @[sortDescriptor];
-			break;
-
-		case 6:
-		case 14:
-		case 15:
-			sortDescriptor = [[NSSortDescriptor alloc] initWithKey:key ascending:ascending selector:@selector(compareTrackNumbers:)];
-			sortDescriptors = @[sortDescriptor];
-			break;
-
-			// field name differs from cell name, but still numeric
-		case 18:
-			sortDescriptor = [[NSSortDescriptor alloc] initWithKey:@"playCount" ascending:ascending selector:@selector(compareTrackNumbers:)];
-			sortDescriptors = @[sortDescriptor];
-			break;
-
-		case 1:
-		case 13:
-		case 16:
-			sortDescriptor = [[NSSortDescriptor alloc] initWithKey:key ascending:ascending selector:@selector(compare:)];
-			sortDescriptors = @[sortDescriptor];
-			break;
-
-		case 9: {
-			// Unfortunately, this makes the column header bug out. No way around it.
-			sortDescriptors = @[
-				[[NSSortDescriptor alloc] initWithKey:@"albumartist"
-				                            ascending:ascending
-				                             selector:@selector(finderCompare:)],
-				[[NSSortDescriptor alloc] initWithKey:@"album"
-				                            ascending:ascending
-				                             selector:@selector(finderCompare:)],
-				[[NSSortDescriptor alloc] initWithKey:@"disc" // Yes, this, even though it's not actually a column
-				                            ascending:ascending
-				                             selector:@selector(compareTrackNumbers:)],
-				[[NSSortDescriptor alloc] initWithKey:@"track"
-				                            ascending:ascending
-				                             selector:@selector(compareTrackNumbers:)]
-			];
-		}
-	}
-
-	return sortDescriptors;
+	[self setSortDescriptors:[PlaylistSort descriptorsForColumn:[tableColumn identifier] ascending:ascending]];
 }
 
 /// Sorts by the column the menu item's identifier names, as a click on its
@@ -1010,18 +920,36 @@ static void *playlistControllerContext = &playlistControllerContext;
 	NSString *key = [sender identifier];
 	if(!key || [cellIdentifiers indexOfObject:key] == NSNotFound) return;
 
-	if([self shuffle] != ShuffleOff) [self resetShuffleList];
-
 	BOOL ascending = [key isEqualToString:lastSortKey] ? !lastSortAscending : YES;
 	lastSortKey = key;
 	lastSortAscending = ascending;
+
+	[self applyMenuSort:[PlaylistSort descriptorsForColumn:key ascending:ascending]];
+}
+
+- (IBAction)customSort:(id)sender {
+	NSWindow *window = self.tableView.window;
+	NSUUID *playlistID = self.shownPlaylist.uuid;
+	if(!window || !playlistID) return;
+
+	if(!customSort) customSort = [PlaylistSort new];
+	[customSort beginSheetForWindow:window playlistID:playlistID completion:^(NSArray<NSSortDescriptor *> *descriptors) {
+		// Another command may have changed the shown playlist while editing.
+		if(![self.shownPlaylist.uuid isEqual:playlistID]) return;
+		self->lastSortKey = nil;
+		[self applyMenuSort:descriptors];
+	}];
+}
+
+- (void)applyMenuSort:(NSArray<NSSortDescriptor *> *)descriptors {
+	if([self shuffle] != ShuffleOff) [self resetShuffleList];
 
 	// The headers' arrows would tell of the last sort by a header.
 	for(NSTableColumn *column in [self.tableView tableColumns]) {
 		[self.tableView setIndicatorImage:nil inTableColumn:column];
 	}
 
-	[self setSortDescriptors:[self sortDescriptorsForKey:key ascending:ascending]];
+	[self setSortDescriptors:descriptors];
 }
 
 // This action is only needed to revert the one that follows it
@@ -1728,6 +1656,7 @@ BOOL showTrashConsent(NSWindow *window) {
 
 	[self willChangeValueForKey:@"shownPlaylist"];
 	_shownPlaylist = playlist;
+	lastSortKey = nil;
 	[self didChangeValueForKey:@"shownPlaylist"];
 	if(playlist.uuid) [[NSUserDefaults standardUserDefaults] setObject:playlist.uuid.UUIDString forKey:@"shownPlaylist"];
 
@@ -1941,7 +1870,7 @@ BOOL showTrashConsent(NSWindow *window) {
 
 	if(action == @selector(emptyQueueList:) && ([self.playbackOrder.queue count] < 1)) return NO;
 
-	if(action == @selector(sortByKey:)) return [[self arrangedObjects] count] > 1;
+	if(action == @selector(sortByKey:) || action == @selector(customSort:)) return [[self arrangedObjects] count] > 1;
 
 	if(action == @selector(stopAfterCurrent:) && currentEntry.stopAfter) return NO;
 
