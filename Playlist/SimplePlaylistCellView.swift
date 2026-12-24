@@ -25,6 +25,7 @@ final class SimplePlaylistCellView: NSTableCellView {
 	private let lengthField = NSTextField(labelWithString: "")
 	private var statusWidth: NSLayoutConstraint!
 	private var artSide: NSLayoutConstraint!
+	private var trailingWidth: NSLayoutConstraint!
 
 	/// Album art drawn at the size of the row, by its hash and side.
 	private static let thumbnails = NSCache<NSString, NSImage>()
@@ -62,10 +63,11 @@ final class SimplePlaylistCellView: NSTableCellView {
 
 		titleField.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 		subtitleField.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-		lengthField.setContentCompressionResistancePriority(.required, for: .horizontal)
+		lengthField.setContentCompressionResistancePriority(.defaultHigh, for: .horizontal)
 		lengthField.setContentHuggingPriority(.required, for: .horizontal)
 
-		let text = NSStackView(views: [titleField, subtitleField])
+		let text = textStack
+		text.detachesHiddenViews = true
 		text.orientation = .vertical
 		text.alignment = .leading
 		text.spacing = Self.lineSpacing
@@ -82,10 +84,13 @@ final class SimplePlaylistCellView: NSTableCellView {
 
 		statusWidth = statusView.widthAnchor.constraint(equalToConstant: 14)
 		artSide = artView.widthAnchor.constraint(equalToConstant: 36)
+		// Keep this constraint on the field itself, including while the stack detaches it.
+		trailingWidth = lengthField.widthAnchor.constraint(lessThanOrEqualToConstant: frameRect.width * 0.45)
 		NSLayoutConstraint.activate([
 			row.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 2),
 			row.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -6),
 			row.centerYAnchor.constraint(equalTo: centerYAnchor),
+			trailingWidth,
 			statusWidth,
 			statusView.heightAnchor.constraint(equalTo: statusView.widthAnchor),
 			artSide,
@@ -99,6 +104,13 @@ final class SimplePlaylistCellView: NSTableCellView {
 	@available(*, unavailable)
 	required init?(coder: NSCoder) {
 		fatalError("init(coder:) has not been implemented")
+	}
+
+	private lazy var textStack = NSStackView(views: [titleField, subtitleField])
+
+	override func setFrameSize(_ newSize: NSSize) {
+		super.setFrameSize(newSize)
+		trailingWidth?.constant = newSize.width * 0.45
 	}
 
 	private static func titleFont(_ fontSize: CGFloat, bold: Bool) -> NSFont {
@@ -131,8 +143,8 @@ final class SimplePlaylistCellView: NSTableCellView {
 	///   - dimmed: an entry that failed to play.
 	@objc func configure(status: NSImage?, statusToolTip: String?,
 	                     art: NSImage?, artKey: String?, showsArt: Bool,
-	                     number: String?, title: String, subtitle: String?,
-	                     length: String, lengthToolTip: String?,
+	                     number: String?, title: String?, subtitle: String?,
+	                     length: String?, lengthToolTip: String?,
 	                     fontSize: CGFloat, current: Bool, bold: Bool, dimmed: Bool) {
 		let side = Self.artSide(fontSize: fontSize)
 
@@ -164,17 +176,26 @@ final class SimplePlaylistCellView: NSTableCellView {
 		numberField.isHidden = number == nil
 
 		titleField.font = Self.titleFont(fontSize, bold: bold)
-		titleField.stringValue = title
+		titleField.stringValue = Self.cellText(title)
+		titleField.isHidden = title == nil
 		titleField.textColor = dimmed ? .secondaryLabelColor : .labelColor
 		titleField.toolTip = statusToolTip
 
 		subtitleField.font = Self.subtitleFont(fontSize)
-		subtitleField.stringValue = subtitle ?? ""
-		subtitleField.isHidden = subtitle?.isEmpty ?? true
+		subtitleField.stringValue = Self.cellText(subtitle)
+		subtitleField.isHidden = subtitle == nil
+		textStack.isHidden = title == nil && subtitle == nil && length == nil
 
 		lengthField.font = Self.subtitleFont(fontSize)
-		lengthField.stringValue = length
+		lengthField.stringValue = Self.cellText(length)
+		lengthField.isHidden = length == nil
 		lengthField.toolTip = lengthToolTip
+	}
+
+	private static func cellText(_ text: String?) -> String {
+		guard let text else { return "" }
+		let prefix = text.prefix(1024)
+		return prefix.endIndex == text.endIndex ? text : prefix.dropLast() + "…"
 	}
 
 	/// `image` drawn at `side` points (at 2x), cached by `key`; the image

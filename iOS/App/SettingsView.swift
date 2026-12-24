@@ -12,6 +12,7 @@ import SwiftUI
 struct SettingsView: View {
 	@Environment(\.dismiss) private var dismiss
 	@EnvironmentObject private var locations: MusicLocations
+	@EnvironmentObject private var player: Player
 	@AppStorage("enableFading") private var fading = true
 	@AppStorage("volumeScaling") private var replayGain = "albumGainWithPeak"
 	@AppStorage("alwaysStopAfterCurrent") private var stopAfterEach = false
@@ -38,6 +39,11 @@ struct SettingsView: View {
 					}
 				} footer: {
 					Text("Files and folders added from Files, which Cog plays where they are.")
+				}
+				Section("Playlist") {
+					NavigationLink("Text Formatting") {
+						TrackTextSettingsView(includesWindow: false) { player.currentEntry }
+					}
 				}
 				Section("Playback") {
 					Toggle("Fade on Pause and Seek", isOn: $fading)

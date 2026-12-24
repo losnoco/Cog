@@ -14,6 +14,7 @@ struct PlaylistView: View {
 	@EnvironmentObject private var ui: AppUI
 	@AppStorage("showsPlaylistArt") private var showsArt = true
 	@AppStorage("playlistNumbering") private var numbering = PlaylistNumbering.off
+	@AppStorage(TrackTextFormats.defaultsKey) private var formatData = Data()
 	@State private var addingCount = 0
 	@State private var confirmsClear = false
 	@State private var query = ""
@@ -45,6 +46,7 @@ struct PlaylistView: View {
 	}
 
 	var body: some View {
+		let formats = TrackTextFormats.compiled(formatData)
 		let positionDigits = PlaylistEntry.positionDigits(forCount: model.entries.count)
 		let multiDiscAlbums = numbering == .track ? PlaylistEntry.multiDiscAlbums(in: model.entries) : []
 		ScrollViewReader { proxy in
@@ -53,7 +55,7 @@ struct PlaylistView: View {
 					Button {
 						player.play(entry)
 					} label: {
-						EntryRow(entry: entry, numbering: numbering, positionDigits: positionDigits, multiDiscAlbums: multiDiscAlbums)
+						EntryRow(entry: entry, numbering: numbering, positionDigits: positionDigits, multiDiscAlbums: multiDiscAlbums, formats: formats)
 					}
 					.listRowBackground(ui.added.contains(entry.objectID) ? Color.accentColor.opacity(0.2) : nil)
 					.contextMenu {
@@ -265,10 +267,12 @@ private struct EntryRow: View {
 	/// How many digits a position has, so every row's lines up.
 	let positionDigits: Int
 	let multiDiscAlbums: Set<String>
+	let formats: TrackTextFormats
 	@EnvironmentObject private var player: Player
 	@AppStorage("showsPlaylistArt") private var showsArt = true
 
 	var body: some View {
+		let text = formats.playlistRow(for: entry)
 		HStack(spacing: 12) {
 			status
 				.frame(width: 18)
@@ -280,34 +284,35 @@ private struct EntryRow: View {
 					.monospacedDigit()
 					.foregroundStyle(.secondary)
 			}
-			VStack(alignment: .leading, spacing: 2) {
-				Text(entry.title)
-					.lineLimit(1)
-					.foregroundStyle(entry.error ? .secondary : .primary)
-				if let subtitle {
-					Text(subtitle)
-						.font(.subheadline)
-						.foregroundStyle(.secondary)
-						.lineLimit(1)
+			if text.primary != nil || text.secondary != nil {
+				VStack(alignment: .leading, spacing: 2) {
+					if let primary = text.primary {
+						Text(primary)
+							.lineLimit(1)
+							.foregroundStyle(entry.error ? .secondary : .primary)
+					}
+					if let secondary = text.secondary {
+						Text(secondary)
+							.font(.subheadline)
+							.foregroundStyle(.secondary)
+							.lineLimit(1)
+					}
 				}
 			}
-			Spacer()
-			if entry.length.doubleValue > 0 {
-				Text(formatTime(entry.length.doubleValue))
+			Spacer(minLength: 0)
+			if let trailing = text.trailing {
+				Text(trailing)
 					.font(.subheadline.monospacedDigit())
 					.foregroundStyle(.secondary)
+					.lineLimit(1)
 			}
 		}
+		.frame(minHeight: 40)
 		.contentShape(Rectangle())
 	}
 
 	private var number: String? {
 		entry.numberText(numbering.rawValue, positionDigits: positionDigits, multiDiscAlbums: multiDiscAlbums)
-	}
-
-	private var subtitle: String? {
-		let parts = [entry.artist, entry.album].compactMap { $0 }.filter { !$0.isEmpty }
-		return parts.isEmpty ? nil : parts.joined(separator: " — ")
 	}
 
 	@ViewBuilder private var status: some View {

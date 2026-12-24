@@ -148,6 +148,18 @@ struct InfoView: View {
 						.lineLimit(8)
 				}
 				.textSelection(.enabled)
+				.contentShape(Rectangle())
+				.contextMenu {
+					Button("Copy Tag Name", systemImage: "doc.on.doc") {
+						UIPasteboard.general.string = tag.name
+					}
+					Button("Copy as Template", systemImage: "curlybraces") {
+						UIPasteboard.general.string = TrackTextTemplate.rawTagExpression(for: tag.name)
+					}
+					Button("Copy Tag Value", systemImage: "doc.on.doc") {
+						UIPasteboard.general.string = tag.value
+					}
+				}
 				.listRowBackground(rows)
 			}
 		}

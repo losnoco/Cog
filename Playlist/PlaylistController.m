@@ -194,6 +194,7 @@ static void *playlistControllerContext = &playlistControllerContext;
 	[[NSUserDefaultsController sharedUserDefaultsController] addObserver:self forKeyPath:@"values.playlistSimpleLayout" options:NSKeyValueObservingOptionNew context:playlistControllerContext];
 	[[NSUserDefaultsController sharedUserDefaultsController] addObserver:self forKeyPath:@"values.playlistSimpleLayoutArt" options:NSKeyValueObservingOptionNew context:playlistControllerContext];
 	[[NSUserDefaultsController sharedUserDefaultsController] addObserver:self forKeyPath:@"values.playlistSimpleLayoutNumbering" options:NSKeyValueObservingOptionNew context:playlistControllerContext];
+	[[NSUserDefaultsController sharedUserDefaultsController] addObserver:self forKeyPath:@"values.trackTextFormats" options:NSKeyValueObservingOptionNew context:playlistControllerContext];
 
 	observersRegistered = YES;
 
@@ -223,6 +224,7 @@ static void *playlistControllerContext = &playlistControllerContext;
 		[[NSUserDefaultsController sharedUserDefaultsController] removeObserver:self forKeyPath:@"values.playlistSimpleLayout" context:playlistControllerContext];
 		[[NSUserDefaultsController sharedUserDefaultsController] removeObserver:self forKeyPath:@"values.playlistSimpleLayoutArt" context:playlistControllerContext];
 		[[NSUserDefaultsController sharedUserDefaultsController] removeObserver:self forKeyPath:@"values.playlistSimpleLayoutNumbering" context:playlistControllerContext];
+		[[NSUserDefaultsController sharedUserDefaultsController] removeObserver:self forKeyPath:@"values.trackTextFormats" context:playlistControllerContext];
 	}
 }
 
@@ -252,7 +254,8 @@ static void *playlistControllerContext = &playlistControllerContext;
 		} else if([keyPath isEqualToString:@"values.playlistSimpleLayout"]) {
 			[self updateLayout];
 		} else if([keyPath isEqualToString:@"values.playlistSimpleLayoutArt"] ||
-		          [keyPath isEqualToString:@"values.playlistSimpleLayoutNumbering"]) {
+		          [keyPath isEqualToString:@"values.playlistSimpleLayoutNumbering"] ||
+		          [keyPath isEqualToString:@"values.trackTextFormats"]) {
 			if([self isMemberOfClass:[PlaylistController class]] && [self isSimpleLayout]) [self.tableView reloadData];
 		} else if([keyPath isEqualToString:@"progressOverall"] ||
 		          [keyPath isEqualToString:@"progressMetadata"]) {
@@ -814,13 +817,7 @@ static void *playlistControllerContext = &playlistControllerContext;
 	                   positionDigits:[PlaylistEntry positionDigitsForCount:[[self content] count]]
 	                  multiDiscAlbums:multiDiscAlbums ?: [NSSet set]];
 
-	NSMutableArray<NSString *> *parts = [NSMutableArray new];
-	if([pe.artist length]) [parts addObject:pe.artist];
-	if([pe.album length]) [parts addObject:pe.album];
-	NSString *subtitle = [parts count] ? [parts componentsJoinedByString:@" — "] : nil;
-
-	NSString *title = pe.title ?: @"";
-	if([title length] > 1024) title = [[title substringToIndex:1023] stringByAppendingString:@"…"];
+	PlaylistRowText *text = [TrackTextFormats savedPlaylistRowFor:pe];
 
 	[view configureWithStatus:[statusImageTransformer transformedValue:pe.status]
 	            statusToolTip:[pe statusMessage]
@@ -828,10 +825,10 @@ static void *playlistControllerContext = &playlistControllerContext;
 	                   artKey:pe.artHash
 	                 showsArt:showsArt
 	                   number:number
-	                    title:title
-	                 subtitle:subtitle
-	                   length:pe.lengthText
-	            lengthToolTip:pe.lengthInfo
+	                    title:text.primary
+	                 subtitle:text.secondary
+	                   length:text.trailing
+	            lengthToolTip:text.showsDefaultLength && text.trailing ? pe.lengthInfo : nil
 	                 fontSize:fontSize
 	                  current:pe.current
 	                     bold:pe.current && [defaults boolForKey:@"boldPlayingTrack"]

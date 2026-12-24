@@ -1,6 +1,282 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Copy as Template" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar como plantilla"
+          }
+        }
+      }
+    },
+    "Copy Tag Value" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar valor de la etiqueta"
+          }
+        }
+      }
+    },
+    "Use raw with a quoted tag name. In Info, turn on Show raw tags and choose Copy as Template to copy the whole expression. Use rawTitle for the title tag alone." : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa raw con el nombre de la etiqueta entre comillas. En Información, activa Mostrar etiquetas sin procesar y elige Copiar como plantilla para copiar la expresión completa. Usa rawTitle para obtener solo la etiqueta de título."
+          }
+        }
+      }
+    },
+    "Copy Tag Name" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar nombre de la etiqueta"
+          }
+        }
+      }
+    },
+    "Text Formatting" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formato de texto"
+          }
+        }
+      }
+    },
+    "Playlist Text" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto de la playlist"
+          }
+        }
+      }
+    },
+    "Window Text" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto de la ventana"
+          }
+        }
+      }
+    },
+    "Template Reference" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Referencia de plantillas"
+          }
+        }
+      }
+    },
+    "Format fields with braces. Put a label and its field in brackets to hide them together when the field is missing." : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe los campos entre llaves. Pon una etiqueta y su campo entre corchetes para ocultarlos juntos cuando falte el campo."
+          }
+        }
+      }
+    },
+    "Join available fields with a separator." : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une los campos disponibles con un separador."
+          }
+        }
+      }
+    },
+    "Common fields" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campos comunes"
+          }
+        }
+      }
+    },
+    "A backslash makes the following character literal. Leave a template empty to hide its slot." : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una barra invertida hace que el siguiente carácter se muestre literalmente. Deja una plantilla vacía para ocultar su texto."
+          }
+        }
+      }
+    },
+    "Save Templates" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar plantillas"
+          }
+        }
+      }
+    },
+    "Reset to Defaults" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restablecer valores predeterminados"
+          }
+        }
+      }
+    },
+    "Couldn’t save the templates." : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron guardar las plantillas."
+          }
+        }
+      }
+    },
+    "Check the template syntax." : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa la sintaxis de la plantilla."
+          }
+        }
+      }
+    },
+    "Preview" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vista previa"
+          }
+        }
+      }
+    },
+    "Hidden" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oculto"
+          }
+        }
+      }
+    },
+    "Primary Line (A)" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Línea principal (A)"
+          }
+        }
+      }
+    },
+    "Secondary Line (B)" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Línea secundaria (B)"
+          }
+        }
+      }
+    },
+    "Trailing Text (C)" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto del extremo (C)"
+          }
+        }
+      }
+    },
+    "Window Title" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Título de la ventana"
+          }
+        }
+      }
+    },
+    "Window Subtitle" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subtítulo de la ventana"
+          }
+        }
+      }
+    },
     "Low mids" : {
       "comment" : "Highway frequency band",
       "extractionState" : "manual",

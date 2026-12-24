@@ -71,3 +71,36 @@ Relaunch with tabs hidden. The column headers should sit directly below the tool
 with no transparent gap or clipping. Showing tabs should move the headers down by one 30-point row.
 
 The playlist layout passed a manual check on macOS 27.3. Verification on the reporter’s macOS 15.7.5 is pending.
+
+## Playlist and window text formatting
+
+Start with default templates and a playlist with fully tagged tracks, a track with only an artist,
+and an untagged file. On macOS enable Simple Playlist, then open Settings → Text Formatting.
+On iPhone and iPad open Settings → Playlist → Text Formatting. Check that the defaults show title
+or filename, artist and album with a separator only when both exist, and duration when available.
+
+Edit A to `{rawTitle}`, B to `[Track {track}] {artist}`, and C to a fixed label. Check the preview,
+save, and scroll through rows with and without those tags. Empty slots should collapse without
+resizing the artwork, and a reused row should show its text again. Try a long C in a narrow window.
+An incomplete template should show an error and leave the saved text in use. Reset and verify the defaults.
+
+On macOS expand Template Reference in Spanish and resize Settings to a narrow width. Prose and
+the Common Fields heading should share a left edge. Each selectable code block should sit below
+its explanation, and long lines should wrap within the section. Manual result is pending.
+
+In Get Info, turn on Show raw tags for a track with a custom tag. Right-click its row on macOS
+or touch and hold it on iPhone and iPad. Copy Tag Name should copy the full name and Copy Tag
+Value should copy the full displayed value, including any text clipped by the row. Choose
+Copy as Template and paste directly into Text Formatting. The preview should show the tag value.
+A track missing the tag should hide the slot if there are no other populated fields. On macOS,
+check that the Playlist Text note identifies the Simple Playlist setting and that the saved
+template applies when that layout is enabled. The user accepted the build after it was launched
+on macOS and RuxPhone. iPad verification is pending.
+
+On macOS play a tagged track and toggle View → Toggle Toolbar Style in the main and regular Mini
+windows. The integrated style should show separate title and subtitle. The expanded style should
+show both separated by an em dash, or a lone value without a dash. Pause to check that the text
+stays, then stop and check that the title returns to Cog. Save edited templates while a track is
+playing and check that both windows update.
+
+Manual result on macOS, iPhone, and iPad is pending.

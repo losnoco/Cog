@@ -8,6 +8,7 @@
 
 import Cocoa
 import CogAudio
+import class CogPlaylist.TrackTextFormats
 import MASShortcut
 import UniformTypeIdentifiers
 
@@ -63,6 +64,7 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 	private var queue = OperationQueue()
 	private var expandedNodes = NSMutableSet()
 	private var _isFullToolbarStyle = false
+	private var trackTextMetadataObserver: NSObjectProtocol?
 
 	private var _miniMode = false
 	private var _miniPlusMode = false
@@ -351,6 +353,7 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 		}
 
 		addObserver(self, forKeyPath: "playlistController.currentEntry", options: [.initial, .new], context: &appControllerKVOContext)
+		NSUserDefaultsController.shared.addObserver(self, forKeyPath: "values.trackTextFormats", options: .new, context: &appControllerKVOContext)
 
 		RemoteControlObjCBootstrap.bootstrap()
 		ListenBrainzScrobbler.shared.flush()
@@ -381,18 +384,14 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 			default:
 				NSApp.appearance = nil
 			}
+		} else if keyPath == "values.trackTextFormats" {
+			DispatchQueue.main.async { [weak self] in self?.updateWindowTrackText() }
 		} else if keyPath == "playlistController.currentEntry" {
 			let entry = playlistController.currentEntry
-			let appTitle = NSLocalizedString("CogTitle", comment: "")
-			if entry == nil {
-				miniWindow.title = appTitle
-				mainWindow.title = appTitle
-				miniWindow.subtitle = ""
-				mainWindow.subtitle = ""
-				infoButton.imageScaling = .scaleNone
-				infoButton.image = NSImage(systemSymbolName: "info.circle", accessibilityDescription: nil)
-				infoButtonMini.imageScaling = .scaleNone
-				infoButtonMini.image = NSImage(systemSymbolName: "info.circle", accessibilityDescription: nil)
+			DispatchQueue.main.async { [weak self] in
+				guard let self else { return }
+				self.observeWindowTrackMetadata(self.playlistController.currentEntry)
+				self.updateWindowTrackText()
 			}
 
 			if let albumArt = entry?.albumArt {
@@ -426,25 +425,38 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 				infoButtonMini.imageScaling = .scaleNone
 				infoButtonMini.image = NSImage(systemSymbolName: "info.circle", accessibilityDescription: nil)
 			}
-
-			do {
-				var title = appTitle
-				if let entry, !entry.title.isEmpty { title = entry.title }
-				miniWindow.title = title
-				mainWindow.title = title
-
-				var subtitleItems: [String] = []
-				if let album = entry?.album, !album.isEmpty { subtitleItems.append(album) }
-				if let artist = entry?.artist, !artist.isEmpty { subtitleItems.append(artist) }
-				let subtitle = subtitleItems.joined(separator: " - ")
-				miniWindow.subtitle = subtitle
-				mainWindow.subtitle = subtitle
-			}
 		} else if keyPath == "finished" {
 			if let progress = object as? Progress, progress.isFinished {
 				playbackController.progressOverall = nil
 				NSApp.terminate(nil)
 			}
+		}
+	}
+
+	private func observeWindowTrackMetadata(_ entry: PlaylistEntry?) {
+		if let trackTextMetadataObserver {
+			NotificationCenter.default.removeObserver(trackTextMetadataObserver)
+		}
+		trackTextMetadataObserver = entry.map { entry in
+			NotificationCenter.default.addObserver(
+				forName: Notification.Name("CogPlaylistEntryMetadataLoadedNotification"),
+				object: entry,
+				queue: nil
+			) { [weak self] _ in
+				DispatchQueue.main.async { [weak self] in self?.updateWindowTrackText() }
+			}
+		}
+	}
+
+	private func updateWindowTrackText() {
+		let text = TrackTextFormats.saved.windowText(
+			for: playlistController.currentEntry,
+			appTitle: NSLocalizedString("CogTitle", comment: ""),
+			combined: _isFullToolbarStyle
+		)
+		for window in [mainWindow, miniWindow].compactMap({ $0 }) {
+			window.title = text.title
+			window.subtitle = text.subtitle
 		}
 	}
 
@@ -711,6 +723,7 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 		d["playlistSimpleLayout"] = false
 		d["playlistSimpleLayoutArt"] = true
 		d["playlistSimpleLayoutNumbering"] = "off"
+		d[TrackTextFormats.defaultsKey] = Data()
 		d["suspendOutputOnPause"] = true
 		d["enableFading"] = true
 		d["exclusiveIntegerOutput"] = false
@@ -873,6 +886,7 @@ class AppController: NSObject, @preconcurrency NSApplicationDelegate {
 		mainWindow.toolbarStyle = style
 		miniWindow.toolbarStyle = style
 		miniPlusWindow.toolbarStyle = style
+		updateWindowTrackText()
 		miniWindow.setContentSize(NSSize(width: miniWindow.frame.size.width, height: 0))
 	}
 

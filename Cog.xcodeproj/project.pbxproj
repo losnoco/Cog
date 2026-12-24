@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		515000000000000000000101 /* TrackTextSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 505000000000000000000101 /* TrackTextSettingsView.swift */; };
+		515000000000000000000102 /* TrackTextSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 505000000000000000000101 /* TrackTextSettingsView.swift */; };
 		7B1D66F5705875E145529E2C /* TagEditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 550AB9F3CF2DFD1019130F65 /* TagEditorModel.swift */; };
 		54DF52C071A69E92D207E810 /* TagEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 169DE7A2CB5AE86B31CAFC1E /* TagEditorView.swift */; };
 		69D7710BD7312F4BEDF23DB3 /* TagEditorWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FE722292116FA217C8186C3 /* TagEditorWindowController.swift */; };
@@ -1061,6 +1063,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		505000000000000000000101 /* TrackTextSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TrackTextSettingsView.swift; path = Preferences/TrackTextSettingsView.swift; sourceTree = "<group>"; };
 		550AB9F3CF2DFD1019130F65 /* TagEditorModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = TagEditorModel.swift; path = TagEditor/TagEditorModel.swift; sourceTree = "<group>"; };
 		169DE7A2CB5AE86B31CAFC1E /* TagEditorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = TagEditorView.swift; path = TagEditor/TagEditorView.swift; sourceTree = "<group>"; };
 		4FE722292116FA217C8186C3 /* TagEditorWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = TagEditorWindowController.swift; path = TagEditor/TagEditorWindowController.swift; sourceTree = "<group>"; };
@@ -2397,6 +2400,7 @@
 				8399AFC12F6B8E20005F4A39 /* MIDIConfig.mm */,
 				835F00D10000000000000019 /* PreferencesController.swift */,
 				505000000000000000000001 /* PreferencePaneDescriptor.swift */,
+				505000000000000000000101 /* TrackTextSettingsView.swift */,
 				835F00D10000000000000044 /* SandboxPathBehaviorController.swift */,
 				835F00D10000000000000042 /* PathSuggester.swift */,
 				C1D6FDF23D294F1196AE0F58 /* PreferencesModel.swift */,
@@ -3639,6 +3643,7 @@
 				E20C8ADB5FA449AD83F40538 /* PreferencesRootView.swift in Sources */,
 				62FE80E521E14AFB9C8B48E5 /* PreferencesWindow.swift in Sources */,
 				515000000000000000000001 /* PreferencePaneDescriptor.swift in Sources */,
+				515000000000000000000101 /* TrackTextSettingsView.swift in Sources */,
 				515000000000000000000002 /* NotificationsPaneView.swift in Sources */,
 				515000000000000000000003 /* PlaylistPaneView.swift in Sources */,
 				515000000000000000000004 /* RubberbandPaneView.swift in Sources */,
@@ -3702,6 +3707,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C06BA770000000000000000D /* AudioScrobblerTrack.swift */,
+				515000000000000000000102 /* TrackTextSettingsView.swift in Sources */,
 				93BAF8BB9965480A019151E4 /* AudioScrobbler.swift in Sources */,
 				F56239788B1DB5527A45A800 /* KeychainHelper.swift in Sources */,
 				12608DBB7BFAE67610DD5EF6 /* LastFMAPI.swift in Sources */,

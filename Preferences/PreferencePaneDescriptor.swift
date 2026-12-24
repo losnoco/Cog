@@ -20,6 +20,14 @@ struct PreferencePaneDescriptor: Identifiable {
                 body: AnyView(PlaylistPaneView())
             ),
             PreferencePaneDescriptor(
+                title: "Text Formatting",
+                localizedTitle: NSLocalizedString("Text Formatting", comment: "Preference pane title"),
+                icon: paneIcon(system: "textformat", legacy: "playlist"),
+                body: AnyView(TrackTextSettingsView(includesWindow: true) {
+                    (NSApp.delegate as? AppController)?.playlistController?.currentEntry
+                })
+            ),
+            PreferencePaneDescriptor(
                 title: "Hot Keys",
                 localizedTitle: NSLocalizedString("Hot Keys", comment: "Preference pane title"),
                 icon: paneIcon(system: "keyboard", legacy: "hot_keys"),

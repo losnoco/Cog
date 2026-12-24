@@ -111,8 +111,26 @@ private struct EntryDetailsContent: View {
 		} else {
 			ForEach(tags, id: \.name) { tag in
 				InfoRow(label: Text(verbatim: tag.name), value: tag.value, labelWidth: labelWidth, truncatesLabel: true)
+					.contentShape(Rectangle())
+					.contextMenu {
+						Button("Copy Tag Name") {
+							copyToPasteboard(tag.name)
+						}
+						Button("Copy as Template") {
+							copyToPasteboard(TrackTextTemplate.rawTagExpression(for: tag.name))
+						}
+						Button("Copy Tag Value") {
+							copyToPasteboard(tag.value)
+						}
+					}
 			}
 		}
+	}
+
+	private func copyToPasteboard(_ text: String) {
+		let pasteboard = NSPasteboard.general
+		pasteboard.clearContents()
+		pasteboard.setString(text, forType: .string)
 	}
 
 	private var rawTags: [(name: String, value: String)] {
