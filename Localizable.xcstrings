@@ -1,882 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Copy as Template" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiar como plantilla"
-          }
-        }
-      }
-    },
-    "Copy Tag Value" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiar valor de la etiqueta"
-          }
-        }
-      }
-    },
-    "Playlist templates apply only when “Use the simple playlist layout” is enabled in Playlist settings." : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las plantillas de la playlist solo se aplican si activas «Usar la playlist simple» en los ajustes de Playlist."
-          }
-        }
-      }
-    },
-    "Use raw with a quoted tag name. In Info, turn on Show raw tags and choose Copy as Template to copy the whole expression. Use rawTitle for the title tag alone." : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usa raw con el nombre de la etiqueta entre comillas. En Información, activa Mostrar etiquetas sin procesar y elige Copiar como plantilla para copiar la expresión completa. Usa rawTitle para obtener solo la etiqueta de título."
-          }
-        }
-      }
-    },
-    "Copy Tag Name" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiar nombre de la etiqueta"
-          }
-        }
-      }
-    },
-    "Text Formatting" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Formato de texto"
-          }
-        }
-      }
-    },
-    "Playlist Text" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texto de la playlist"
-          }
-        }
-      }
-    },
-    "Window Text" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texto de la ventana"
-          }
-        }
-      }
-    },
-    "Template Reference" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Referencia de plantillas"
-          }
-        }
-      }
-    },
-    "Format fields with braces. Put a label and its field in brackets to hide them together when the field is missing." : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escribe los campos entre llaves. Pon una etiqueta y su campo entre corchetes para ocultarlos juntos cuando falte el campo."
-          }
-        }
-      }
-    },
-    "Join available fields with a separator." : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une los campos disponibles con un separador."
-          }
-        }
-      }
-    },
-    "Common fields" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Campos comunes"
-          }
-        }
-      }
-    },
-    "A backslash makes the following character literal. Leave a template empty to hide its slot." : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una barra invertida hace que el siguiente carácter se muestre literalmente. Deja una plantilla vacía para ocultar su texto."
-          }
-        }
-      }
-    },
-    "Save Templates" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guardar plantillas"
-          }
-        }
-      }
-    },
-    "Reset to Defaults" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restablecer valores predeterminados"
-          }
-        }
-      }
-    },
-    "Couldn’t save the templates." : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudieron guardar las plantillas."
-          }
-        }
-      }
-    },
-    "Check the template syntax." : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revisa la sintaxis de la plantilla."
-          }
-        }
-      }
-    },
-    "Preview" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vista previa"
-          }
-        }
-      }
-    },
-    "Hidden" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oculto"
-          }
-        }
-      }
-    },
-    "Primary Line (A)" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Línea principal (A)"
-          }
-        }
-      }
-    },
-    "Secondary Line (B)" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Línea secundaria (B)"
-          }
-        }
-      }
-    },
-    "Trailing Text (C)" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texto del extremo (C)"
-          }
-        }
-      }
-    },
-    "Window Title" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Título de la ventana"
-          }
-        }
-      }
-    },
-    "Window Subtitle" : {
-      "comment" : "Track text templates",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Subtítulo de la ventana"
-          }
-        }
-      }
-    },
-    "Add Field" : {
-      "comment" : "Custom playlist sort",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Añadir campo"
-          }
-        }
-      }
-    },
-    "Ascending" : {
-      "comment" : "Custom playlist sort",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ascendente"
-          }
-        }
-      }
-    },
-    "Bits Per Sample" : {
-      "comment" : "Custom playlist sort",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bits por muestra"
-          }
-        }
-      }
-    },
-    "Custom Sort" : {
-      "comment" : "Custom playlist sort",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Orden personalizado"
-          }
-        }
-      }
-    },
-    "Descending" : {
-      "comment" : "Custom playlist sort",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Descendente"
-          }
-        }
-      }
-    },
-    "Field" : {
-      "comment" : "Custom playlist sort",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Campo"
-          }
-        }
-      }
-    },
-    "File Name" : {
-      "comment" : "Custom playlist sort",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nombre del archivo"
-          }
-        }
-      }
-    },
-    "Move down" : {
-      "comment" : "Custom playlist sort",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bajar"
-          }
-        }
-      }
-    },
-    "Move up" : {
-      "comment" : "Custom playlist sort",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Subir"
-          }
-        }
-      }
-    },
-    "Order" : {
-      "comment" : "Custom playlist sort",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Orden"
-          }
-        }
-      }
-    },
-    "Rating" : {
-      "comment" : "Custom playlist sort",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Valoración"
-          }
-        }
-      }
-    },
-    "Sort" : {
-      "comment" : "Custom playlist sort",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ordenar"
-          }
-        }
-      }
-    },
-    "Sort by the first field, then use the next field to break ties." : {
-      "comment" : "Custom playlist sort",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En caso de empate, se usa el siguiente campo de la lista."
-          }
-        }
-      }
-    },
-    "Low mids" : {
-      "comment" : "Highway frequency band",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Medios bajos"
-          }
-        }
-      }
-    },
-    "Lows" : {
-      "comment" : "Highway frequency band",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Graves"
-          }
-        }
-      }
-    },
-    "Highs" : {
-      "comment" : "Highway frequency band",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agudos"
-          }
-        }
-      }
-    },
-    "Mids" : {
-      "comment" : "Highway frequency band",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Medios"
-          }
-        }
-      }
-    },
-    "Musical Galaxy" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Galaxia musical"
-          }
-        }
-      }
-    },
-    "Instrument Highway" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autopista de instrumentos"
-          }
-        }
-      }
-    },
-    "Audio Nebula" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nebulosa sonora"
-          }
-        }
-      }
-    },
-    "Spectral City" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ciudad espectral"
-          }
-        }
-      }
-    },
-    "Wave Tunnel" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Túnel de ondas"
-          }
-        }
-      }
-    },
-    "Reset Camera" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restablecer cámara"
-          }
-        }
-      }
-    },
-    "Track Map effects" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Efectos del mapa de la pista"
-          }
-        }
-      }
-    },
-    "Full Screen" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pantalla completa"
-          }
-        }
-      }
-    },
-    "Settings" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Configuración"
-          }
-        }
-      }
-    },
-    "Camera" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cámara"
-          }
-        }
-      }
-    },
-    "Scene" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escena"
-          }
-        }
-      }
-    },
-    "Key lighting" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iluminación según la tonalidad"
-          }
-        }
-      }
-    },
-    "Loudness elevation" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Altura según la sonoridad"
-          }
-        }
-      }
-    },
-    "Instrument particles" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Partículas de otros instrumentos"
-          }
-        }
-      }
-    },
-    "Bass movement" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Movimiento del bajo"
-          }
-        }
-      }
-    },
-    "Drum ripples" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ondas de la batería"
-          }
-        }
-      }
-    },
-    "Vocal auroras" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auroras de las voces"
-          }
-        }
-      }
-    },
-    "Bar landmarks" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Marcas de compás"
-          }
-        }
-      }
-    },
-    "Beat pulses" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Destellos al ritmo de la música"
-          }
-        }
-      }
-    },
-    "Section colors" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Colores de las secciones"
-          }
-        }
-      }
-    },
-    "Minimalist" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Minimalista"
-          }
-        }
-      }
-    },
-    "Abstract" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abstracto"
-          }
-        }
-      }
-    },
-    "Naturalistic" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Naturalista"
-          }
-        }
-      }
-    },
-    "Synthwave" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Synthwave"
-          }
-        }
-      }
-    },
-    "Interactive" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Interactiva"
-          }
-        }
-      }
-    },
-    "Cinematic" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cinematográfica"
-          }
-        }
-      }
-    },
-    "Flythrough" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sobrevuelo"
-          }
-        }
-      }
-    },
-    "Fixed" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fija"
-          }
-        }
-      }
-    },
-    "Track Landscape" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paisaje de la pista"
-          }
-        }
-      }
-    },
-    "Spectrum Mountains" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Montañas del espectro"
-          }
-        }
-      }
-    },
-    "3D rendering unavailable" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El renderizado 3D no está disponible"
-          }
-        }
-      }
-    },
-    "3D Visualizer" : {
-      "comment" : "3D visualizer",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Visualizador 3D"
-          }
-        }
-      }
-    },
     "" : {
       "shouldTranslate" : false
     },
@@ -1354,6 +478,9 @@
         }
       }
     },
+    "%lld" : {
+
+    },
     "%lld Hz" : {
       "comment" : "A picker option for selecting the sample rate of a synthesizer. The value is presented as a string with the sample rate in Hertz.",
       "isCommentAutoGenerated" : true,
@@ -1362,6 +489,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld Hz"
+          }
+        }
+      }
+    },
+    "%lld of the %lld selected files already have ReplayGain tags." : {
+      "comment" : "ReplayGain scan: overwrite question detail",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld de los %lld archivos seleccionados ya tienen etiquetas ReplayGain."
           }
         }
       }
@@ -1400,6 +539,30 @@
         }
       }
     },
+    "3D rendering unavailable" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El renderizado 3D no está disponible"
+          }
+        }
+      }
+    },
+    "3D Visualizer" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visualizador 3D"
+          }
+        }
+      }
+    },
     "9,795 presets, 1.5 MB" : {
       "comment" : "projectM preset pack size",
       "localizations" : {
@@ -1422,6 +585,18 @@
         }
       }
     },
+    "A backslash makes the following character literal. Leave a template empty to hide its slot." : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una barra invertida hace que el siguiente carácter se muestre literalmente. Deja una plantilla vacía para ocultar su texto."
+          }
+        }
+      }
+    },
     "About Cog" : {
       "comment" : "About window title",
       "localizations" : {
@@ -1429,6 +604,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Acerca de Cog"
+          }
+        }
+      }
+    },
+    "Abstract" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abstracto"
           }
         }
       }
@@ -1462,6 +649,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Añadir capítulo"
+          }
+        }
+      }
+    },
+    "Add Field" : {
+      "comment" : "Custom playlist sort",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir campo"
           }
         }
       }
@@ -1826,6 +1025,18 @@
         }
       }
     },
+    "Ascending" : {
+      "comment" : "Custom playlist sort",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ascendente"
+          }
+        }
+      }
+    },
     "Ask" : {
       "comment" : "Preferences: what to do with chapter rows after a tag save",
       "localizations" : {
@@ -1856,6 +1067,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Motor de audio y DSP"
+          }
+        }
+      }
+    },
+    "Audio Nebula" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nebulosa sonora"
           }
         }
       }
@@ -1926,6 +1149,18 @@
         }
       }
     },
+    "Bar landmarks" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marcas de compás"
+          }
+        }
+      }
+    },
     "Bars" : {
       "comment" : "The name of the VUMeter style that uses bars.",
       "isCommentAutoGenerated" : true,
@@ -1945,6 +1180,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bajo"
+          }
+        }
+      }
+    },
+    "Bass movement" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimiento del bajo"
           }
         }
       }
@@ -1981,6 +1228,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aviso sobre el sintetizador MIDI"
+          }
+        }
+      }
+    },
+    "Beat pulses" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destellos al ritmo de la música"
           }
         }
       }
@@ -2037,6 +1296,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tasa de bits:"
+          }
+        }
+      }
+    },
+    "Bits Per Sample" : {
+      "comment" : "Custom playlist sort",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bits por muestra"
           }
         }
       }
@@ -2133,8 +1404,20 @@
         }
       }
     },
+    "Camera" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cámara"
+          }
+        }
+      }
+    },
     "Cancel" : {
-      "comment" : "Deleting a playlist: the button that keeps it",
+      "comment" : "Deleting a playlist: the button that keeps it\nReplayGain scan: do nothing",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -2260,6 +1543,18 @@
         }
       }
     },
+    "Check the template syntax." : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa la sintaxis de la plantilla."
+          }
+        }
+      }
+    },
     "Choose a folder of projectM presets." : {
       "comment" : "projectM presets folder panel",
       "localizations" : {
@@ -2311,6 +1606,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seleccionar…"
+          }
+        }
+      }
+    },
+    "Cinematic" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinematográfica"
           }
         }
       }
@@ -2613,6 +1920,18 @@
         }
       }
     },
+    "Common fields" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campos comunes"
+          }
+        }
+      }
+    },
     "Composer" : {
       "comment" : "Composer title",
       "localizations" : {
@@ -2742,6 +2061,18 @@
         }
       }
     },
+    "Copy as Template" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar como plantilla"
+          }
+        }
+      }
+    },
     "Copy command" : {
       "comment" : "Remote Control preference",
       "localizations" : {
@@ -2771,6 +2102,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copiar enlace para vincular"
+          }
+        }
+      }
+    },
+    "Copy Tag Name" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar nombre de la etiqueta"
+          }
+        }
+      }
+    },
+    "Copy Tag Value" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar valor de la etiqueta"
           }
         }
       }
@@ -2866,6 +2221,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudieron guardar las credenciales al llavero."
+          }
+        }
+      }
+    },
+    "Couldn’t save the templates." : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron guardar las plantillas."
           }
         }
       }
@@ -3031,6 +2398,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cuesheet:"
+          }
+        }
+      }
+    },
+    "Custom Sort" : {
+      "comment" : "Custom playlist sort",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orden personalizado"
           }
         }
       }
@@ -3227,6 +2606,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eliminar…"
+          }
+        }
+      }
+    },
+    "Descending" : {
+      "comment" : "Custom playlist sort",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descendente"
           }
         }
       }
@@ -3476,6 +2867,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Descargando…"
+          }
+        }
+      }
+    },
+    "Drum ripples" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ondas de la batería"
           }
         }
       }
@@ -3971,6 +3374,18 @@
         }
       }
     },
+    "Field" : {
+      "comment" : "Custom playlist sort",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campo"
+          }
+        }
+      }
+    },
     "File" : {
       "comment" : "File title",
       "localizations" : {
@@ -3978,6 +3393,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Archivo"
+          }
+        }
+      }
+    },
+    "File Name" : {
+      "comment" : "Custom playlist sort",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre del archivo"
           }
         }
       }
@@ -4055,6 +3482,18 @@
         }
       }
     },
+    "Fixed" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fija"
+          }
+        }
+      }
+    },
     "Float in a Window" : {
       "comment" : "Docked pane: the button that moves it to its own window",
       "localizations" : {
@@ -4073,6 +3512,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Float32, exacto"
+          }
+        }
+      }
+    },
+    "Flythrough" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobrevuelo"
           }
         }
       }
@@ -4143,6 +3594,18 @@
         }
       }
     },
+    "Format fields with braces. Put a label and its field in brackets to hide them together when the field is missing." : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe los campos entre llaves. Pon una etiqueta y su campo entre corchetes para ocultarlos juntos cuando falte el campo."
+          }
+        }
+      }
+    },
     "Found by Music Analysis, on this Mac." : {
       "comment" : "Info Inspector, tooltip on Music Analysis rows",
       "localizations" : {
@@ -4183,6 +3646,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Completa"
+          }
+        }
+      }
+    },
+    "Full Screen" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pantalla completa"
           }
         }
       }
@@ -4561,6 +4036,18 @@
     "HH:MM:SS" : {
       "shouldTranslate" : false
     },
+    "Hidden" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oculto"
+          }
+        }
+      }
+    },
     "Hide token" : {
       "comment" : "Remote Control preference",
       "localizations" : {
@@ -4613,6 +4100,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alta velocidad"
+          }
+        }
+      }
+    },
+    "Highs" : {
+      "comment" : "Highway frequency band",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agudos"
           }
         }
       }
@@ -4725,6 +4224,42 @@
         }
       }
     },
+    "Instrument Highway" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autopista de instrumentos"
+          }
+        }
+      }
+    },
+    "Instrument particles" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partículas de otros instrumentos"
+          }
+        }
+      }
+    },
+    "Interactive" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interactiva"
+          }
+        }
+      }
+    },
     "InvalidURLLong" : {
       "localizations" : {
         "en" : {
@@ -4794,6 +4329,18 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Join available fields with a separator." : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une los campos disponibles con un separador."
           }
         }
       }
@@ -4872,6 +4419,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Análisis guardados: %@"
+          }
+        }
+      }
+    },
+    "Key lighting" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iluminación según la tonalidad"
           }
         }
       }
@@ -5196,6 +4755,18 @@
         }
       }
     },
+    "Loudness elevation" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altura según la sonoridad"
+          }
+        }
+      }
+    },
     "Loudness:" : {
       "comment" : "Info Inspector label",
       "localizations" : {
@@ -5214,6 +4785,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bajo"
+          }
+        }
+      }
+    },
+    "Low mids" : {
+      "comment" : "Highway frequency band",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medios bajos"
+          }
+        }
+      }
+    },
+    "Lows" : {
+      "comment" : "Highway frequency band",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graves"
           }
         }
       }
@@ -5336,6 +4931,30 @@
         }
       }
     },
+    "Mids" : {
+      "comment" : "Highway frequency band",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medios"
+          }
+        }
+      }
+    },
+    "Minimalist" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimalista"
+          }
+        }
+      }
+    },
     "Mixed" : {
       "localizations" : {
         "es" : {
@@ -5423,6 +5042,30 @@
         }
       }
     },
+    "Move down" : {
+      "comment" : "Custom playlist sort",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajar"
+          }
+        }
+      }
+    },
+    "Move up" : {
+      "comment" : "Custom playlist sort",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subir"
+          }
+        }
+      }
+    },
     "ms" : {
       "comment" : "minutes and seconds",
       "localizations" : {
@@ -5462,6 +5105,18 @@
         }
       }
     },
+    "Musical Galaxy" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Galaxia musical"
+          }
+        }
+      }
+    },
     "Name" : {
       "comment" : "Tag editor: a free-form tag's name",
       "localizations" : {
@@ -5480,6 +5135,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los nombres para los que este formato no tiene un campo propio se guardan como campos personalizados."
+          }
+        }
+      }
+    },
+    "Naturalistic" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naturalista"
           }
         }
       }
@@ -5643,6 +5310,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desactivado"
+          }
+        }
+      }
+    },
+    "No writable audio files in the selection." : {
+      "comment" : "ReplayGain scan: nothing to write",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay archivos de audio grabables en la selección."
           }
         }
       }
@@ -6121,6 +5800,18 @@
         }
       }
     },
+    "Order" : {
+      "comment" : "Custom playlist sort",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orden"
+          }
+        }
+      }
+    },
     "Oscilloscope" : {
       "comment" : "Waveform menu item: a trace of the last moment of sound",
       "localizations" : {
@@ -6207,6 +5898,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uso exclusivo de la salida"
+          }
+        }
+      }
+    },
+    "Overwrite" : {
+      "comment" : "ReplayGain scan: rewrite tagged files",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobrescribir"
           }
         }
       }
@@ -6530,6 +6233,30 @@
         }
       }
     },
+    "Playlist templates apply only when “Use the simple playlist layout” is enabled in Playlist settings." : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las plantillas de la playlist solo se aplican si activas «Usar la playlist simple» en los ajustes de Playlist."
+          }
+        }
+      }
+    },
+    "Playlist Text" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto de la playlist"
+          }
+        }
+      }
+    },
     "PlaylistHeaderContextMenuTitle" : {
       "localizations" : {
         "en" : {
@@ -6682,6 +6409,18 @@
         }
       }
     },
+    "Preview" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vista previa"
+          }
+        }
+      }
+    },
     "Previous" : {
       "comment" : "Description of a shortcut option.",
       "isCommentAutoGenerated" : true,
@@ -6701,6 +6440,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preajuste anterior"
+          }
+        }
+      }
+    },
+    "Primary Line (A)" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Línea principal (A)"
           }
         }
       }
@@ -6946,6 +6697,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aleatorizar la playlist"
+          }
+        }
+      }
+    },
+    "Rating" : {
+      "comment" : "Custom playlist sort",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valoración"
           }
         }
       }
@@ -7272,6 +7035,18 @@
         }
       }
     },
+    "ReplayGain scan finished: %lld files tagged, %lld skipped." : {
+      "comment" : "ReplayGain scan: summary",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escaneo de ReplayGain terminado: %lld archivos etiquetados, %lld omitidos."
+          }
+        }
+      }
+    },
     "ReplayGain Track Gain" : {
       "comment" : "Label for a picker option in the output preferences view, allowing the user to select how the track gain from the audio file is applied to the output volume.",
       "isCommentAutoGenerated" : true,
@@ -7400,6 +7175,18 @@
         }
       }
     },
+    "Reset Camera" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restablecer cámara"
+          }
+        }
+      }
+    },
     "Reset playlist on quit" : {
       "comment" : "A toggle that allows the user to reset the playlist when the application quits.",
       "isCommentAutoGenerated" : true,
@@ -7420,6 +7207,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Volver a 1×"
+          }
+        }
+      }
+    },
+    "Reset to Defaults" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restablecer valores predeterminados"
           }
         }
       }
@@ -7592,6 +7391,18 @@
         }
       }
     },
+    "Save Templates" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar plantillas"
+          }
+        }
+      }
+    },
     "Saving…" : {
       "comment" : "Tag editor: a save in progress",
       "localizations" : {
@@ -7614,6 +7425,30 @@
         }
       }
     },
+    "Scanning ReplayGain" : {
+      "comment" : "ReplayGain scan: status text",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escaneando ReplayGain"
+          }
+        }
+      }
+    },
+    "Scene" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escena"
+          }
+        }
+      }
+    },
     "Search" : {
       "comment" : "projectM preset browser search field",
       "localizations" : {
@@ -7632,6 +7467,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ubicación de la búsqueda:"
+          }
+        }
+      }
+    },
+    "Secondary Line (B)" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Línea secundaria (B)"
+          }
+        }
+      }
+    },
+    "Section colors" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colores de las secciones"
           }
         }
       }
@@ -7809,6 +7668,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Poner el volumen del dispositivo al 100 % en modo exclusivo"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuración"
           }
         }
       }
@@ -8092,6 +7963,18 @@
         }
       }
     },
+    "Skip Tagged Files" : {
+      "comment" : "ReplayGain scan: leave tagged files unwritten",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omitir archivos etiquetados"
+          }
+        }
+      }
+    },
     "SkipAction" : {
       "localizations" : {
         "en" : {
@@ -8136,6 +8019,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suave"
+          }
+        }
+      }
+    },
+    "Some files already have ReplayGain tags." : {
+      "comment" : "ReplayGain scan: overwrite question",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algunos archivos ya tienen etiquetas ReplayGain."
+          }
+        }
+      }
+    },
+    "Sort" : {
+      "comment" : "Custom playlist sort",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordenar"
+          }
+        }
+      }
+    },
+    "Sort by the first field, then use the next field to break ties." : {
+      "comment" : "Custom playlist sort",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En caso de empate, se usa el siguiente campo de la lista."
           }
         }
       }
@@ -8252,6 +8171,18 @@
         }
       }
     },
+    "Spectral City" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciudad espectral"
+          }
+        }
+      }
+    },
     "Spectrum" : {
       "comment" : "Spectrum window title",
       "localizations" : {
@@ -8259,6 +8190,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analizador"
+          }
+        }
+      }
+    },
+    "Spectrum Mountains" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montañas del espectro"
           }
         }
       }
@@ -8610,6 +8553,18 @@
         }
       }
     },
+    "Synthwave" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synthwave"
+          }
+        }
+      }
+    },
     "System" : {
       "comment" : "Appearance setting: follow macOS",
       "localizations" : {
@@ -8666,6 +8621,18 @@
         }
       }
     },
+    "Template Reference" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Referencia de plantillas"
+          }
+        }
+      }
+    },
     "Tempo" : {
       "comment" : "The name of the tempo slider.",
       "isCommentAutoGenerated" : true,
@@ -8718,6 +8685,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tempo:"
+          }
+        }
+      }
+    },
+    "Text Formatting" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formato de texto"
           }
         }
       }
@@ -9144,6 +9123,18 @@
         }
       }
     },
+    "Track Landscape" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paisaje de la pista"
+          }
+        }
+      }
+    },
     "Track Map" : {
       "comment" : "Track Map visualizer window title",
       "localizations" : {
@@ -9151,6 +9142,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mapa de la pista"
+          }
+        }
+      }
+    },
+    "Track Map effects" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Efectos del mapa de la pista"
           }
         }
       }
@@ -9185,6 +9188,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las pistas se analizan dentro de Cog, en este Mac, con modelos que vienen con macOS. Tu música y lo que se encuentra en ella nunca se envían a ninguna parte: ni a Apple, ni a los desarrolladores de Cog, ni a nadie."
+          }
+        }
+      }
+    },
+    "Trailing Text (C)" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto del extremo (C)"
           }
         }
       }
@@ -9467,6 +9482,18 @@
         }
       }
     },
+    "Use raw with a quoted tag name. In Info, turn on Show raw tags and choose Copy as Template to copy the whole expression. Use rawTitle for the title tag alone." : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa raw con el nombre de la etiqueta entre comillas. En Información, activa Mostrar etiquetas sin procesar y elige Copiar como plantilla para copiar la expresión completa. Usa rawTitle para obtener solo la etiqueta de título."
+          }
+        }
+      }
+    },
     "Use the simple playlist layout" : {
       "comment" : "A toggle in the Playlist preferences: one column of two-line rows with album art, as the iOS app has it, instead of the columns",
       "localizations" : {
@@ -9590,6 +9617,18 @@
         }
       }
     },
+    "Vocal auroras" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auroras de las voces"
+          }
+        }
+      }
+    },
     "Vocals" : {
       "comment" : "Track Map lane",
       "localizations" : {
@@ -9703,6 +9742,18 @@
         }
       }
     },
+    "Wave Tunnel" : {
+      "comment" : "3D visualizer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Túnel de ondas"
+          }
+        }
+      }
+    },
     "Waveform" : {
       "comment" : "Waveform visualizer window title",
       "localizations" : {
@@ -9793,6 +9844,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cuando guardar etiquetas cambia los capítulos de un archivo"
+          }
+        }
+      }
+    },
+    "Window Subtitle" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subtítulo de la ventana"
+          }
+        }
+      }
+    },
+    "Window Text" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto de la ventana"
+          }
+        }
+      }
+    },
+    "Window Title" : {
+      "comment" : "Track text templates",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Título de la ventana"
           }
         }
       }
@@ -9911,90 +9998,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustar a la ventana"
-          }
-        }
-      }
-    },
-    "Scanning ReplayGain" : {
-      "comment" : "ReplayGain scan: status text",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escaneando ReplayGain"
-          }
-        }
-      }
-    },
-    "Some files already have ReplayGain tags." : {
-      "comment" : "ReplayGain scan: overwrite question",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Algunos archivos ya tienen etiquetas ReplayGain."
-          }
-        }
-      }
-    },
-    "%lld of the %lld selected files already have ReplayGain tags." : {
-      "comment" : "ReplayGain scan: overwrite question detail",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld de los %lld archivos seleccionados ya tienen etiquetas ReplayGain."
-          }
-        }
-      }
-    },
-    "Overwrite" : {
-      "comment" : "ReplayGain scan: rewrite tagged files",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sobrescribir"
-          }
-        }
-      }
-    },
-    "Skip Tagged Files" : {
-      "comment" : "ReplayGain scan: leave tagged files unwritten",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Omitir archivos etiquetados"
-          }
-        }
-      }
-    },
-    "No writable audio files in the selection." : {
-      "comment" : "ReplayGain scan: nothing to write",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No hay archivos de audio grabables en la selección."
-          }
-        }
-      }
-    },
-    "ReplayGain scan finished: %lld files tagged, %lld skipped." : {
-      "comment" : "ReplayGain scan: summary",
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escaneo de ReplayGain terminado: %lld archivos etiquetados, %lld omitidos."
           }
         }
       }

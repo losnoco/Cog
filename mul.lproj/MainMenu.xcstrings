@@ -5287,6 +5287,24 @@
         }
       }
     },
+    "rgS-d1-Al1.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Calculate Album Gain\"; ObjectID = \"rgS-d1-Al1\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Calculate Album Gain"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcular ganancia de álbum"
+          }
+        }
+      }
+    },
     "rgS-d1-Au1.title" : {
       "comment" : "Class = \"NSMenuItem\"; title = \"Calculate Album Gain (Automatic)\"; ObjectID = \"rgS-d1-Au1\";",
       "extractionState" : "extracted_with_value",
@@ -5305,6 +5323,78 @@
         }
       }
     },
+    "rgS-d1-Mn1.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Scan ReplayGain\"; ObjectID = \"rgS-d1-Mn1\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Scan ReplayGain"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear ReplayGain"
+          }
+        }
+      }
+    },
+    "rgS-d1-Sm1.title" : {
+      "comment" : "Class = \"NSMenu\"; title = \"Scan ReplayGain\"; ObjectID = \"rgS-d1-Sm1\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Scan ReplayGain"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear ReplayGain"
+          }
+        }
+      }
+    },
+    "rgS-d1-Tr1.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Calculate Track Gain\"; ObjectID = \"rgS-d1-Tr1\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Calculate Track Gain"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcular ganancia de pista"
+          }
+        }
+      }
+    },
+    "rgS-d2-Al1.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Calculate Album Gain\"; ObjectID = \"rgS-d2-Al1\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Calculate Album Gain"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcular ganancia de álbum"
+          }
+        }
+      }
+    },
     "rgS-d2-Au1.title" : {
       "comment" : "Class = \"NSMenuItem\"; title = \"Calculate Album Gain (Automatic)\"; ObjectID = \"rgS-d2-Au1\";",
       "extractionState" : "extracted_with_value",
@@ -5319,6 +5409,60 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Calcular ganancia de álbum (automático)"
+          }
+        }
+      }
+    },
+    "rgS-d2-Mn1.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Scan ReplayGain\"; ObjectID = \"rgS-d2-Mn1\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Scan ReplayGain"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear ReplayGain"
+          }
+        }
+      }
+    },
+    "rgS-d2-Sm1.title" : {
+      "comment" : "Class = \"NSMenu\"; title = \"Scan ReplayGain\"; ObjectID = \"rgS-d2-Sm1\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Scan ReplayGain"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear ReplayGain"
+          }
+        }
+      }
+    },
+    "rgS-d2-Tr1.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Calculate Track Gain\"; ObjectID = \"rgS-d2-Tr1\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Calculate Track Gain"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcular ganancia de pista"
           }
         }
       }
@@ -6307,150 +6451,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar ecualizador"
-          }
-        }
-      }
-    },
-    "rgS-d1-Mn1.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Scan ReplayGain\"; ObjectID = \"rgS-d1-Mn1\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Scan ReplayGain"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escanear ReplayGain"
-          }
-        }
-      }
-    },
-    "rgS-d1-Sm1.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Scan ReplayGain\"; ObjectID = \"rgS-d1-Sm1\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Scan ReplayGain"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escanear ReplayGain"
-          }
-        }
-      }
-    },
-    "rgS-d1-Tr1.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Calculate Track Gain\"; ObjectID = \"rgS-d1-Tr1\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Calculate Track Gain"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Calcular ganancia de pista"
-          }
-        }
-      }
-    },
-    "rgS-d1-Al1.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Calculate Album Gain\"; ObjectID = \"rgS-d1-Al1\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Calculate Album Gain"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Calcular ganancia de álbum"
-          }
-        }
-      }
-    },
-    "rgS-d2-Mn1.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Scan ReplayGain\"; ObjectID = \"rgS-d2-Mn1\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Scan ReplayGain"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escanear ReplayGain"
-          }
-        }
-      }
-    },
-    "rgS-d2-Sm1.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Scan ReplayGain\"; ObjectID = \"rgS-d2-Sm1\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Scan ReplayGain"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escanear ReplayGain"
-          }
-        }
-      }
-    },
-    "rgS-d2-Tr1.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Calculate Track Gain\"; ObjectID = \"rgS-d2-Tr1\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Calculate Track Gain"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Calcular ganancia de pista"
-          }
-        }
-      }
-    },
-    "rgS-d2-Al1.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Calculate Album Gain\"; ObjectID = \"rgS-d2-Al1\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Calculate Album Gain"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Calcular ganancia de álbum"
           }
         }
       }
