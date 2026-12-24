@@ -310,6 +310,8 @@
 		C06BA7700000000000000024 /* PlaybackValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = C06BA7700000000000000022 /* PlaybackValues.swift */; };
 		C06BA7700000000000000027 /* CogQuickLook/PreviewRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = C06BA7700000000000000026 /* CogQuickLook/PreviewRequest.swift */; };
 		C06BA7700000000000000031 /* FileTags.swift in Sources */ = {isa = PBXBuildFile; fileRef = C06BA7700000000000000030 /* FileTags.swift */; };
+		C06BA7700000000000000032 /* FileTags.swift in Sources */ = {isa = PBXBuildFile; fileRef = C06BA7700000000000000030 /* FileTags.swift */; };
+		C06BA7700000000000000033 /* TagEditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 550AB9F3CF2DFD1019130F65 /* TagEditorModel.swift */; };
 		C06BA7700000000000000034 /* CogAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 17F561330C3BD4DC0019975C /* CogAudio.framework */; };
 		C06BA7700000000000000190 /* RemoteControlServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F103 /* RemoteControlServer.swift */; };
 		C06BA7700000000000000191 /* RemoteControlToolHandlers.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC0CAFE000000000000F104 /* RemoteControlToolHandlers.swift */; };
@@ -3771,6 +3773,8 @@
 				F57500000000000000000036 /* NSString+CogSort.swift in Sources */,
 				C06BA7700000000000000027 /* CogQuickLook/PreviewRequest.swift in Sources */,
 				C06BA770000000000000019B /* ListenBrainzAPI.swift in Sources */,
+				C06BA7700000000000000032 /* FileTags.swift in Sources */,
+				C06BA7700000000000000033 /* TagEditorModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
