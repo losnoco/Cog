@@ -211,6 +211,12 @@ import SwiftUI
 	func binding(for field: Field) -> Binding<String> {
 		Binding(get: { self.fields[field]?.text ?? "" },
 		        set: { text in
+		        	// A write of the text the field already shows is not an
+		        	// edit: SwiftUI's TextField commits its binding when focus
+		        	// leaves, unchanged. Counting that as a touch made a batch
+		        	// save erase every differing field the focus passed over —
+		        	// the per-track titles, when an album was added.
+		        	guard self.fields[field]?.text != text else { return }
 		        	self.fields[field]?.text = text
 		        	self.fields[field]?.touched = true
 		        })
