@@ -2374,12 +2374,18 @@ CA
                                                 <action selector="scanReplayGainTrack:" target="218" id="rgS-d1-Ac1"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="Calculate Album Gain" id="rgS-d1-Al1">
-                                            <modifierMask key="keyEquivalentModifierMask"/>
-                                            <connections>
-                                                <action selector="scanReplayGainAlbum:" target="218" id="rgS-d1-Ac2"/>
-                                            </connections>
-                                        </menuItem>
+                            <menuItem title="Calculate Album Gain" id="rgS-d1-Al1">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="scanReplayGainAlbum:" target="218" id="rgS-d1-Ac2"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Calculate Album Gain (Automatic)" id="rgS-d1-Au1">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="scanReplayGainAutomatic:" target="218" id="rgS-d1-Ac3"/>
+                                </connections>
+                            </menuItem>
                                     </items>
                                 </menu>
                             </menuItem>
@@ -3020,6 +3026,12 @@ Gw
                                 <modifierMask key="keyEquivalentModifierMask"/>
                                 <connections>
                                     <action selector="scanReplayGainAlbum:" target="218" id="rgS-d2-Ac2"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Calculate Album Gain (Automatic)" id="rgS-d2-Au1">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="scanReplayGainAutomatic:" target="218" id="rgS-d2-Ac3"/>
                                 </connections>
                             </menuItem>
                         </items>

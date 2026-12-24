@@ -232,11 +232,11 @@ import SwiftUI
 	}
 
 	/// What each file's save writes.
-	func fileTags() -> [TagSaver.FileTags] {
+	func fileTags() -> [FileTags] {
 		isBatch ? batchChanges() : [singleFile()]
 	}
 
-	private func singleFile() -> TagSaver.FileTags {
+	private func singleFile() -> FileTags {
 		let source = sources[0]
 		var tags: [String: Any] = [:]
 
@@ -274,10 +274,10 @@ import SwiftUI
 			}
 		}
 
-		return TagSaver.FileTags(url: source.file, tags: tags, replace: true)
+		return FileTags(url: source.file, tags: tags, replace: true)
 	}
 
-	private func batchChanges() -> [TagSaver.FileTags] {
+	private func batchChanges() -> [FileTags] {
 		var changes: [String: Any] = [:]
 		for field in Field.allCases {
 			guard let state = fields[field], state.isChanged else { continue }
@@ -287,7 +287,7 @@ import SwiftUI
 			changes[field.names[0]] = state.text.isEmpty ? [String]() : [state.text]
 		}
 		guard !changes.isEmpty else { return [] }
-		return sources.map { TagSaver.FileTags(url: $0.file, tags: changes, replace: false) }
+		return sources.map { FileTags(url: $0.file, tags: changes, replace: false) }
 	}
 
 	// MARK: - Reading

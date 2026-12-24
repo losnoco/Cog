@@ -18,15 +18,6 @@ import class CogPlaylist.PlaylistEntry
 import class CogPlaylist.PlaylistEntryInfo
 
 @MainActor @objc final class TagSaver: NSObject {
-	/// One file's save: `tags` in the writer's terms (Plugin.h), the whole
-	/// set when `replace`, otherwise only the tags it names.
-	/// Built once and only read after, so it may cross to the save queue.
-	struct FileTags: @unchecked Sendable {
-		let url: URL
-		let tags: [String: Any]
-		let replace: Bool
-	}
-
 	struct Outcome {
 		var saved: [URL] = []
 		var failures: [(url: URL, error: Error)] = []

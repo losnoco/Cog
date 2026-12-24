@@ -5287,6 +5287,42 @@
         }
       }
     },
+    "rgS-d1-Au1.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Calculate Album Gain (Automatic)\"; ObjectID = \"rgS-d1-Au1\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Calculate Album Gain (Automatic)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcular ganancia de álbum (automático)"
+          }
+        }
+      }
+    },
+    "rgS-d2-Au1.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Calculate Album Gain (Automatic)\"; ObjectID = \"rgS-d2-Au1\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Calculate Album Gain (Automatic)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcular ganancia de álbum (automático)"
+          }
+        }
+      }
+    },
     "RPL-Mn-Itm.title" : {
       "comment" : "Class = \"NSMenuItem\"; title = \"Reset Pane Layout\"; ObjectID = \"RPL-Mn-Itm\";",
       "extractionState" : "extracted_with_value",

@@ -4,11 +4,16 @@
 //
 //  Scans the playlist's selection and writes ReplayGain tags into the
 //  files (issue #563), rsgain-style: BS.1770-4 loudness measured by
-//  CogAudio's `TrackLoudnessScan`, tags saved and rows reloaded through
-//  the tag editor's `TagSaver`. Album mode groups the selection by its
-//  Album/Album Artist tags; a group of one file, or files with no album,
-//  get track tags only. Opus takes the R128 integer tags its spec asks
-//  for, with the header's output gain folded in, instead of the dB tags.
+//  CogAudio's `ReplayGainScan`, one job per track on as many threads as
+//  there are processors, tags saved and rows reloaded through the tag
+//  editor's `TagSaver`. Album mode treats the whole selection as one
+//  album, rsgain-style, whatever its tags say; automatic mode divides it
+//  into albums by the Album tags read off the files at scan time — a
+//  row's stored metadata may not have loaded yet — where a group of one
+//  file, or files with no album, get track tags only. Album loudness is
+//  integrated in track order once every job finishes. Opus takes the R128
+//  integer tags its spec asks for, with the header's output gain folded
+//  in, instead of the dB tags.
 //
 
 import Cocoa
@@ -17,16 +22,6 @@ import CogAudio
 import class CogPlaylist.PlaylistEntry
 
 @MainActor @objc final class ReplayGainScanController: NSObject {
-	enum Mode {
-		case track, album
-	}
-
-	/// What album a file belongs to, from its first entry's tags.
-	private struct AlbumKey: Hashable {
-		let artist: String
-		let album: String
-	}
-
 	/// Read by menu validation: the scan actions are disabled while a scan
 	/// runs. Main actor only.
 	private(set) static var scanning = false
@@ -49,7 +44,7 @@ import class CogPlaylist.PlaylistEntry
 		return tagSaver.canEditTags(of: entries)
 	}
 
-	func scan(mode: Mode) {
+	func scan(mode: ReplayGainMode) {
 		guard !Self.scanning else { return }
 		let entries = playlistController.selectedObjects as? [PlaylistEntry] ?? []
 		let files = tagSaver.files(of: entries).filter {
@@ -66,18 +61,24 @@ import class CogPlaylist.PlaylistEntry
 			return
 		}
 
-		// One ask for the whole run: what to do with files that are tagged
-		// already. Skipped files are still scanned and still count towards
-		// their album's loudness; they are only left unwritten.
+		// The files' own tags, read once: they decide what is tagged already
+		// and, in automatic mode, what album each file belongs to. A row's
+		// stored metadata may not have loaded yet, or may lag the file;
+		// grouping by it would silently write no album tags.
+		var fileTags: [URL: [String: [String]]] = [:]
 		var tagged = Set<URL>()
 		for file in files {
 			let tags = (plugins.writableTags(for: file) as? [String: Any]) ?? [:]
+			fileTags[file] = tags.compactMapValues { $0 as? [String] }
 			if tags["replaygain_track_gain"] != nil || tags["r128_track_gain"] != nil {
 				tagged.insert(file)
 			}
 		}
+		// One ask for the whole run: what to do with files that are tagged
+		// already. Skipped files are still scanned and still count towards
+		// their album's loudness; they are only left unwritten.
 		guard !tagged.isEmpty else {
-			startScan(files, skipping: [], mode: mode, entries: entries)
+			startScan(files, tags: fileTags, skipping: [], mode: mode)
 			return
 		}
 		let alert = NSAlert()
@@ -91,9 +92,9 @@ import class CogPlaylist.PlaylistEntry
 				guard let self else { return }
 				switch response {
 				case .alertFirstButtonReturn:
-					self.startScan(files, skipping: [], mode: mode, entries: entries)
+					self.startScan(files, tags: fileTags, skipping: [], mode: mode)
 				case .alertSecondButtonReturn:
-					self.startScan(files, skipping: tagged, mode: mode, entries: entries)
+					self.startScan(files, tags: fileTags, skipping: tagged, mode: mode)
 				default:
 					break
 				}
@@ -108,9 +109,10 @@ import class CogPlaylist.PlaylistEntry
 
 	// MARK: - The scan
 
-	/// Measures every file on a background queue, then writes the tags of
-	/// the ones that are not skipped and brings their rows back in line.
-	private func startScan(_ files: [URL], skipping skipped: Set<URL>, mode: Mode, entries: [PlaylistEntry]) {
+	/// Measures every file on background threads, one job per track, then
+	/// writes the tags of the ones that are not skipped and brings their
+	/// rows back in line.
+	private func startScan(_ files: [URL], tags: [URL: [String: [String]]], skipping skipped: Set<URL>, mode: ReplayGainMode) {
 		Self.scanning = true
 		let playback = app?.playbackController
 		let progress: Progress? = {
@@ -121,88 +123,33 @@ import class CogPlaylist.PlaylistEntry
 			return progress
 		}()
 
-		// The album each file belongs to, from the first entry showing it.
-		var albumKeys: [URL: AlbumKey] = [:]
-		if mode == .album {
-			var seen = Set<URL>()
-			for entry in entries {
-				guard let file = TagSaver.tagFileURL(for: entry), seen.insert(file).inserted else { continue }
-				albumKeys[file] = AlbumKey(artist: entry.albumartist ?? entry.artist ?? "", album: entry.album ?? "")
-			}
-		}
+		// Each file's share of the progress, summed on main: the jobs run
+		// at once, so their fractions arrive interleaved.
+		let fractions = ScanFractions(count: files.count)
 
 		let queue = DispatchQueue(label: "org.cogx.cog.replaygain-scan", qos: .userInitiated)
 		queue.async { [tagSaver, weak self] in
-			var loudnesses: [URL: TrackLoudness] = [:]
-			/// Opus files, with their headers' output gain in dB.
-			var opusGains: [URL: Double] = [:]
-			var failures = 0
-			for (index, file) in files.enumerated() {
-				let base = Int64(index * 1000)
-				do {
-					loudnesses[file] = try TrackLoudnessScan(url: file).scan { fraction in
-						// The playlist's KVO on the progress updates the
-						// status text; PlaylistLoader mutates it on main too.
-						DispatchQueue.main.async {
-							progress?.completedUnitCount = base + Int64(fraction * 1000)
-						}
-					}
-					let properties = AudioPropertiesReader.properties(for: file)
-					if (properties?["codec"] as? String) == "Opus" {
-						// The plugin surfaces output_gain/256 + 5.0 here.
-						opusGains[file] = ((properties?["replaygain_album_gain"] as? NSNumber)?.doubleValue ?? 5.0) - 5.0
-					}
-				} catch {
-					failures += 1
-				}
+			let measurements = ReplayGainScan.measure(files) { index, fraction in
+				// The playlist's KVO on the progress updates the status
+				// text; PlaylistLoader mutates it on main too.
 				DispatchQueue.main.async {
-					progress?.completedUnitCount = base + 1000
-				}
-			}
-
-			// Album loudness: every file of a group of two or more that
-			// shares an Album tag, whether skipped or not.
-			var albumLoudness: [URL: (integrated: Float, peak: Float)] = [:]
-			if mode == .album {
-				var groups: [AlbumKey: [URL]] = [:]
-				for file in files {
-					guard let key = albumKeys[file], !key.album.isEmpty else { continue }
-					groups[key, default: []].append(file)
-				}
-				for members in groups.values where members.count >= 2 {
-					let blocks = members.flatMap { loudnesses[$0]?.blocks ?? [] }
-					guard let integrated = Loudness.integratedLoudness(of: blocks) else { continue }
-					let peak = members.compactMap { loudnesses[$0]?.truePeak }.max() ?? 0
-					for file in members {
-						albumLoudness[file] = (integrated, peak)
+					MainActor.assumeIsolated {
+						fractions.values[index] = fraction
+						progress?.completedUnitCount = Int64(fractions.values.reduce(0, +) * 1000)
 					}
 				}
 			}
+			let failures = measurements.count { $0.loudness == nil }
 
-			var fileTags: [TagSaver.FileTags] = []
-			for file in files where !skipped.contains(file) {
-				guard let loudness = loudnesses[file], let integrated = loudness.integratedLoudness else { continue }
-				let trackGain = Loudness.replayGain(integrated: integrated)
-				var tags: [String: Any]
-				if let headerGain = opusGains[file] {
-					// R128: Q7.8 integers to a −23 LUFS reference, no peak
-					// tags, the header's output gain folded in so playback
-					// lands on −18 − L exactly.
-					let track = Int(((-23 - Double(integrated) - headerGain) * 256).rounded())
-					tags = ["r128_track_gain": ["\(track)"]]
-					if let album = albumLoudness[file] {
-						let albumValue = Int(((-23 - Double(album.integrated) - headerGain) * 256).rounded())
-						tags["r128_album_gain"] = ["\(albumValue)"]
-					}
-				} else {
-					tags = ["replaygain_track_gain": [String(format: "%.2f dB", Double(trackGain))],
-					        "replaygain_track_peak": [String(format: "%.6f", Double(loudness.truePeak))]]
-					if let album = albumLoudness[file] {
-						tags["replaygain_album_gain"] = [String(format: "%.2f dB", Double(Loudness.replayGain(integrated: album.integrated)))]
-						tags["replaygain_album_peak"] = [String(format: "%.6f", Double(album.peak))]
-					}
-				}
-				fileTags.append(TagSaver.FileTags(url: file, tags: tags, replace: false))
+			// Album loudness is integrated in track order once every job
+			// has finished; skipped files still count towards their album.
+			let planned = ReplayGainScan.tags(files.enumerated().map { index, file in
+				ReplayGainFile(url: file, tags: tags[file] ?? [:], measurement: measurements[index])
+			}, mode: mode)
+			var saves: [FileTags] = []
+			for (file, plan) in zip(files, planned) where !skipped.contains(file) {
+				guard let plan else { continue }
+				saves.append(FileTags(url: file, tags: plan, replace: false))
 			}
 
 			DispatchQueue.main.async {
@@ -217,13 +164,13 @@ import class CogPlaylist.PlaylistEntry
 							progress?.completedUnitCount = progress?.totalUnitCount ?? 0
 							playback?.progressOverall = nil
 							Self.scanning = false
-							self?.report(tagged: fileTags.count - writeFailures, skipped: failures + writeFailures)
+							self?.report(tagged: saves.count - writeFailures, skipped: failures + writeFailures)
 						}
 					}
-					if fileTags.isEmpty {
+					if saves.isEmpty {
 						finish(0)
 					} else {
-						tagSaver.save(fileTags) { outcome in
+						tagSaver.save(saves) { outcome in
 							finish(outcome.failures.count)
 						}
 					}
@@ -242,6 +189,16 @@ import class CogPlaylist.PlaylistEntry
 		} else {
 			alert.runModal()
 		}
+	}
+}
+
+/// One scan's per-file progress shares. Only the main queue reads or
+/// writes them; the scan's jobs hand their fractions over to it.
+private final class ScanFractions: @unchecked Sendable {
+	var values: [Double]
+
+	init(count: Int) {
+		values = [Double](repeating: 0, count: count)
 	}
 }
 
@@ -264,9 +221,16 @@ import class CogPlaylist.PlaylistEntry
 		replayGainScanner?.scan(mode: .track)
 	}
 
-	/// Scan ReplayGain ▸ Calculate Album Gain, in the same two menus.
+	/// Scan ReplayGain ▸ Calculate Album Gain: the whole selection as one
+	/// album, in the same two menus.
 	@objc @IBAction func scanReplayGainAlbum(_ sender: Any?) {
 		replayGainScanner?.scan(mode: .album)
+	}
+
+	/// Scan ReplayGain ▸ Calculate Album Gain (Automatic): several whole
+	/// albums in one pass, divided by their Album tag alone.
+	@objc @IBAction func scanReplayGainAutomatic(_ sender: Any?) {
+		replayGainScanner?.scan(mode: .automatic)
 	}
 
 	/// Whether the scan items apply to the selection.
