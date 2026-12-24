@@ -1,17 +1,25 @@
 import AppKit
 
-/// Keeps the playlist below both the window toolbar and any panes docked above it.
+/// Keeps the playlist below the window toolbar and any panes docked above it.
+///
+/// The split view extends under the toolbar so the sidebar can show its
+/// full-height glass. The column therefore clears the toolbar through its own
+/// safe area — which AppKit insets by the toolbar and reduces where a docked
+/// pane above covers it — not through a constraint to the window's content
+/// layout guide. That guide sits outside the split view, and a strong
+/// constraint to it drags the whole split view down below the toolbar,
+/// defeating the full-height sidebar and drawing its glass over the playlist.
 final class PlaylistColumn: NSView {
 	private let stack: NSStackView
-	private var toolbarClearance: NSLayoutConstraint?
 
 	init(stack: NSStackView) {
 		self.stack = stack
 		super.init(frame: stack.frame)
 		stack.translatesAutoresizingMaskIntoConstraints = false
 		addSubview(stack)
-		// Prefer filling the column, but yield to the toolbar while it overlaps.
-		let fill = stack.topAnchor.constraint(equalTo: topAnchor)
+		// Fill from the safe-area top, below the toolbar. Yield during the
+		// transient zero-height split while docking rearranges the column.
+		let fill = stack.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor)
 		fill.priority = .init(998)
 		NSLayoutConstraint.activate([
 			fill,
@@ -24,23 +32,5 @@ final class PlaylistColumn: NSView {
 
 	required init?(coder: NSCoder) {
 		fatalError("PlaylistColumn is made in code")
-	}
-
-	override func viewDidMoveToWindow() {
-		super.viewDidMoveToWindow()
-		// Docking can detach the column and remove constraints to its ancestors.
-		setContentLayoutGuide(window?.contentLayoutGuide)
-	}
-
-	func setContentLayoutGuide(_ guide: Any?) {
-		toolbarClearance?.isActive = false
-		toolbarClearance = nil
-		guard let guide else { return }
-		let clearance = NSLayoutConstraint(item: stack, attribute: .top, relatedBy: .greaterThanOrEqual,
-		                                   toItem: guide, attribute: .top, multiplier: 1, constant: 0)
-		// Allow a transient zero-height split during docking.
-		clearance.priority = .init(999)
-		clearance.isActive = true
-		toolbarClearance = clearance
 	}
 }

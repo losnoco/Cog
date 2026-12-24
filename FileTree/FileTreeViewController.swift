@@ -41,26 +41,31 @@ class FileTreeViewController: NSViewController, NSMenuItemValidation {
 		}
 	}
 
-	// The view is laid out with autoresizing masks, so when the sidebar extends
-	// into the titlebar (full-height layout) the top controls must keep below
-	// the titlebar and toolbar manually. Anchor them to the view's top edge
-	// instead of shifting by deltas: on macOS 12 the first layout pass runs
-	// while the view is still at its collapsed height, and a delta applied
+	// The view is laid out with autoresizing masks, so the top controls must be
+	// kept below the titlebar and toolbar manually. Anchor them to the view's
+	// top edge instead of shifting by deltas: on macOS 12 the first layout pass
+	// runs while the view is still at its collapsed height, and a delta applied
 	// there drives the scroll view's height negative, where it stays.
 	//
-	// Derive the inset from the window's content layout rect, not the view's
-	// safe-area top inset: in the expanded toolbar style the safe area reports
-	// only the titlebar and omits the toolbar row beneath it, which would leave
-	// the controls inside the window's drag region (clicking them moves the
-	// window). The content layout rect spans both rows in either toolbar style.
+	// Measure the inset from the view's own top down to the window's content
+	// top, not from the window's top, so it is right whether the sidebar extends
+	// under the toolbar (full-height layout, inset = toolbar height) or starts
+	// below it (inset = 0). A window-relative inset would count the toolbar
+	// twice in the latter case and drop the controls a toolbar-height too low.
+	// Use the content layout rect, not the safe-area top inset: in the expanded
+	// toolbar style the safe area reports only the titlebar and omits the
+	// toolbar row beneath it, which would leave the controls inside the window's
+	// drag region (clicking them moves the window). The content layout rect
+	// spans both rows in either toolbar style.
 	override func viewWillLayout() {
 		super.viewWillLayout()
 
-		guard view.window != nil else { return }
+		guard let window = view.window else { return }
 		let height = view.bounds.height
 		guard height > 0 else { return }
 
-		let topInset = view.window.map { $0.frame.height - $0.contentLayoutRect.height } ?? view.safeAreaInsets.top
+		let viewTop = view.convert(view.bounds, to: nil).maxY
+		let topInset = max(0, viewTop - window.contentLayoutRect.maxY)
 		for subview in view.subviews {
 			guard let gap = topGaps[ObjectIdentifier(subview)] else { continue }
 			var frame = subview.frame

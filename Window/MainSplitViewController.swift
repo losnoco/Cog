@@ -31,6 +31,12 @@ class MainSplitViewController: NSSplitViewController {
 		sidebar.maximumThickness = 400
 		sidebar.canCollapse = true
 		sidebar.holdingPriority = NSLayoutConstraint.Priority.defaultLow + 10
+		// Full-height sidebar: the split view extends under the toolbar and its
+		// Liquid Glass runs up behind the traffic lights. The playlist column
+		// clears the toolbar through its safe area, not a constraint to the
+		// window's content layout guide — that guide is outside the split view,
+		// and a strong constraint to it drags the split view back down below the
+		// toolbar, which draws the sidebar glass over the playlist as a strip.
 		sidebar.allowsFullHeightLayout = true
 		sidebar.titlebarSeparatorStyle = .automatic
 
