@@ -9626,6 +9626,90 @@
           }
         }
       }
+    },
+    "Scanning ReplayGain" : {
+      "comment" : "ReplayGain scan: status text",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escaneando ReplayGain"
+          }
+        }
+      }
+    },
+    "Some files already have ReplayGain tags." : {
+      "comment" : "ReplayGain scan: overwrite question",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algunos archivos ya tienen etiquetas ReplayGain."
+          }
+        }
+      }
+    },
+    "%lld of the %lld selected files already have ReplayGain tags." : {
+      "comment" : "ReplayGain scan: overwrite question detail",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld de los %lld archivos seleccionados ya tienen etiquetas ReplayGain."
+          }
+        }
+      }
+    },
+    "Overwrite" : {
+      "comment" : "ReplayGain scan: rewrite tagged files",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobrescribir"
+          }
+        }
+      }
+    },
+    "Skip Tagged Files" : {
+      "comment" : "ReplayGain scan: leave tagged files unwritten",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omitir archivos etiquetados"
+          }
+        }
+      }
+    },
+    "No writable audio files in the selection." : {
+      "comment" : "ReplayGain scan: nothing to write",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay archivos de audio grabables en la selección."
+          }
+        }
+      }
+    },
+    "ReplayGain scan finished: %lld files tagged, %lld skipped." : {
+      "comment" : "ReplayGain scan: summary",
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escaneo de ReplayGain terminado: %lld archivos etiquetados, %lld omitidos."
+          }
+        }
+      }
     }
   },
   "version" : "1.3"

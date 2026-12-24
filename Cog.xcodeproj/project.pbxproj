@@ -11,6 +11,7 @@
 		54DF52C071A69E92D207E810 /* TagEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 169DE7A2CB5AE86B31CAFC1E /* TagEditorView.swift */; };
 		69D7710BD7312F4BEDF23DB3 /* TagEditorWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FE722292116FA217C8186C3 /* TagEditorWindowController.swift */; };
 		07D971E60ED1DAA800E7602E /* TagSaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07D971E50ED1DAA800E7602E /* TagSaver.swift */; };
+		07D971E80ED1DAA800E7602E /* ReplayGainScanController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07D971E70ED1DAA800E7602E /* ReplayGainScanController.swift */; };
 		0A0033913086B95400C5352B /* SpectrumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0033903086B95400C5352B /* SpectrumView.swift */; };
 		0A0033933086B95500C5352B /* SpectrumWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0033923086B95500C5352B /* SpectrumWindowController.swift */; };
 		0A0038563086B9BC00C5352B /* LyricsText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0038553086B9BC00C5352B /* LyricsText.swift */; };
@@ -1064,6 +1065,7 @@
 		169DE7A2CB5AE86B31CAFC1E /* TagEditorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = TagEditorView.swift; path = TagEditor/TagEditorView.swift; sourceTree = "<group>"; };
 		4FE722292116FA217C8186C3 /* TagEditorWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = TagEditorWindowController.swift; path = TagEditor/TagEditorWindowController.swift; sourceTree = "<group>"; };
 		07D971E50ED1DAA800E7602E /* TagSaver.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = TagSaver.swift; path = TagEditor/TagSaver.swift; sourceTree = "<group>"; };
+		07D971E70ED1DAA800E7602E /* ReplayGainScanController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ReplayGainScanController.swift; sourceTree = "<group>"; };
 		0A0033903086B95400C5352B /* SpectrumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SpectrumView.swift; path = Visualization/SpectrumView.swift; sourceTree = "<group>"; };
 		0A0033923086B95500C5352B /* SpectrumWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SpectrumWindowController.swift; path = Visualization/SpectrumWindowController.swift; sourceTree = "<group>"; };
 		0A0038553086B9BC00C5352B /* LyricsText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LyricsText.swift; sourceTree = "<group>"; };
@@ -1563,9 +1565,18 @@
 				177EC0110B8BC2CF0000BC8C /* Utils */,
 				177EBF770B8BC2A70000BC8C /* ThirdParty */,
 				07D973050ED1E8F200E7602E /* TagEditor */,
+				07D973060ED1E8F200E7602E /* ReplayGain */,
 				0A0E707C307416E400EF30D0 /* SignalInspector */,
 			);
 			name = Classes;
+			sourceTree = "<group>";
+		};
+		07D973060ED1E8F200E7602E /* ReplayGain */ = {
+			isa = PBXGroup;
+			children = (
+				07D971E70ED1DAA800E7602E /* ReplayGainScanController.swift */,
+			);
+			path = ReplayGain;
 			sourceTree = "<group>";
 		};
 		0A0E707C307416E400EF30D0 /* SignalInspector */ = {
@@ -3578,6 +3589,7 @@
 				8366CB2F2E85E2FB007DB8D2 /* Shaders.metal in Sources */,
 				173855FF0E0CC81F00488CD4 /* FileTreeOutlineView.swift in Sources */,
 				07D971E60ED1DAA800E7602E /* TagSaver.swift in Sources */,
+				07D971E80ED1DAA800E7602E /* ReplayGainScanController.swift in Sources */,
 				69D7710BD7312F4BEDF23DB3 /* TagEditorWindowController.swift in Sources */,
 				54DF52C071A69E92D207E810 /* TagEditorView.swift in Sources */,
 				7B1D66F5705875E145529E2C /* TagEditorModel.swift in Sources */,

@@ -1876,6 +1876,8 @@ BOOL showTrashConsent(NSWindow *window) {
 
 	if(action == @selector(editTags:)) return [self canEditTagsOfSelection];
 
+	if(action == @selector(scanReplayGainTrack:) || action == @selector(scanReplayGainAlbum:)) return [self canScanReplayGainOfSelection];
+
 	// The last playlist stays.
 	if(action == NSSelectorFromString(@"deletePlaylist:") &&
 	   [[Playlist playlistsInContext:self.persistentContainer.viewContext] count] < 2) return NO;

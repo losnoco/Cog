@@ -2364,6 +2364,25 @@ CA
                                     <action selector="editTags:" target="218" id="tgE-d1-Ac1"/>
                                 </connections>
                             </menuItem>
+                            <menuItem title="Scan ReplayGain" id="rgS-d1-Mn1">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Scan ReplayGain" id="rgS-d1-Sm1">
+                                    <items>
+                                        <menuItem title="Calculate Track Gain" id="rgS-d1-Tr1">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="scanReplayGainTrack:" target="218" id="rgS-d1-Ac1"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Calculate Album Gain" id="rgS-d1-Al1">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="scanReplayGainAlbum:" target="218" id="rgS-d1-Ac2"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
                             <menuItem title="Show in Finder" secondaryImage="finder" catalog="system" keyEquivalent="R" id="1135">
                                 <connections>
                                     <action selector="showEntryInFinder:" target="218" id="1346"/>
@@ -2986,6 +3005,25 @@ Gw
                     <connections>
                         <action selector="editTags:" target="218" id="tgE-d2-Ac2"/>
                     </connections>
+                </menuItem>
+                <menuItem title="Scan ReplayGain" id="rgS-d2-Mn1">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Scan ReplayGain" id="rgS-d2-Sm1">
+                        <items>
+                            <menuItem title="Calculate Track Gain" id="rgS-d2-Tr1">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="scanReplayGainTrack:" target="218" id="rgS-d2-Ac1"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Calculate Album Gain" id="rgS-d2-Al1">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="scanReplayGainAlbum:" target="218" id="rgS-d2-Ac2"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
                 </menuItem>
                 <menuItem title="Reset Play Count" id="5iV-dM-oX2">
                     <modifierMask key="keyEquivalentModifierMask"/>
